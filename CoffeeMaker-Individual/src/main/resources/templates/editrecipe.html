@@ -1,0 +1,236 @@
+<!-- HTML5 document template given by VSCode -->
+<!DOCTYPE html>
+<html lang="en">
+
+<style>
+    :root {
+        --container: #DAE8E8;
+        --surface: #FFF;
+        --outline: #AAA;
+        --accent: #64A39B;
+        --primary: #000;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    h1,
+    h2 {
+        margin: 0;
+        font-weight: normal;
+    }
+
+    #background {
+        margin: 1rem;
+        background-color: var(--container);
+        padding: 1em;
+        width: fit-content;
+        border-radius: 12pt;
+    }
+
+    .title {
+        margin-bottom: 12pt;
+    }
+
+    #recipe-selector {
+        margin-bottom: 12pt;
+        width: 80%;
+        background-color: white;
+        border: 1px solid var(--outline);
+        border-radius: 6pt;
+        padding: 6pt
+    }
+
+    .section {
+        margin-bottom: 12pt;
+    }
+
+    .section h2 {
+        font-size: medium;
+        margin-bottom: 6pt;
+    }
+
+    input[type="number"] {
+        padding: 6pt;
+        border-radius: 6pt;
+        border: 1px solid var(--outline)
+    }
+
+    #ingredients-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6pt;
+    }
+
+    .ingredient {
+        background-color: var(--surface);
+        padding: 6pt;
+        border-radius: 6pt;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6pt;
+        box-shadow: 0px 0px 6px 1px #0000002c;
+    }
+
+    .bottom-row {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #reset-btn {
+        background-color: transparent;
+        border: none;
+        color: var(--primary);
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    #home-btn {
+        background-color: var(--surface);
+        padding: 6pt;
+        border: none;
+        border-radius: 6pt;
+        box-shadow: 0px 0px 6px 1px var(--outline);
+        margin-right: 6pt;
+    }
+
+    #save-btn {
+        background-color: var(--accent);
+        color: white;
+        padding: 6pt;
+        border: none;
+        border-radius: 6pt;
+        box-shadow: 0px 0px 6px 1px var(--outline);
+    }
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Recipe</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.min.js"></script>
+</head>
+
+<body>
+    <script>
+        /*<![CDATA[*/
+        let app = angular.module('myApp', []);
+        app.controller('controller', ($scope, $http, $q) => {
+            // Get the current list of recipes and ingredients
+            $http.get("/api/v1/recipes")
+                .then(res => $scope.recipes = res.data);
+            $http.get("/api/v1/ingredients")
+                .then(res => {
+                    $scope.ingredients = res.data;
+                    $scope.ingredients.forEach(i => i.amount = "");
+                });
+
+            // Watch the current recipe to update the ingredient amounts
+            // $scope.$watch syntax from:
+            //  https://stackoverflow.com/questions/23085976/how-to-execute-a-function-when-a-value-change
+            $scope.$watch("currentRecipe", (newVal, oldVal) => {
+                if ($scope.ingredients == undefined)
+                    return;
+
+                for (let ing of $scope.ingredients) {
+                    if (!newVal) {
+                        ing.amount = "";
+                        continue;
+                    }
+
+                    let recipeToIng = newVal.ingredients.find(rti => rti.ingredient.name == ing.name);
+                    if (recipeToIng)
+                        ing.amount = recipeToIng.count;
+                    else
+                        ing.amount = 0;
+                }
+            });
+
+            // Reset the form by pulling the original recipe data again
+            $scope.reset = () => {
+                $http.get("/api/v1/recipes")
+                    .then(res => $scope.recipes = res.data);
+            }
+
+            // Make the home button work
+            $scope.home = () => document.location.href = "/";
+
+            // Submit a recipe by creating new recipe objects
+            $scope.submit = () => {
+                if ($scope.currentRecipe == undefined) {
+                    $scope.message = "Select a recipe to edit";
+                    return;
+                }
+
+                if ($scope.ingredients.some(i => i.amount == undefined ||
+                    i.amount == NaN ||
+                    i.amount < 0)) {
+                    $scope.message = "All amounts must be at least 0";
+                    return;
+                }
+                
+                if (!$scope.ingredients.some(i => i.amount > 0)) {
+                	$scope.message = "At least one ingredient is required";
+                	return;
+                }
+
+                if ($scope.currentRecipe.price == undefined ||
+                    $scope.currentRecipe.price == NaN ||
+                    $scope.currentRecipe.price < 0) {
+                    $scope.message = "Price must be at least 0";
+                    return;
+                }
+
+                data = {
+                    'name' : $scope.currentRecipe.name,
+                    'price' : $scope.currentRecipe.price,
+                    'ingredients' : $scope.ingredients.map(i => ({
+                        'ingredient' : i,
+                        'count' : i.amount
+                    }))
+                }
+
+                $http.patch(`/api/v1/recipes/${$scope.currentRecipe.name}`, data)
+                    .then(res => $scope.message = "Recipe edited",
+                        rej => $scope.message = rej.data.message)
+                    .then(() => $http.get("/api/v1/recipes"))
+                    .then(res => $scope.recipes = res.data);
+            }
+        });
+
+        /*]]>*/
+    </script>
+    <div id="background" ng-app="myApp" ng-controller="controller">
+        <h1 class="title">Edit Recipe</h1>
+
+        <select name="Recipe" id="recipe-selector" ng-model="currentRecipe"
+            ng-options="recipe as recipe.name for recipe in recipes">
+            <option value="">Select a recipe</option>
+        </select>
+        <div class="section" id="price">
+            <h2>Price</h2>
+            <input type="number" min="0" ng-model="currentRecipe.price">
+        </div>
+        <div class="section" id="ingredients">
+            <h2>Ingredients</h2>
+            <div id="ingredients-grid">
+                <div class="ingredient" ng-repeat="ingredient in ingredients">
+                    <div>{{ingredient.name}}</div>
+                    <input type="number" min="0" ng-model="ingredient.amount">
+                </div>
+            </div>
+        </div>
+        <div class="bottom-row">
+            <button id="reset-btn" ng-click="reset()">Reset Form</button>
+            <div>{{message}}</div>
+            <div>
+                <button id="home-btn" ng-click="home()">Go Home</button>
+                <button id="save-btn" ng-click="submit()">Save Recipe</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
