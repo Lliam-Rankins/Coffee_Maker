@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/ingredient-style.css" />
+  <title>Add Ingredient</title>
+</head>
+<body>
+  <script	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
+	<script>
+    /*<![CDATA[*/ 
+
+    var app = angular.module('addIngredient', []);
+    app.controller('populateCtrl', function($scope, $http, $q) {
+    	
+      $scope.reset = function() {
+        $scope.ingredient = {
+          name : '',
+		  amount : ''
+        };
+      }
+
+      $scope.addIngredient = function() {    	  
+      	$scope.success = false;
+		$scope.failure = false;
+
+		$http.post("/api/v1/ingredients", $scope.ingredient)
+		.then(function(response) {
+            $scope.message = "Success"
+        })
+        .catch(function(error) {
+        	$scope.message = error.data.message;
+        });
+		
+		$scope.reset();
+      };
+
+
+    });
+
+    /*]]>*/
+  </script>
+  <div ng-app="addIngredient" ng-controller="populateCtrl">
+    <div id="content-container">
+      <h1>Add Ingredient</h1>
+      <form id="name-amount-form">
+        <div class="input-group" id="name-group">
+          <label for="rname">Name</label><br>
+          <input type="text" id="rname" ng-model="ingredient.name" required="true" placeholder='Try "Coffee" or "Tea"'><br>
+        </div>
+        <div class="input-group" id="amount-group">
+          <label for="ingredient.amount">Initial Amount</label><br>
+          <input type="number" id="amount" ng-model="ingredient.amount" required="true" placeholder="Enter 1 or More">  
+        </div>
+      </form>
+      <div id="button-container">
+        <!-- Reset Button, clears fields -->
+        <button id="reset" ng-click="reset()">Reset Form</button>
+        <div id="button-group">
+          <a href="/index"><button id="home">Home</button></a>
+          <button id="submit" ng-click=addIngredient()>Add Ingredient</button>      
+        </div>
+      </div>
+      <p>{{message}}</p>
+    </div>
+  </div>
+</body>
+</html>
