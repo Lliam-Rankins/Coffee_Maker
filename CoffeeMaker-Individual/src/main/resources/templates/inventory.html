@@ -147,6 +147,7 @@
                         .then(res => {
                             $scope.message = "Ingredients added";
                             ing.oldAmount += ing.amount;
+                            ing.amount = 0;
                         }, 
                         rej => {
                             $scope.message = rej.data.message;
@@ -163,6 +164,14 @@
     </script>
     <div id="background" ng-app="myApp" ng-controller="controller">
         <h1 class="title">Add Inventory</h1>
+        <div class="panel panel-default">
+			<div class="panel-heading">
+				<span class="lead" ><strong>View Inventory</strong></span>
+			</div>
+			<div ng-repeat="ingredient in ingredients">
+        		{{ ingredient.name }}: {{ ingredient.oldAmount }}<br />
+    		</div>
+    		<br />
         <div class="section" id="ingredients">
             <h2>Ingredients</h2>
             <div id="ingredients-grid">
