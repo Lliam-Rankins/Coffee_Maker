@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+	
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
+    
+    <style>
+	input[type=text] {
+  		width: 100%;
+  		padding: 12px 20px;
+  		margin: 8px 0;
+  		box-sizing: border-box;
+  		border-radius: 4px;
+		font-size: 20px;
+	}
+	
+    body {
+  	background-color: #f8d8af;
+	}
+    .username {
+    	position: fixed;
+        transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+        position: fixed;
+        top: 260px;
+    }
+	.subheading{
+		font-family: 'Source Code Pro', monospace;
+		font-weight: bold;
+		font-size: 35px;
+		position: fixed;
+		top: 190px;
+		transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+		
+	
+	
+	}
+	    
+	.password {
+    	position: fixed;
+        transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+        position: fixed;
+        top: 325px;
+	}
+    
+    button{
+    	background-color: #572e16;
+    	color: white;
+		border-radius: 8px;
+		font-size: 23px;
+		height: 40px;
+		width: 250px;
+		font-weight: bold;
+		transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+		position: fixed;
+		top: 410px;
+
+
+    }
+    
+
+	h1 {
+ 		text-align: center;
+ 		font-family: 'Source Code Pro', monospace;
+ 		font-size: 70px;
+        position: fixed;
+        top: 30px;
+        transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+	}
+    </style>
+    <h1> CoffeeMaker </h1>
+    
+
+
+</head>
+
+<body>
+	<div class ="subheading">
+		Create Staff Account
+	</div>
+	<form>
+		<div class="username">
+	    	<input type="text" size="50" placeholder="Username">
+	    </div>
+	    <div class="password">
+	    	<input type="text" size="50" placeholder="Password">
+	    </div>
+	    <button>Create Account</button>
+
+	   <a href="/manager">Home</a>
+	</form>
+    <script>
+    	/*<![CDATA[*/
+        /*]]>*/
+    </script>
+</body>
+</html>
