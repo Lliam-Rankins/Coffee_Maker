@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import edu.ncsu.csc.CoffeeMaker.models.Recipe;
+import edu.ncsu.csc.CoffeeMaker.models.Order;
+import edu.ncsu.csc.CoffeeMaker.services.OrderService;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
  * This is the controller that holds the REST endpoints that handle CRUD
@@ -47,7 +49,7 @@ public class APIOrderController extends APIController {
      */
     @GetMapping ( BASE_PATH + "/recipes" )
     public ResponseEntity getOrders () {
-        return new ResponseEntity( recipesToJSON( service.findAll() ), HttpStatus.OK );
+        return new ResponseEntity( "Implement getOrders, needs json?", HttpStatus.OK );
     }
 
     /**
@@ -60,10 +62,11 @@ public class APIOrderController extends APIController {
      */
     @GetMapping ( BASE_PATH + "/orders/{id}" )
     public ResponseEntity getOrder ( @PathVariable final Long id ) {
-        final Recipe order = service.findById( id );
+        final Order order = service.findById( id );
         return null == order
                 ? new ResponseEntity( errorResponse( "No order found with id " + id ), HttpStatus.NOT_FOUND )
-                : new ResponseEntity( order.toJson(), HttpStatus.OK );
+                : new ResponseEntity( "TODO", HttpStatus.OK );
+        // TODO: order.toJson()
     }
 
     /**
@@ -78,13 +81,7 @@ public class APIOrderController extends APIController {
      */
     @PostMapping ( BASE_PATH + "/orders" )
     public ResponseEntity createOrder ( @RequestBody final Order order ) {
-        try {
-            saveAPIRecipeToDB( order );
-        }
-        catch ( final IllegalArgumentException e ) {
-            return new ResponseEntity( errorResponse( "Recipe with unknown ingredient given" ),
-                    HttpStatus.BAD_REQUEST );
-        }
+        service.save( order );
         return new ResponseEntity( successResponse( order.getId() + " successfully created" ), HttpStatus.OK );
     }
 
@@ -122,15 +119,15 @@ public class APIOrderController extends APIController {
             return new ResponseEntity( errorResponse( "No order given" ), HttpStatus.NOT_FOUND );
         }
 
-        order = service.findById( id );
+        final Order oldOrder = service.findById( id );
 
-        if ( order = null ) {
+        if ( oldOrder == null ) {
             return new ResponseEntity( errorResponse( "No order with given Id." ), HttpStatus.BAD_REQUEST );
         }
 
-        order.setStatus( newOrder.getStatus() );
+        oldOrder.setStatus( newOrder.getStatus() );
 
-        service.save( order );
+        service.save( oldOrder );
 
         return new ResponseEntity( successResponse( id + " was updated successfully" ), HttpStatus.OK );
     }
