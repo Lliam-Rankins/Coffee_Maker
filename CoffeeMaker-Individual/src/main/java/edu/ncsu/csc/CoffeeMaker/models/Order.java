@@ -5,6 +5,11 @@ import java.util.Objects;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
+
+/**
+* @author cpcours2
+*/
+
 public class Order extends DomainObject {
 
     /** Order id */
