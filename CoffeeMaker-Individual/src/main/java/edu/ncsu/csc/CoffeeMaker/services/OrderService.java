@@ -6,7 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
-import edu.ncsu.csc.CoffeeMaker.models.Recipe;
+import edu.ncsu.csc.CoffeeMaker.models.Order;
+import edu.ncsu.csc.CoffeeMaker.repositories.OrderRepository;
 
 /**
  * The RecipeService is used to handle CRUD operations on the Recipe model. In
@@ -39,8 +40,8 @@ public class OrderService extends Service<Order, Long> {
      *            Name of the recipe to find
      * @return found recipe, null if none
      */
-    public Recipe findByID ( final String name ) {
-        return orderRepository.findByID( name );
+    public Order findByID ( final int id ) {
+        return orderRepository.findById( id );
     }
 
 }

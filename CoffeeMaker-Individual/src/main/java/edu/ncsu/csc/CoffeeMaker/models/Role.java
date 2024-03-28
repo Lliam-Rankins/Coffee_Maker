@@ -1,9 +1,11 @@
 package edu.ncsu.csc.CoffeeMaker.models;
 
+import java.io.Serializable;
+
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
-public class Role {
+public class Role extends DomainObject {
 
     /** Role id */
     @Id
@@ -121,6 +123,12 @@ public class Role {
      */
     public void setAddStaffAccount ( final Boolean addStaffAccount ) {
         this.addStaffAccount = addStaffAccount;
+    }
+
+    @Override
+    public Serializable getId () {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }
