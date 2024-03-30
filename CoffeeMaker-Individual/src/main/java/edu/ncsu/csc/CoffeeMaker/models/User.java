@@ -7,6 +7,7 @@ import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.validation.constraints.Min;
 
@@ -32,10 +33,13 @@ public class User extends DomainObject {
     @Min ( 0 )
     private String      password;
 
+    @ManyToOne
     private Role        role;
 
     /** List of ingredients in the recipe. **/
-    @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true, mappedBy = "user" )
+    // @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER,
+    // orphanRemoval = true, mappedBy = "User" )
+    @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true )
     private List<Order> orders;
 
     /**

@@ -2,15 +2,17 @@ package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.util.Objects;
 
+import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
 import com.google.gson.Gson;
+import javax.persistence.ManyToOne;
 
 /**
  * @author cpcours2
  */
-
+@Entity
 public class Order extends DomainObject {
 
     /** Order id */
@@ -22,6 +24,7 @@ public class Order extends DomainObject {
     private String status;
 
     /** Recipe ordered */
+    @ManyToOne
     private Recipe recipe;
 
     public Order () {
