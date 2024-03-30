@@ -36,12 +36,12 @@ public class RoleService extends Service<Role, Long> {
     /**
      * Find a role with the provided name
      *
-     * @param name
+     * @param roleName
      *            Name of the role to find
      * @return found role, null if none
      */
-    public Role findByName ( final String name ) {
-        return roleRepository.findByName( name );
+    public Role findByName ( final String roleName ) {
+        return roleRepository.findByRoleName( roleName );
     }
 
 }

@@ -47,7 +47,7 @@ public class APIOrderController extends APIController {
      *
      * @return JSON representation of all recipes in the system
      */
-    @GetMapping ( BASE_PATH + "/recipes" )
+    @GetMapping ( BASE_PATH + "/orders" )
     public ResponseEntity getOrders () {
         return new ResponseEntity( "Implement getOrders, needs json?", HttpStatus.OK );
     }

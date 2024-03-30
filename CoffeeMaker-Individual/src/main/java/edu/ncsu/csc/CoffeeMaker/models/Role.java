@@ -2,9 +2,11 @@ package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.io.Serializable;
 
+import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
+@Entity
 public class Role extends DomainObject {
 
     /** Role id */
@@ -16,23 +18,23 @@ public class Role extends DomainObject {
     private String  roleName;
 
     /** If the Role can make coffee **/
-    private Boolean makeCoffee;
+    private boolean makeCoffee;
 
     /** If the Role can add ingredients **/
-    private Boolean addIngredients;
+    private boolean addIngredients;
 
     /** If the Role can add ingredient type **/
-    private Boolean addIngredientType;
+    private boolean addIngredientType;
 
     /** If the Role can add staff accounts **/
-    private Boolean addStaffAccount;
+    private boolean addStaffAccount;
 
     public Role () {
         this.roleName = null;
-        this.makeCoffee = null;
-        this.addIngredients = null;
-        this.addIngredientType = null;
-        this.addStaffAccount = null;
+        this.makeCoffee = false;
+        this.addIngredients = false;
+        this.addIngredientType = false;
+        this.addStaffAccount = false;
     }
 
     /**
@@ -68,7 +70,7 @@ public class Role extends DomainObject {
     /**
      * @return the makeCoffee
      */
-    public Boolean getMakeCoffee () {
+    public boolean getMakeCoffee () {
         return makeCoffee;
     }
 
@@ -76,14 +78,14 @@ public class Role extends DomainObject {
      * @param makeCoffee
      *            the makeCoffee to set
      */
-    public void setMakeCoffee ( final Boolean makeCoffee ) {
+    public void setMakeCoffee ( final boolean makeCoffee ) {
         this.makeCoffee = makeCoffee;
     }
 
     /**
      * @return the addIngredients
      */
-    public Boolean getAddIngredients () {
+    public boolean getAddIngredients () {
         return addIngredients;
     }
 
@@ -91,14 +93,14 @@ public class Role extends DomainObject {
      * @param addIngredients
      *            the addIngredients to set
      */
-    public void setAddIngredients ( final Boolean addIngredients ) {
+    public void setAddIngredients ( final boolean addIngredients ) {
         this.addIngredients = addIngredients;
     }
 
     /**
      * @return the addIngredientType
      */
-    public Boolean getAddIngredientType () {
+    public boolean getAddIngredientType () {
         return addIngredientType;
     }
 
@@ -106,14 +108,14 @@ public class Role extends DomainObject {
      * @param addIngredientType
      *            the addIngredientType to set
      */
-    public void setAddIngredientType ( final Boolean addIngredientType ) {
+    public void setAddIngredientType ( final boolean addIngredientType ) {
         this.addIngredientType = addIngredientType;
     }
 
     /**
      * @return the addStaffAccount
      */
-    public Boolean getAddStaffAccount () {
+    public boolean getAddStaffAccount () {
         return addStaffAccount;
     }
 
@@ -121,7 +123,7 @@ public class Role extends DomainObject {
      * @param addStaffAccount
      *            the addStaffAccount to set
      */
-    public void setAddStaffAccount ( final Boolean addStaffAccount ) {
+    public void setAddStaffAccount ( final boolean addStaffAccount ) {
         this.addStaffAccount = addStaffAccount;
     }
 
