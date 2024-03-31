@@ -36,7 +36,7 @@ public class User extends DomainObject {
 
     /** List of ingredients in the recipe. **/
     @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true, mappedBy = "user" )
-    private List<Order> orders;
+    private List<Orders> orders;
 
     /**
      * Creates a default recipe for the coffee maker.
@@ -80,7 +80,7 @@ public class User extends DomainObject {
         return "" + userId + "," + name + "," + role + "," + orders;
     }
 
-    public List<Order> getOrders () {
+    public List<Orders> getOrders () {
         return orders;
     }
 
