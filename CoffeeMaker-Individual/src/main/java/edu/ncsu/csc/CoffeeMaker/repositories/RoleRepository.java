@@ -7,13 +7,13 @@ import edu.ncsu.csc.CoffeeMaker.models.Role;
 public interface RoleRepository extends JpaRepository<Role, Long> {
 
     /**
-     * Finds a Recipe object with the provided name. Spring will generate code
-     * to make this happen.
+     * Finds a Role object with the provided name. Spring will generate code to
+     * make this happen.
      *
-     * @param name
+     * @param roleName
      *            Name of the role
      * @return Found role, null if none.
      */
-    Role findByName ( String name );
+    Role findByRoleName ( String roleName );
 
 }

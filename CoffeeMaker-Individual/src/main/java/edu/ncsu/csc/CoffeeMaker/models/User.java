@@ -23,20 +23,20 @@ public class User extends DomainObject {
     /** user id */
     @Id
     @GeneratedValue
-    private Long        userId;
+    private Long         userId;
 
     /** User username */
-    private String      name;
+    private String       name;
 
     /** Recipe price */
     @Min ( 0 )
-    private String      password;
+    private String       password;
 
-    private Role        role;
+    private Role         role;
 
     /** List of ingredients in the recipe. **/
     @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true, mappedBy = "user" )
-    private List<Orders> orders;
+    private List<Orders> o;
 
     /**
      * Creates a default recipe for the coffee maker.
@@ -77,11 +77,11 @@ public class User extends DomainObject {
 
     @Override
     public String toString () {
-        return "" + userId + "," + name + "," + role + "," + orders;
+        return "" + userId + "," + name + "," + role + "," + o;
     }
 
     public List<Orders> getOrders () {
-        return orders;
+        return o;
     }
 
     public Role getRole () {
