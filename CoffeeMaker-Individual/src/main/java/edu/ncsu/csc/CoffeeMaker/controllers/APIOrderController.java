@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc.CoffeeMaker.models.Orders;
-import edu.ncsu.csc.CoffeeMaker.services.OrderService;
+import edu.ncsu.csc.CoffeeMaker.services.OrdersService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
@@ -34,7 +34,7 @@ public class APIOrderController extends APIController {
      * manipulating the Order model
      */
     @Autowired
-    private OrderService service;
+    private OrdersService service;
 
     /**
      * UserService object used for verifying permissions

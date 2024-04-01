@@ -2,8 +2,10 @@ package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.util.Objects;
 
+import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 
 import com.google.gson.Gson;
 
@@ -11,6 +13,7 @@ import com.google.gson.Gson;
  * @author cpcours2
  */
 
+@Entity
 public class Orders extends DomainObject {
 
     /** Order id */
@@ -22,7 +25,13 @@ public class Orders extends DomainObject {
     private String status;
 
     /** Recipe ordered */
+    @ManyToOne
     private Recipe recipe;
+
+    /** User that placed this order */
+    @ManyToOne
+
+    private User   user;
 
     public Orders () {
         super();
