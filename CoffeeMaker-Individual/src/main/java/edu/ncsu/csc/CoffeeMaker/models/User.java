@@ -2,13 +2,10 @@ package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.util.List;
 
-import javax.persistence.CascadeType;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
 import javax.validation.constraints.Min;
 
 /**
@@ -24,23 +21,22 @@ public class User extends DomainObject {
     /** user id */
     @Id
     @GeneratedValue
-    private Long        userId;
+    private Long   userId;
 
     /** User username */
-    private String      name;
+    private String name;
 
     /** Recipe price */
     @Min ( 0 )
-    private String      password;
+    private String password;
 
     @ManyToOne
-    private Role        role;
+    private Role   role;
 
     /** List of ingredients in the recipe. **/
     // @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER,
-    // orphanRemoval = true, mappedBy = "User" )
-    @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true )
-    private List<Order> orders;
+    // orphanRemoval = true, mappedBy = "user" )
+    // private List<Orders> o;
 
     /**
      * Creates a default recipe for the coffee maker.
@@ -81,11 +77,11 @@ public class User extends DomainObject {
 
     @Override
     public String toString () {
-        return "" + userId + "," + name + "," + role + "," + orders;
+        return "" + userId + "," + name + "," + role + ",";// + o;
     }
 
-    public List<Order> getOrders () {
-        return orders;
+    public List<Orders> getOrders () {
+        return null;// o;
     }
 
     public Role getRole () {

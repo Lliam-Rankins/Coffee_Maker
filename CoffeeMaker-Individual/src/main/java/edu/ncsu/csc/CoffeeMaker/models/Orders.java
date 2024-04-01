@@ -7,11 +7,14 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 
+import com.google.gson.Gson;
+
 /**
  * @author cpcours2
  */
+
 @Entity
-public class Order extends DomainObject {
+public class Orders extends DomainObject {
 
     /** Order id */
     @Id
@@ -25,9 +28,19 @@ public class Order extends DomainObject {
     @ManyToOne
     private Recipe recipe;
 
-    public Order () {
-        this.status = "";
-        this.recipe = null;
+    /** User that placed this order */
+    @ManyToOne
+
+    private User   user;
+
+    public Orders () {
+        super();
+    }
+
+    public Orders ( final Recipe r, final String status ) {
+        super();
+        this.recipe = r;
+        this.status = status;
     }
 
     /**
@@ -51,18 +64,38 @@ public class Order extends DomainObject {
         this.id = id;
     }
 
+    /**
+     * retrieve the current recipe in the order
+     *
+     * @return recipe
+     */
     public Recipe getRecipe () {
         return recipe;
     }
 
+    /**
+     * Update the recipe in the order
+     *
+     * @param recipe
+     */
     public void setRecipe ( final Recipe recipe ) {
         this.recipe = recipe;
     }
 
+    /**
+     * retrieve the status of an order
+     *
+     * @return status
+     */
     public String getStatus () {
         return status;
     }
 
+    /**
+     * Set the status of an order
+     *
+     * @param status
+     */
     public void setStatus ( final String status ) {
         this.status = status;
     }
@@ -90,9 +123,19 @@ public class Order extends DomainObject {
         if ( getClass() != obj.getClass() ) {
             return false;
         }
-        final Order other = (Order) obj;
+        final Orders other = (Orders) obj;
         return Objects.equals( id, other.id ) && Objects.equals( recipe, other.recipe )
                 && Objects.equals( status, other.status );
+    }
+
+    /**
+     * creates a json representation of an Ingredient
+     *
+     * @return the json string of the ingredient
+     */
+    public String toJson () {
+        final Gson gson = new Gson();
+        return gson.toJson( this );
     }
 
 }

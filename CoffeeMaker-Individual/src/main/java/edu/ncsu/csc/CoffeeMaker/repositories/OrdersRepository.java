@@ -2,9 +2,9 @@ package edu.ncsu.csc.CoffeeMaker.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import edu.ncsu.csc.CoffeeMaker.models.Order;
+import edu.ncsu.csc.CoffeeMaker.models.Orders;
 
-public interface OrderRepository extends JpaRepository<Order, Long> {
+public interface OrdersRepository extends JpaRepository<Orders, Long> {
 
     /**
      * Finds a Order object with the provided id. Spring will generate code to
@@ -14,6 +14,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
      *            id of the order
      * @return Found recipe, null if none.
      */
-    Order findById ( int id );
+    Orders findById ( int id );
 
 }

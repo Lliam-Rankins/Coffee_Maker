@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import edu.ncsu.csc.CoffeeMaker.models.Order;
-import edu.ncsu.csc.CoffeeMaker.services.OrderService;
+import edu.ncsu.csc.CoffeeMaker.models.Orders;
+import edu.ncsu.csc.CoffeeMaker.services.OrdersService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
@@ -34,7 +34,7 @@ public class APIOrderController extends APIController {
      * manipulating the Order model
      */
     @Autowired
-    private OrderService service;
+    private OrdersService service;
 
     /**
      * UserService object used for verifying permissions
@@ -62,7 +62,7 @@ public class APIOrderController extends APIController {
      */
     @GetMapping ( BASE_PATH + "/orders/{id}" )
     public ResponseEntity getOrder ( @PathVariable final Long id ) {
-        final Order order = service.findById( id );
+        final Orders order = service.findById( id );
         return null == order
                 ? new ResponseEntity( errorResponse( "No order found with id " + id ), HttpStatus.NOT_FOUND )
                 : new ResponseEntity( "TODO", HttpStatus.OK );
@@ -80,7 +80,7 @@ public class APIOrderController extends APIController {
      *         the repository, or an error if it could not be
      */
     @PostMapping ( BASE_PATH + "/orders" )
-    public ResponseEntity createOrder ( @RequestBody final Order order ) {
+    public ResponseEntity createOrder ( @RequestBody final Orders order ) {
         service.save( order );
         return new ResponseEntity( successResponse( order.getId() + " successfully created" ), HttpStatus.OK );
     }
@@ -97,7 +97,7 @@ public class APIOrderController extends APIController {
      */
     @DeleteMapping ( BASE_PATH + "/orders/{id}" )
     public ResponseEntity deleteRecipe ( @PathVariable final Long id ) {
-        final Order order = service.findById( id );
+        final Orders order = service.findById( id );
         if ( null == order ) {
             return new ResponseEntity( errorResponse( "No order found for id " + id ), HttpStatus.NOT_FOUND );
         }
@@ -114,12 +114,12 @@ public class APIOrderController extends APIController {
      * @return a response entity
      */
     @PatchMapping ( BASE_PATH + "/order/{id}" )
-    public ResponseEntity editOrder ( @PathVariable final Long id, @RequestBody final Order newOrder ) {
+    public ResponseEntity editOrder ( @PathVariable final Long id, @RequestBody final Orders newOrder ) {
         if ( newOrder == null ) {
             return new ResponseEntity( errorResponse( "No order given" ), HttpStatus.NOT_FOUND );
         }
 
-        final Order oldOrder = service.findById( id );
+        final Orders oldOrder = service.findById( id );
 
         if ( oldOrder == null ) {
             return new ResponseEntity( errorResponse( "No order with given Id." ), HttpStatus.BAD_REQUEST );
