@@ -1,0 +1,122 @@
+package edu.ncsu.csc.CoffeeMaker.controllers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * This is the controller that holds the REST endpoints that handle CRUD
+ * operations for Users.
+ *
+ * @author Cole Sanders
+ */
+@SuppressWarnings ( { "unchecked", "rawtypes" } )
+@RestController
+public class APIUserController extends APIController {
+
+    /**
+     * IngredientService object that is autowired in by Spring to allow for
+     * manipulating the Ingredient model
+     */
+    @Autowired
+    private userService userService;
+
+    /**
+     * REST API method that allows GET access to all users.
+     *
+     * @return response to the request.
+     */
+    @GetMapping ( BASE_PATH + "users/" )
+    public ResponseEntity getUsers () {
+        return new ResponseEntity( usersToJSON( userService.findAll() ), HttpStatus.OK );
+    }
+
+    /**
+     * REST API method that allows GET access to users by user name.
+     *
+     * @param userName
+     *            users user name
+     * @return response to the request.
+     */
+    @GetMapping ( BASE_PATH + "users/{name}" )
+    public ResponseEntity getUser ( @PathVariable final String name ) {
+        final User us = userService.findByName( name );
+        if ( null == us ) {
+            return new ResponseEntity( HttpStatus.NOT_FOUND );
+        }
+        return new ResponseEntity( us.toJson(), HttpStatus.OK );
+    }
+
+    /**
+     * REST API method that allows POST access to users. Creates a new user by
+     * converting the JSON RequestBody to an user.
+     *
+     * @param user
+     *            the user json
+     * @return the response to the request, containing the newly updated user
+     *         and a success status code if creation was successful.
+     */
+    @PostMapping ( BASE_PATH + "/users" )
+    public ResponseEntity createUser ( @RequestBody final User user ) {
+        if ( null != userService.findByName( user.getName() ) ) {
+            return new ResponseEntity( errorResponse( "User " + user.getName() + " already exists" ),
+                    HttpStatus.CONFLICT );
+        }
+        if ( ingredient.getAmount() < 1 ) {
+            return new ResponseEntity( errorResponse( "\"Amount\" must be a number greater than zero" ),
+                    HttpStatus.BAD_REQUEST );
+        }
+        if ( user.getName().length() == 0 ) {
+            return new ResponseEntity( errorResponse( "User cannot have an empty name" ), HttpStatus.BAD_REQUEST );
+        }
+        userService.save( user );
+        return new ResponseEntity( user, HttpStatus.OK );
+
+    }
+
+    /**
+     * REST API method that allows DELETE access to the User model. Deletes the
+     * user with a matching name if one is found
+     *
+     * @param name
+     *            the user name of the user to delete
+     * @return the response to the request
+     */
+    @DeleteMapping ( BASE_PATH + "/users/{name}" )
+    public ResponseEntity deleteUser ( @PathVariable final String name ) {
+        final User user = userService.findByName( name );
+        if ( null == user ) {
+            return new ResponseEntity( HttpStatus.NOT_FOUND );
+        }
+        userService.delete( user );
+        return new ResponseEntity( HttpStatus.OK );
+    }
+
+    /**
+     * REST API method to provide PUT access to all users.
+     *
+     * @param name
+     *            the name of the user to update
+     * @param user
+     *            the JSON of the new user information
+     * @return the response to the request
+     */
+    @PutMapping ( BASE_PATH + "/users/{name}" )
+    public ResponseEntity updateUser ( @PathVariable final String name, @RequestBody final User user ) {
+        final User oldUser = userService.findByName( name );
+        if ( null == oldUser ) {
+            return new ResponseEntity( HttpStatus.NOT_FOUND );
+        }
+        deleteUser( oldUser );
+        userService.save( user );
+        return new ResponseEntity( HttpStatus.OK );
+    }
+
+}

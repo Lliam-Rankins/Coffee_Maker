@@ -105,6 +105,7 @@ public class APIRecipeTest {
             // Try getting a Mocha
             res = mvc.perform( get( "/api/v1/recipes/Mocha" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
+            System.out.print( res );
             assertTrue( res.contains( "456" ) );
 
             // Try getting a Latte
