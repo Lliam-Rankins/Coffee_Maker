@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
 import edu.ncsu.csc.CoffeeMaker.models.Orders;
-import edu.ncsu.csc.CoffeeMaker.repositories.OrderRepository;
+import edu.ncsu.csc.CoffeeMaker.repositories.OrdersRepository;
 
 /**
  * The RecipeService is used to handle CRUD operations on the Recipe model. In
@@ -19,14 +19,14 @@ import edu.ncsu.csc.CoffeeMaker.repositories.OrderRepository;
  */
 @Component
 @Transactional
-public class OrderService extends Service<Orders, Long> {
+public class OrdersService extends Service<Orders, Long> {
 
     /**
      * RecipeRepository, to be autowired in by Spring and provide CRUD
      * operations on Recipe model.
      */
     @Autowired
-    private OrderRepository orderRepository;
+    private OrdersRepository orderRepository;
 
     @Override
     protected JpaRepository<Orders, Long> getRepository () {

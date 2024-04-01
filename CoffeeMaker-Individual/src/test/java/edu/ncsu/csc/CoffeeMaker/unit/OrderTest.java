@@ -14,21 +14,21 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import edu.ncsu.csc.CoffeeMaker.TestConfig;
 import edu.ncsu.csc.CoffeeMaker.models.Ingredient;
-import edu.ncsu.csc.CoffeeMaker.models.Order;
+import edu.ncsu.csc.CoffeeMaker.models.Orders;
 import edu.ncsu.csc.CoffeeMaker.models.Recipe;
-import edu.ncsu.csc.CoffeeMaker.services.OrderService;
+import edu.ncsu.csc.CoffeeMaker.services.OrdersService;
 import edu.ncsu.csc.CoffeeMaker.services.RecipeService;
 
 @ExtendWith ( SpringExtension.class )
 @EnableAutoConfiguration
 @SpringBootTest ( classes = TestConfig.class )
-class OrderTest {
+class OrdersTest {
 
     @Autowired
     private RecipeService rService;
 
     @Autowired
-    private OrderService  oService;
+    private OrdersService oService;
 
     @BeforeEach
     public void setup () {
@@ -59,16 +59,16 @@ class OrderTest {
     }
 
     @Test
-    void testOrder () {
+    void testOrders () {
         final Recipe coffee = rService.findByName( "Coffee" );
-        final Order o = new Order( coffee, "Preparing your order" );
+        final Orders o = new Orders( coffee, "Preparing your order" );
         assertEquals( coffee, o.getRecipe() );
         assertEquals( "Preparing your order", o.getStatus() );
     }
 
     @Test
-    void testUpdateOrder () {
-        final Order o = new Order();
+    void testUpdateOrders () {
+        final Orders o = new Orders();
         assertNull( o.getRecipe() );
         assertNull( o.getStatus() );
 
