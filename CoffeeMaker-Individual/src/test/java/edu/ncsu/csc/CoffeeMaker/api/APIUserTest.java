@@ -23,6 +23,8 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import edu.ncsu.csc.CoffeeMaker.models.Recipe;
+import edu.ncsu.csc.CoffeeMaker.models.User;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -55,9 +57,9 @@ public class APIUserTest {
     @Test
     @Transactional
     public void testGetUsers () {
-        final User user1 = User();
-        final User user2 = User();
-        final User user3 = User();
+        final User user1 = new User();
+        final User user2 = new User();
+        final User user3 = new User();
 
         String res;
         try {
@@ -82,9 +84,9 @@ public class APIUserTest {
     @Test
     @Transactional
     public void testGetUser () {
-        final User user1 = User();
-        final User user2 = User();
-        final User user3 = User();
+        final User user1 = new User();
+        final User user2 = new User();
+        final User user3 = new User();
 
         String res;
         try {
@@ -118,9 +120,9 @@ public class APIUserTest {
     @Test
     @Transactional
     public void testPostUser () {
-        final User user1 = User();
-        final User user2 = User();
-        final User user3 = User();
+        final User user1 = new User();
+        final User user2 = new User();
+        final User user3 = new User();
 
         String res;
         try {
@@ -152,13 +154,13 @@ public class APIUserTest {
     public void testPutUser () {
         /* Tests a recipe with a duplicate name to make sure it's rejected */
 
-        Assertions.assertEquals( 0, service.findAll().size(), "There should be no Users in the CoffeeMaker" );
-        final User user1;
+        Assertions.assertEquals( 0, userService.findAll().size(), "There should be no Users in the CoffeeMaker" );
+        final User user1 = new User();
 
         userService.save( user1 );
 
         final Recipe user2;
-        mvc.perform( post( "/api/v1/recipes" ).contentType( MediaType.APPLICATION_JSON ).content( user2.toJson() ) )
+        mvc.perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON ).content( user2.toJson() ) )
                 .andExpect( status().is4xxClientError() );
 
         Assertions.assertEquals( 1, userService.findAll().size(), "There should only one user in the CoffeeMaker" );

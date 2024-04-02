@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import edu.ncsu.csc.CoffeeMaker.models.User;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
+
 /**
  * This is the controller that holds the REST endpoints that handle CRUD
  * operations for Users.
@@ -26,7 +29,7 @@ public class APIUserController extends APIController {
      * manipulating the Ingredient model
      */
     @Autowired
-    private userService userService;
+    private UserService userService;
 
     /**
      * REST API method that allows GET access to all users.
@@ -65,17 +68,20 @@ public class APIUserController extends APIController {
      */
     @PostMapping ( BASE_PATH + "/users" )
     public ResponseEntity createUser ( @RequestBody final User user ) {
-        if ( null != userService.findByName( user.getName() ) ) {
-            return new ResponseEntity( errorResponse( "User " + user.getName() + " already exists" ),
+        if ( null != userService.findByName( user.getUsername() ) ) {
+            return new ResponseEntity( errorResponse( "User " + user.getUsername() + " already exists" ),
                     HttpStatus.CONFLICT );
         }
-        if ( ingredient.getAmount() < 1 ) {
-            return new ResponseEntity( errorResponse( "\"Amount\" must be a number greater than zero" ),
-                    HttpStatus.BAD_REQUEST );
+        if ( user.getUsername().length() == 0 ) {
+            return new ResponseEntity( errorResponse( "User cannot have an empty username" ), HttpStatus.BAD_REQUEST );
         }
-        if ( user.getName().length() == 0 ) {
-            return new ResponseEntity( errorResponse( "User cannot have an empty name" ), HttpStatus.BAD_REQUEST );
+        if ( user.getPassword().length() == 0 ) {
+            return new ResponseEntity( errorResponse( "User cannot have an empty password" ), HttpStatus.BAD_REQUEST );
         }
+        if ( user.getRole() == null ) {
+            return new ResponseEntity( errorResponse( "User must have a role" ), HttpStatus.BAD_REQUEST );
+        }
+
         userService.save( user );
         return new ResponseEntity( user, HttpStatus.OK );
 
@@ -114,7 +120,9 @@ public class APIUserController extends APIController {
         if ( null == oldUser ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
         }
-        deleteUser( oldUser );
+
+        oldUser.setUsername( user.getUsername() );
+
         userService.save( user );
         return new ResponseEntity( HttpStatus.OK );
     }

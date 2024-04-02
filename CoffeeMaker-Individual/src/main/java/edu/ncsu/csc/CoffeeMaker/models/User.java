@@ -13,6 +13,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.validation.constraints.Min;
 
+import com.google.gson.Gson;
+
 /**
  * Recipe for the coffee maker. Recipe is tied to the database using Hibernate
  * libraries. See RecipeRepository and RecipeService for the other two pieces
@@ -29,7 +31,7 @@ public class User extends DomainObject {
     private Long               userId;
 
     /** User username */
-    private String             name;
+    private String             username;
 
     /** Recipe price */
     @Min ( 0 )
@@ -71,18 +73,46 @@ public class User extends DomainObject {
     }
 
     /**
-     * Sets the recipe name.
+     * Sets the username.
      *
-     * @param name
-     *            The name to set.
+     * @param username
+     *            The username to set.
      */
-    public void setName ( final String name ) {
-        this.name = name;
+    public void setUsername ( final String username ) {
+        this.username = username;
+    }
+
+    /**
+     * Returns the username
+     *
+     * @return String, user's Username
+     */
+    public String getUsername () {
+        return this.username;
+    }
+
+    /**
+     * Sets the password.
+     *
+     * @param password
+     *            The password to set.
+     */
+    public void setPassword ( final String password ) {
+        this.password = password;
+    }
+
+    /**
+     * Returns the password
+     *
+     * @return String, user's password
+     */
+    public String getPassword () {
+        return this.password;
     }
 
     @Override
     public String toString () {
-        return "" + userId + "," + name + "," + role.getRoleName() + "," + o;
+        return "" + userId + "," + username + "," + role.getRoleName() + "," + o;
     }
 
     public List<Orders> getOrders () {
@@ -105,7 +135,7 @@ public class User extends DomainObject {
 
     @Override
     public int hashCode () {
-        return Objects.hash( name, o, password, role, userId );
+        return Objects.hash( username, o, password, role, userId );
     }
 
     @Override
@@ -120,9 +150,19 @@ public class User extends DomainObject {
             return false;
         }
         final User other = (User) obj;
-        return Objects.equals( name, other.name ) && Objects.equals( o, other.o )
+        return Objects.equals( username, other.username ) && Objects.equals( o, other.o )
                 && Objects.equals( password, other.password ) && Objects.equals( role, other.role )
                 && Objects.equals( userId, other.userId );
+    }
+
+    /**
+     * creates a json representation of a User
+     *
+     * @return the json string of the user
+     */
+    public String toJson () {
+        final Gson gson = new Gson();
+        return gson.toJson( this );
     }
 
 }
