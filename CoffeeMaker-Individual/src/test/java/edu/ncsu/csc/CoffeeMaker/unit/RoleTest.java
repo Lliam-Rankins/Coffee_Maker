@@ -68,4 +68,79 @@ public class RoleTest {
 
     }
 
+    @Test
+    public void testRoleService () {
+
+        assertEquals( 0, rService.count() );
+
+        final Role r1 = new Role();
+
+        r1.setAddIngredients( true );
+        r1.setAddIngredientType( true );
+        r1.setAddStaffAccount( true );
+        r1.setMakeCoffee( true );
+        r1.setRoleName( "Manager" );
+
+        rService.save( r1 );
+        assertEquals( 1, rService.count() );
+
+        final Role r1Check = rService.findAll().get( 0 );
+
+        assertNotNull( r1Check );
+        assertTrue( r1Check.getAddIngredients() );
+        assertTrue( r1Check.getAddIngredientType() );
+        assertTrue( r1Check.getAddStaffAccount() );
+        assertTrue( r1Check.getMakeCoffee() );
+        assertEquals( "Manager", r1Check.getRoleName() );
+
+        final Role r1Check2 = rService.findById( r1Check.getRoleID() );
+
+        assertNotNull( r1Check2 );
+        assertTrue( r1Check2.getAddIngredients() );
+        assertTrue( r1Check2.getAddIngredientType() );
+        assertTrue( r1Check2.getAddStaffAccount() );
+        assertTrue( r1Check2.getMakeCoffee() );
+        assertEquals( "Manager", r1Check2.getRoleName() );
+
+    }
+
+    @Test
+    public void testEquals () {
+
+        final Role r1 = new Role();
+
+        r1.setAddIngredients( true );
+        r1.setAddIngredientType( true );
+        r1.setAddStaffAccount( true );
+        r1.setMakeCoffee( true );
+        r1.setRoleName( "Manager" );
+
+        rService.save( r1 );
+
+        assertEquals( 1, rService.count() );
+
+        final Role r1Check = rService.findAll().get( 0 );
+
+        assertEquals( r1, r1Check );
+
+        final Role r2 = new Role();
+
+        r2.setAddIngredients( false );
+        r2.setAddIngredientType( true );
+        r2.setAddStaffAccount( true );
+        r2.setMakeCoffee( true );
+        r2.setRoleName( "Manager" );
+
+        assertFalse( r1.equals( r2 ) );
+
+    }
+
+    @Test
+    public void testRoleID () {
+
+        final Role r1 = new Role();
+        r1.setRoleID( Long.parseLong( "1" ) );
+        assertEquals( Long.parseLong( "1" ), r1.getRoleID().longValue() );
+
+    }
 }
