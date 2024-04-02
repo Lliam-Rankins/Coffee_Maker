@@ -1,6 +1,7 @@
 package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -131,6 +132,28 @@ public class Role extends DomainObject {
     public Serializable getId () {
         // TODO Auto-generated method stub
         return null;
+    }
+
+    @Override
+    public int hashCode () {
+        return Objects.hash( addIngredientType, addIngredients, addStaffAccount, makeCoffee, roleID, roleName );
+    }
+
+    @Override
+    public boolean equals ( final Object obj ) {
+        if ( this == obj ) {
+            return true;
+        }
+        if ( obj == null ) {
+            return false;
+        }
+        if ( getClass() != obj.getClass() ) {
+            return false;
+        }
+        final Role other = (Role) obj;
+        return addIngredientType == other.addIngredientType && addIngredients == other.addIngredients
+                && addStaffAccount == other.addStaffAccount && makeCoffee == other.makeCoffee
+                && Objects.equals( roleID, other.roleID ) && Objects.equals( roleName, other.roleName );
     }
 
 }
