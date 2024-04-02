@@ -82,7 +82,7 @@ public class User extends DomainObject {
 
     @Override
     public String toString () {
-        return "" + userId + "," + name + "," + role + ",";// + o;
+        return "" + userId + "," + name + "," + role.getRoleName() + "," + o;
     }
 
     public List<Orders> getOrders () {

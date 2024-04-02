@@ -1,8 +1,10 @@
 package edu.ncsu.csc.CoffeeMaker.unit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,12 +29,26 @@ class UserTest {
         userRole.setRoleName( "Customer" );
 
         final User testUser = new User();
+
+        assertNull( testUser.getId() );
         assertNull( testUser.getRole() );
+
         assertEquals( 0, testUser.getOrders().size() );
 
         testUser.setRole( userRole );
         assertNotNull( testUser.getRole() );
         assertEquals( userRole, testUser.getRole() );
+
+        final User diffUser = new User();
+        assertFalse( testUser.equals( diffUser ) );
+        assertFalse( testUser.equals( null ) );
+        assertTrue( testUser.equals( testUser ) );
+
+        diffUser.setRole( userRole );
+        assertTrue( testUser.equals( diffUser ) );
+
+        testUser.setName( "Test" );
+        assertEquals( "null,Test,Customer,[]", testUser.toString() );
     }
 
     @Test
