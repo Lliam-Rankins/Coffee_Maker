@@ -134,4 +134,13 @@ public class RoleTest {
         assertFalse( r1.equals( r2 ) );
 
     }
+
+    @Test
+    public void testRoleID () {
+
+        final Role r1 = new Role();
+        r1.setRoleID( Long.parseLong( "1" ) );
+        assertEquals( Long.parseLong( "1" ), r1.getRoleID().longValue() );
+
+    }
 }
