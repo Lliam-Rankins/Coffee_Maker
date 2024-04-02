@@ -1,11 +1,16 @@
 package edu.ncsu.csc.CoffeeMaker.models;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.validation.constraints.Min;
 
 /**
@@ -21,27 +26,27 @@ public class User extends DomainObject {
     /** user id */
     @Id
     @GeneratedValue
-    private Long   userId;
+    private Long               userId;
 
     /** User username */
-    private String name;
+    private String             name;
 
     /** Recipe price */
     @Min ( 0 )
-    private String password;
+    private String             password;
 
     @ManyToOne
-    private Role   role;
+    private Role               role;
 
     /** List of ingredients in the recipe. **/
-    // @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER,
-    // orphanRemoval = true, mappedBy = "user" )
-    // private List<Orders> o;
+    @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true, mappedBy = "user" )
+    private final List<Orders> o;
 
     /**
      * Creates a default recipe for the coffee maker.
      */
     public User () {
+        this.o = new ArrayList<Orders>();
     }
 
     /**
@@ -81,7 +86,7 @@ public class User extends DomainObject {
     }
 
     public List<Orders> getOrders () {
-        return null;// o;
+        return o;
     }
 
     public Role getRole () {
@@ -90,6 +95,34 @@ public class User extends DomainObject {
 
     public void setRole ( final Role role ) {
         this.role = role;
+    }
+
+    public Orders orderCoffee ( final Recipe recipe ) {
+        final Orders ret = new Orders( recipe, "Preparing" );
+        o.add( ret );
+        return ret;
+    }
+
+    @Override
+    public int hashCode () {
+        return Objects.hash( name, o, password, role, userId );
+    }
+
+    @Override
+    public boolean equals ( final Object obj ) {
+        if ( this == obj ) {
+            return true;
+        }
+        if ( obj == null ) {
+            return false;
+        }
+        if ( getClass() != obj.getClass() ) {
+            return false;
+        }
+        final User other = (User) obj;
+        return Objects.equals( name, other.name ) && Objects.equals( o, other.o )
+                && Objects.equals( password, other.password ) && Objects.equals( role, other.role )
+                && Objects.equals( userId, other.userId );
     }
 
 }
