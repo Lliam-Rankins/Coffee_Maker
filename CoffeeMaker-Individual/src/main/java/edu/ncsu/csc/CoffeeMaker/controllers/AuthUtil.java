@@ -14,11 +14,15 @@ import edu.ncsu.csc.CoffeeMaker.models.User;
 import edu.ncsu.csc.CoffeeMaker.services.RoleService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
+/**
+ * A collection of utilities to handle password authentication and cookies.
+ *
+ * These resources were used when creating this class:
+ * https://attacomsian.com/blog/cookies-spring-boot
+ * https://www.baeldung.com/sha-256-hashing-java
+ * https://stackoverflow.com/questions/2418485/how-do-i-convert-a-byte-array-to-base64-in-java
+ */
 public class AuthUtil {
-    /** User Service used to look up user by cookie string */
-    @Autowired
-    private static UserService userService;
-
     /** Role Service used to match new users with their role */
     @Autowired
     private static RoleService roleService;
@@ -51,17 +55,19 @@ public class AuthUtil {
      *
      * @param cookie
      *            the string from the Auth cookie
+     * @param userService
+     *            the user service to look up users from
      * @return The user for this cookie, or null if something is wrong with the
      *         cookie (invalid signature, user doesn't exist, etc)
      */
-    public static User getUserFromCookie ( String cookie ) {
+    public static User getUserFromCookie ( String cookie, UserService userService ) {
         // Make sure this is actually an authentication cookie
         if ( !cookie.contains( ";" ) || !cookie.contains( ":" ) ) {
             return null;
         }
 
         // Check the signature
-        final String hash = cookie.substring( cookie.lastIndexOf( ';' ) );
+        final String hash = cookie.substring( cookie.lastIndexOf( ';' ) + 1 );
         final String data = cookie.substring( 0, cookie.lastIndexOf( ';' ) );
         if ( !sha256Hash( data + SIGNING_KEY ).equals( hash ) ) {
             return null;
@@ -70,7 +76,7 @@ public class AuthUtil {
         // Try to find the user for this cookie
         long userID;
         try {
-            userID = Long.parseLong( data.substring( cookie.lastIndexOf( ':' ) ) );
+            userID = Long.parseLong( data.substring( cookie.lastIndexOf( ':' ) + 1 ) );
         }
         catch ( final NumberFormatException nfe ) {
             return null;

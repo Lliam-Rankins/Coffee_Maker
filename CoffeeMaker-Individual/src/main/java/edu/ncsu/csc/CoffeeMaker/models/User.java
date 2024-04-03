@@ -11,7 +11,6 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.validation.constraints.Min;
 
 import com.google.gson.Gson;
 
@@ -34,7 +33,6 @@ public class User extends DomainObject {
     private String             username;
 
     /** Recipe price */
-    @Min ( 0 )
     private String             password;
 
     @ManyToOne
@@ -77,7 +75,7 @@ public class User extends DomainObject {
      *            the ID
      */
     @SuppressWarnings ( "unused" )
-    private void setId ( final Long id ) {
+    public void setId ( final Long id ) {
         this.userId = id;
     }
 

@@ -18,6 +18,9 @@ import edu.ncsu.csc.CoffeeMaker.services.UserService;
 /**
  * Handles sign in/sign up/getting the current user's information.
  *
+ * These resources were used when creating this class: -
+ * https://attacomsian.com/blog/cookies-spring-boot
+ *
  * @author Deci Horine
  */
 @SuppressWarnings ( { "unchecked", "rawtypes" } )
@@ -37,6 +40,16 @@ public class APIAuthController extends APIController {
     @Autowired
     private RoleService roleService;
 
+    /**
+     * Attempt to sign in as a user
+     *
+     * @param user
+     *            the user object used to get the username and plaintext
+     *            password
+     * @param res
+     *            used to set the auth cookie
+     * @return a ResponseEntity with a cookie and/or the status
+     */
     @PostMapping ( BASE_PATH + "/auth/signin" )
     public ResponseEntity signIn ( @RequestBody User user, HttpServletResponse res ) {
         final User dbUser = userService.findByName( user.getUsername() );
@@ -94,9 +107,16 @@ public class APIAuthController extends APIController {
         return new ResponseEntity( user, HttpStatus.OK );
     }
 
+    /**
+     * Get the user object of the currently signed-in user.
+     *
+     * @param authCookie
+     *            used to authenticate the user
+     * @return a response entity with the current user's object
+     */
     @GetMapping ( BASE_PATH + "/auth/current" )
     public ResponseEntity getCurrentUser ( @CookieValue ( value = "Auth", defaultValue = "" ) String authCookie ) {
-        final User self = AuthUtil.getUserFromCookie( authCookie );
+        final User self = AuthUtil.getUserFromCookie( authCookie, userService );
         if ( self == null ) {
             return new ResponseEntity( "Not logged in", HttpStatus.UNAUTHORIZED );
         }
