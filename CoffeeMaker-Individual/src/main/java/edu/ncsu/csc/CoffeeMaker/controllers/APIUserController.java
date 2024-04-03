@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import edu.ncsu.csc.CoffeeMaker.models.Role;
 import edu.ncsu.csc.CoffeeMaker.models.User;
 import edu.ncsu.csc.CoffeeMaker.services.RoleService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
@@ -85,13 +84,12 @@ public class APIUserController extends APIController {
         if ( user.getPassword().length() == 0 ) {
             return new ResponseEntity( errorResponse( "User cannot have an empty password" ), HttpStatus.BAD_REQUEST );
         }
-        if ( user.getRole() == null || !setUserRole( user ) ) {
+        if ( user.getRole() == null || !AuthUtil.setUserRole( user ) ) {
             return new ResponseEntity( errorResponse( "User must have valid a role" ), HttpStatus.BAD_REQUEST );
         }
 
         userService.save( user );
         return new ResponseEntity( user, HttpStatus.OK );
-
     }
 
     /**
@@ -133,23 +131,5 @@ public class APIUserController extends APIController {
 
         userService.save( user );
         return new ResponseEntity( HttpStatus.OK );
-    }
-
-    /**
-     * Replace a user's current role object with the role of the same name from
-     * the database
-     *
-     * @param user
-     *            the user to edit
-     * @return true if a matching role from the database was found
-     */
-    private boolean setUserRole ( User user ) {
-        final Role role = roleService.findByName( user.getRole().getRoleName() );
-        if ( role == null ) {
-            return false;
-        }
-
-        user.setRole( role );
-        return true;
     }
 }
