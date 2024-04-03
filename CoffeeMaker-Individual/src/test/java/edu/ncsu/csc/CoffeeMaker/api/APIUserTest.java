@@ -23,6 +23,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import edu.ncsu.csc.CoffeeMaker.common.TestUtils;
+import edu.ncsu.csc.CoffeeMaker.models.Role;
 import edu.ncsu.csc.CoffeeMaker.models.User;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
@@ -82,11 +83,16 @@ public class APIUserTest {
     @Transactional
     public void testPostUser () {
         final User user1 = new User( "Tom", "123" );
+        final Role role = new Role();
+        role.setRoleName( "Customer" );
+        user1.setRole( role );
+
+        final User user2 = new User( "NewUsername", "456" );
 
         try {
             int status = mvc
                     .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
-                            .content( TestUtils.asJsonString( 60 ) ) )
+                            .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
             assertEquals( 404, status );
             status = mvc
@@ -96,14 +102,17 @@ public class APIUserTest {
             assertEquals( 200, status );
             status = mvc
                     .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
-                            .content( TestUtils.asJsonString( -60 ) ) )
+                            .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
-            assertEquals( 400, status );
+            assertEquals( 404, status );
+
+            final User tomFromDB = userService.findByName( "Tom" );
             status = mvc
-                    .perform( put( "/api/v1/ingredients/Tom" ).contentType( MediaType.APPLICATION_JSON )
-                            .content( TestUtils.asJsonString( 60 ) ) )
+                    .perform( put( "/api/v1/users/Tom" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( user2 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
+            assertEquals( "NewUsername", userService.findById( tomFromDB.getId() ).getUsername() );
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block

@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import edu.ncsu.csc.CoffeeMaker.models.Role;
 import edu.ncsu.csc.CoffeeMaker.models.User;
+import edu.ncsu.csc.CoffeeMaker.services.RoleService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
@@ -32,6 +34,9 @@ public class APIUserController extends APIController {
      */
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private RoleService roleService;
 
     /**
      * REST API method that allows GET access to all users.
@@ -80,8 +85,8 @@ public class APIUserController extends APIController {
         if ( user.getPassword().length() == 0 ) {
             return new ResponseEntity( errorResponse( "User cannot have an empty password" ), HttpStatus.BAD_REQUEST );
         }
-        if ( user.getRole() == null ) {
-            return new ResponseEntity( errorResponse( "User must have a role" ), HttpStatus.BAD_REQUEST );
+        if ( user.getRole() == null || !setUserRole( user ) ) {
+            return new ResponseEntity( errorResponse( "User must have valid a role" ), HttpStatus.BAD_REQUEST );
         }
 
         userService.save( user );
@@ -125,10 +130,26 @@ public class APIUserController extends APIController {
 
         oldUser.setUsername( user.getUsername() );
         oldUser.setPassword( user.getPassword() );
-        oldUser.setOrders( user.getOrders() );
 
         userService.save( user );
         return new ResponseEntity( HttpStatus.OK );
     }
 
+    /**
+     * Replace a user's current role object with the role of the same name from
+     * the database
+     *
+     * @param user
+     *            the user to edit
+     * @return true if a matching role from the database was found
+     */
+    private boolean setUserRole ( User user ) {
+        final Role role = roleService.findByName( user.getRole().getRoleName() );
+        if ( role == null ) {
+            return false;
+        }
+
+        user.setRole( role );
+        return true;
+    }
 }
