@@ -41,7 +41,7 @@ public class UserService extends Service<User, Long> {
      * @return found user, null if none
      */
     public User findByName ( final String name ) {
-        return userRepository.findByName( name );
+        return userRepository.findByUsername( name );
     }
 
 }

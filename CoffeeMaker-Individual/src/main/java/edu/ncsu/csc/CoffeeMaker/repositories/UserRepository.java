@@ -7,13 +7,13 @@ import edu.ncsu.csc.CoffeeMaker.models.User;
 public interface UserRepository extends JpaRepository<User, Long> {
 
     /**
-     * Finds a User object with the provided name. Spring will generate code to
-     * make this happen.
+     * Finds a User object with the provided username. Spring will generate code
+     * to make this happen.
      *
-     * @param name
-     *            Name of the user
+     * @param username
+     *            Username of the user
      * @return Found recipe, null if none.
      */
-    User findByName ( String name );
+    User findByUsername ( String username );
 
 }

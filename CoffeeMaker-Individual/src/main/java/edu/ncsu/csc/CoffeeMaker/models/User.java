@@ -52,6 +52,15 @@ public class User extends DomainObject {
     }
 
     /**
+     * Creates a default recipe for the coffee maker.
+     */
+    public User ( final String username, final String password ) {
+        this.username = username;
+        this.password = password;
+        this.o = new ArrayList<Orders>();
+    }
+
+    /**
      * Get the ID of the Recipe
      *
      * @return the ID
@@ -117,6 +126,14 @@ public class User extends DomainObject {
 
     public List<Orders> getOrders () {
         return o;
+    }
+
+    public void setOrders ( final List<Orders> orders ) {
+        // TODO: Probably something wrong here.
+        o.clear();
+        for ( int i = 0; i < orders.size(); i++ ) {
+            o.add( orders.get( i ) );
+        }
     }
 
     public Role getRole () {

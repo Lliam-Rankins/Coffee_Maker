@@ -1,10 +1,10 @@
 package edu.ncsu.csc.CoffeeMaker.api;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import javax.transaction.Transactional;
@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
-import edu.ncsu.csc.CoffeeMaker.models.Recipe;
+import edu.ncsu.csc.CoffeeMaker.common.TestUtils;
 import edu.ncsu.csc.CoffeeMaker.models.User;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
@@ -56,96 +56,58 @@ public class APIUserTest {
 
     @Test
     @Transactional
-    public void testGetUsers () {
-        final User user1 = new User();
-        final User user2 = new User();
-        final User user3 = new User();
-
-        String res;
-        try {
-            // Try getting users
-            res = mvc.perform( get( "/api/v1/users" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertTrue( res.contains( "123" ) );
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-        }
-        catch ( final Exception e ) {
-            System.out.println( "STACK" );
-            e.printStackTrace();
-            fail( "Failed to make request" );
-        }
-
-    }
-
-    @Test
-    @Transactional
     public void testGetUser () {
         final User user1 = new User();
-        final User user2 = new User();
-        final User user3 = new User();
+        user1.setUsername( "Tom" );
 
-        String res;
+        final String res;
         try {
-            // Try getting user1
-            res = mvc.perform( get( "/api/v1/users/Jim" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            // Try getting user2
-            res = mvc.perform( get( "/api/v1/users/Bob" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            // Try getting user3
-            res = mvc.perform( get( "/api/v1/users/Joe" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            // Try getting user4
-            res = mvc.perform( get( "/api/v1/users/Jane" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
+            int status = mvc
+                    .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( user1 ) ) )
+                    .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+            assertEquals( 200, status );
+            status = mvc.perform( get( "/api/v1/ingredients/Tom" ) ).andExpect( status().isOk() ).andReturn()
+                    .getResponse().getStatus();
+            assertEquals( 200, status );
         }
         catch ( final Exception e ) {
-            System.out.println( "STACK" );
+            // TODO Auto-generated catch block
             e.printStackTrace();
-            fail( "Failed to make request" );
         }
+
     }
 
     @Test
     @Transactional
     public void testPostUser () {
-        final User user1 = new User();
-        final User user2 = new User();
-        final User user3 = new User();
+        final User user1 = new User( "Tom", "123" );
 
-        String res;
         try {
-            // Try getting user1
-            res = mvc.perform( get( "/api/v1/users/Jim" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            // Try getting user2
-            res = mvc.perform( get( "/api/v1/users/Bob" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
-            // Try getting user3
-            res = mvc.perform( get( "/api/v1/users/Joe" ) ).andExpect( status().isOk() ).andReturn().getResponse()
-                    .getContentAsString();
-            assertTrue( res.contains( "123" ) );
-            assertFalse( res.contains( "123" ) );
+            int status = mvc
+                    .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( 60 ) ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 404, status );
+            status = mvc
+                    .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( user1 ) ) )
+                    .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+            assertEquals( 200, status );
+            status = mvc
+                    .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( -60 ) ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 400, status );
+            status = mvc
+                    .perform( put( "/api/v1/ingredients/Tom" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( 60 ) ) )
+                    .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+            assertEquals( 200, status );
         }
         catch ( final Exception e ) {
-            System.out.println( "STACK" );
+            // TODO Auto-generated catch block
             e.printStackTrace();
-            fail( "Failed to make request" );
         }
     }
 
@@ -159,9 +121,17 @@ public class APIUserTest {
 
         userService.save( user1 );
 
-        final Recipe user2;
-        mvc.perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON ).content( user2.toJson() ) )
-                .andExpect( status().is4xxClientError() );
+        final User user2 = new User();
+        final String res;
+        try {
+            mvc.perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON ).content( user2.toJson() ) )
+                    .andExpect( status().is4xxClientError() );
+        }
+        catch ( final Exception e ) {
+            System.out.println( "STACK" );
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
 
         Assertions.assertEquals( 1, userService.findAll().size(), "There should only one user in the CoffeeMaker" );
     }

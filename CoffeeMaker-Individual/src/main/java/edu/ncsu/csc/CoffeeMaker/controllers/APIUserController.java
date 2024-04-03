@@ -1,5 +1,7 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,9 +38,9 @@ public class APIUserController extends APIController {
      *
      * @return response to the request.
      */
-    @GetMapping ( BASE_PATH + "users/" )
-    public ResponseEntity getUsers () {
-        return new ResponseEntity( usersToJSON( userService.findAll() ), HttpStatus.OK );
+    @GetMapping ( BASE_PATH + "users" )
+    public List<User> getUsers () {
+        return userService.findAll();
     }
 
     /**
@@ -122,6 +124,8 @@ public class APIUserController extends APIController {
         }
 
         oldUser.setUsername( user.getUsername() );
+        oldUser.setPassword( user.getPassword() );
+        oldUser.setOrders( user.getOrders() );
 
         userService.save( user );
         return new ResponseEntity( HttpStatus.OK );
