@@ -47,7 +47,7 @@ class UserTest {
         diffUser.setRole( userRole );
         assertTrue( testUser.equals( diffUser ) );
 
-        testUser.setName( "Test" );
+        testUser.setUsername( "Test" );
         assertEquals( "null,Test,Customer,[]", testUser.toString() );
     }
 

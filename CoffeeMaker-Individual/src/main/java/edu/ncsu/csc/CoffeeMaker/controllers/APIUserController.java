@@ -1,5 +1,7 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +12,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import edu.ncsu.csc.CoffeeMaker.models.Role;
+import edu.ncsu.csc.CoffeeMaker.models.User;
+import edu.ncsu.csc.CoffeeMaker.services.RoleService;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
  * This is the controller that holds the REST endpoints that handle CRUD
@@ -26,16 +33,19 @@ public class APIUserController extends APIController {
      * manipulating the Ingredient model
      */
     @Autowired
-    private userService userService;
+    private UserService userService;
+
+    @Autowired
+    private RoleService roleService;
 
     /**
      * REST API method that allows GET access to all users.
      *
      * @return response to the request.
      */
-    @GetMapping ( BASE_PATH + "users/" )
-    public ResponseEntity getUsers () {
-        return new ResponseEntity( usersToJSON( userService.findAll() ), HttpStatus.OK );
+    @GetMapping ( BASE_PATH + "users" )
+    public List<User> getUsers () {
+        return userService.findAll();
     }
 
     /**
@@ -65,17 +75,20 @@ public class APIUserController extends APIController {
      */
     @PostMapping ( BASE_PATH + "/users" )
     public ResponseEntity createUser ( @RequestBody final User user ) {
-        if ( null != userService.findByName( user.getName() ) ) {
-            return new ResponseEntity( errorResponse( "User " + user.getName() + " already exists" ),
+        if ( null != userService.findByName( user.getUsername() ) ) {
+            return new ResponseEntity( errorResponse( "User " + user.getUsername() + " already exists" ),
                     HttpStatus.CONFLICT );
         }
-        if ( ingredient.getAmount() < 1 ) {
-            return new ResponseEntity( errorResponse( "\"Amount\" must be a number greater than zero" ),
-                    HttpStatus.BAD_REQUEST );
+        if ( user.getUsername().length() == 0 ) {
+            return new ResponseEntity( errorResponse( "User cannot have an empty username" ), HttpStatus.BAD_REQUEST );
         }
-        if ( user.getName().length() == 0 ) {
-            return new ResponseEntity( errorResponse( "User cannot have an empty name" ), HttpStatus.BAD_REQUEST );
+        if ( user.getPassword().length() == 0 ) {
+            return new ResponseEntity( errorResponse( "User cannot have an empty password" ), HttpStatus.BAD_REQUEST );
         }
+        if ( user.getRole() == null || !setUserRole( user ) ) {
+            return new ResponseEntity( errorResponse( "User must have valid a role" ), HttpStatus.BAD_REQUEST );
+        }
+
         userService.save( user );
         return new ResponseEntity( user, HttpStatus.OK );
 
@@ -114,9 +127,29 @@ public class APIUserController extends APIController {
         if ( null == oldUser ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
         }
-        deleteUser( oldUser );
+
+        oldUser.setUsername( user.getUsername() );
+        oldUser.setPassword( user.getPassword() );
+
         userService.save( user );
         return new ResponseEntity( HttpStatus.OK );
     }
 
+    /**
+     * Replace a user's current role object with the role of the same name from
+     * the database
+     *
+     * @param user
+     *            the user to edit
+     * @return true if a matching role from the database was found
+     */
+    private boolean setUserRole ( User user ) {
+        final Role role = roleService.findByName( user.getRole().getRoleName() );
+        if ( role == null ) {
+            return false;
+        }
+
+        user.setRole( role );
+        return true;
+    }
 }
