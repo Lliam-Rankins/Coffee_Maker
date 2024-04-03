@@ -107,4 +107,17 @@ public class MappingController {
         return "addingredient";
     }
 
+    /**
+     * On a GET request to /addingredient, the AddIngredientController will
+     * return /src/main/resources/templates/addingredient.html.
+     *
+     * @param model
+     *            underlying UI model
+     * @return contents of the page
+     */
+    @GetMapping ( { "/createStaff", "/createStaff.html" } )
+    public String createStaff ( final Model model ) {
+        return "createStaff";
+    }
+
 }
