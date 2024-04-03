@@ -143,7 +143,7 @@ public class APIUserController extends APIController {
      *            the user to edit
      * @return true if a matching role from the database was found
      */
-    private boolean setUserRole ( final User user ) {
+    private boolean setUserRole ( User user ) {
         final Role role = roleService.findByName( user.getRole().getRoleName() );
         if ( role == null ) {
             return false;
