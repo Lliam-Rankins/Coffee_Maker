@@ -23,6 +23,9 @@ public class AutofillRolesRunner implements ApplicationRunner {
     @Autowired
     private RoleService roleService;
 
+    /**
+     * User service for the autofill roles runner
+     */
     @Autowired
     private UserService userService;
 

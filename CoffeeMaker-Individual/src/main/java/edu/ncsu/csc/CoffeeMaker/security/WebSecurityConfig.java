@@ -10,9 +10,15 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+/**
+ * WebSecurityConfig java class, used for implementing web security.
+ */
 @Configuration
 @EnableWebSecurity
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    /**
+     * API base for web security.
+     */
     private static final String API_BASE = "/api/v1/";
 
     @Override
@@ -49,6 +55,11 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         return new TableUserDetailsService();
     }
 
+    /**
+     * PasswordEncoder for coffeemaker.
+     *
+     * @return PasswordEncoder
+     */
     @Bean
     public PasswordEncoder passwordEncoder () {
         return new BCryptPasswordEncoder();

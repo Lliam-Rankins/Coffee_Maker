@@ -34,11 +34,11 @@ public class OrdersService extends Service<Orders, Long> {
     }
 
     /**
-     * Find a recipe with the provided name
+     * Find a order with the provided name
      *
-     * @param name
-     *            Name of the recipe to find
-     * @return found recipe, null if none
+     * @param id
+     *            id of the order to find
+     * @return found order, null if none
      */
     public Orders findByID ( final int id ) {
         return orderRepository.findById( id );

@@ -8,7 +8,13 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import edu.ncsu.csc.CoffeeMaker.models.User;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
+/**
+ * TableUserDetailsService class
+ */
 public class TableUserDetailsService implements UserDetailsService {
+    /**
+     * User service for functionality.
+     */
     @Autowired
     private UserService userService;
 
