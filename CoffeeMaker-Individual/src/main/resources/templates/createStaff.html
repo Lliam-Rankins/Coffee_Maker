@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" ng-app="myApp">
+<html lang="en" ng-app="createStaff">
 <head>
 	
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
     
-    <style>
+    <!-- <style>
 	input[type=text] {
   		width: 100%;
   		padding: 12px 20px;
@@ -73,7 +73,7 @@
         transform: translate(-50%, 0); /* Horizontally centers the element */
 		left: 50%;  /* Defines a starting point at 50% from the left */
 	}
-    </style>
+    </style> -->
     <h1> CoffeeMaker </h1>
     
 
@@ -81,23 +81,81 @@
 </head>
 
 <body>
+	<script	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
+	<script>
+    /*<![CDATA[*/ 
+
+		var app = angular.module('createStaff', []);
+		app.controller('populateCtrl', function($scope, $http, $q) {
+
+		
+
+		$scope.newUser = {
+			username: '',
+			password: '',
+			role: ''
+		};
+		
+			
+		$scope.reset = function() {
+			$scope.newUser = {
+				username : '',
+				password : '',
+				role: ''
+			};
+		}
+
+		// Get roles doesnt exist because there is no api for it
+		$http.get("/api/v1/roles")
+					.then(res => {
+						$scope.roles = res.data;
+					});
+
+		$scope.createStaff = function() {    	  
+			$scope.success = false;
+			$scope.failure = false;
+
+			$scope.newUser.role = 'Staff'
+
+			$http.post("/api/v1/users", $scope.newUser)
+			.then(function(response) {
+				$scope.message = "Success"
+			})
+			.catch(function(error) {
+				$scope.message = error.data.message;
+			});
+			
+			$scope.reset();
+		};
+
+
+		});
+
+    /*]]>*/
+  </script>
 	<div class ="subheading">
 		Create Staff Account
 	</div>
-	<form>
-		<div class="username">
-	    	<input type="text" size="50" placeholder="Username">
-	    </div>
-	    <div class="password">
-	    	<input type="text" size="50" placeholder="Password">
-	    </div>
-	    <button>Create Account</button>
-
-	   <a href="/manager">Home</a>
-	</form>
-    <script>
-    	/*<![CDATA[*/
-        /*]]>*/
-    </script>
+	<div ng-app="createStaff" ng-controller="populateCtrl">
+		<form>
+			<div class="username">
+				<input type="text" ng-model="newUser.username" size="50" placeholder="Username">
+			</div>
+			<div class="password">
+				<input type="password" ng-model="newUser.password" size="50" placeholder="Password">
+			</div>
+			<select id="dropdown">
+				<!-- Hard coded id for the role -->
+				<option value="Staff" ng-model="newUser.role">Staff</option>
+			</select>
+			<button ng-click="createStaff()">Create Account</button>
+		</form>	
+		<p>{{ message }}</p>
+		<script>
+			/*<![CDATA[*/
+			/*]]>*/
+		</script>
+	</div>
+		
 </body>
 </html>

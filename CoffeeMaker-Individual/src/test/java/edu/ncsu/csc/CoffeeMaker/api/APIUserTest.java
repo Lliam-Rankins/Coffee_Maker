@@ -1,7 +1,9 @@
 package edu.ncsu.csc.CoffeeMaker.api;
 
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -17,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -57,9 +60,13 @@ public class APIUserTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testGetUser () {
-        final User user1 = new User();
-        user1.setUsername( "Tom" );
+        userService.deleteAll();
+        final User user1 = new User( "Tom", "123" );
+        final Role role = new Role();
+        role.setRoleName( "Customer" );
+        user1.setRole( role );
 
         final String res;
         try {
@@ -68,9 +75,13 @@ public class APIUserTest {
                             .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
-            status = mvc.perform( get( "/api/v1/ingredients/Tom" ) ).andExpect( status().isOk() ).andReturn()
-                    .getResponse().getStatus();
             assertEquals( 200, status );
+            status = mvc.perform( get( "/api/v1/users/Tom" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getStatus();
+            assertEquals( 200, status );
+            res = mvc.perform( get( "/api/v1/users" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Tom" ) );
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
@@ -81,7 +92,9 @@ public class APIUserTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testPostUser () {
+        userService.deleteAll();
         final User user1 = new User( "Tom", "123" );
         final Role role = new Role();
         role.setRoleName( "Customer" );
@@ -122,9 +135,9 @@ public class APIUserTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testPutUser () {
-        /* Tests a recipe with a duplicate name to make sure it's rejected */
-
+        userService.deleteAll();
         Assertions.assertEquals( 0, userService.findAll().size(), "There should be no Users in the CoffeeMaker" );
         final User user1 = new User();
 
@@ -147,7 +160,46 @@ public class APIUserTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testDeleteUser () {
+        userService.deleteAll();
+        final User user1 = new User( "Tom", "123" );
+        userService.save( user1 );
+        final User user2 = new User( "Ben", "321" );
+        userService.save( user2 );
+
+        Assertions.assertEquals( 2, userService.count() );
+
+        try {
+            mvc.perform( delete( "/api/v1/users/Tom" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+        }
+        catch ( final Exception e ) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            fail();
+        }
+        Assertions.assertEquals( 1, userService.count() );
+
+        try {
+            mvc.perform( delete( "/api/v1/users/Ben" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+        }
+        catch ( final Exception e ) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            fail();
+        }
+        Assertions.assertEquals( 0, userService.count() );
+
+        try {
+            mvc.perform( delete( "/api/v1/users/Tom" ) ).andExpect( status().is4xxClientError() ).andReturn()
+                    .getResponse().getContentAsString();
+        }
+        catch ( final Exception e ) {
+
+        }
+        Assertions.assertEquals( 0, userService.count() );
 
     }
 

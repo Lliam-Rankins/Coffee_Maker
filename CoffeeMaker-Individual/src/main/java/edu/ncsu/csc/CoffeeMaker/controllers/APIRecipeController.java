@@ -1,5 +1,6 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import edu.ncsu.csc.CoffeeMaker.models.Ingredient;
 import edu.ncsu.csc.CoffeeMaker.models.Recipe;
 import edu.ncsu.csc.CoffeeMaker.models.RecipeToIngredient;
+import edu.ncsu.csc.CoffeeMaker.security.SecurityUtil;
 import edu.ncsu.csc.CoffeeMaker.services.IngredientService;
 import edu.ncsu.csc.CoffeeMaker.services.RecipeService;
 
@@ -84,7 +86,11 @@ public class APIRecipeController extends APIController {
      *         the inventory, or an error if it could not be
      */
     @PostMapping ( BASE_PATH + "/recipes" )
-    public ResponseEntity createRecipe ( @RequestBody final Recipe recipe ) {
+    public ResponseEntity createRecipe ( @RequestBody final Recipe recipe, final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         if ( null != service.findByName( recipe.getName() ) ) {
             return new ResponseEntity( errorResponse( "Recipe with the name " + recipe.getName() + " already exists" ),
                     HttpStatus.CONFLICT );
@@ -121,7 +127,11 @@ public class APIRecipeController extends APIController {
      *         does not exist
      */
     @DeleteMapping ( BASE_PATH + "/recipes/{name}" )
-    public ResponseEntity deleteRecipe ( @PathVariable final String name ) {
+    public ResponseEntity deleteRecipe ( @PathVariable final String name, final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final Recipe recipe = service.findByName( name );
         if ( null == recipe ) {
             return new ResponseEntity( errorResponse( "No recipe found for name " + name ), HttpStatus.NOT_FOUND );
@@ -130,7 +140,7 @@ public class APIRecipeController extends APIController {
 
         return new ResponseEntity( successResponse( name + " was deleted successfully" ), HttpStatus.OK );
     }
-    
+
     /**
      * Edit a recipe
      *
@@ -141,7 +151,12 @@ public class APIRecipeController extends APIController {
      * @return a response entity
      */
     @PatchMapping ( BASE_PATH + "/recipes/{name}" )
-    public ResponseEntity editRecipe ( @PathVariable final String name, @RequestBody final Recipe recipe ) {
+    public ResponseEntity editRecipe ( @PathVariable final String name, @RequestBody final Recipe recipe,
+            final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final Recipe oldRecipe = service.findByName( name );
         if ( oldRecipe == null ) {
             return new ResponseEntity( errorResponse( "No recipe found for name " + name ), HttpStatus.NOT_FOUND );
@@ -166,7 +181,7 @@ public class APIRecipeController extends APIController {
      * @param apiRecipe
      *            The recipe object from the API controller
      */
-    private void saveAPIRecipeToDB ( Recipe apiRecipe ) {
+    private void saveAPIRecipeToDB ( final Recipe apiRecipe ) {
         final Recipe newRecipe = new Recipe();
         newRecipe.setName( apiRecipe.getName() );
         newRecipe.setPrice( apiRecipe.getPrice() );
@@ -190,7 +205,7 @@ public class APIRecipeController extends APIController {
      *            the list of recipes to convert
      * @return a JSON string for the recipes
      */
-    private String recipesToJSON ( List<Recipe> recipes ) {
+    private String recipesToJSON ( final List<Recipe> recipes ) {
         final StringBuilder sb = new StringBuilder( "[ " );
         for ( final Recipe r : recipes ) {
             sb.append( r.toJson() );

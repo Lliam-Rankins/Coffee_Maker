@@ -125,4 +125,22 @@ public class MappingTest {
             fail( "Failed to make request" );
         }
     }
+
+    @Test
+    public void testCreateStaff () {
+        String res;
+        try {
+            res = mvc.perform( get( "/createStaff" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Create Staff" ) );
+
+            res = mvc.perform( get( "/createStaff.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Create Staff" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
 }
