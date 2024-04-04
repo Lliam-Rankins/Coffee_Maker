@@ -107,4 +107,29 @@ public class MappingController {
         return "addingredient";
     }
 
+    /**
+     * Login page
+     *
+     * @param model
+     *            springboot required parameter
+     * @return mapping string
+     */
+    @GetMapping ( { "/home", "/home.html" } )
+    public String home ( final Model model ) {
+        return "home";
+    }
+
+    /**
+     * On a GET request to /addingredient, the AddIngredientController will
+     * return /src/main/resources/templates/addingredient.html.
+     *
+     * @param model
+     *            underlying UI model
+     * @return contents of the page
+     */
+    @GetMapping ( { "/createStaff", "/createStaff.html" } )
+    public String createStaff ( final Model model ) {
+        return "createStaff";
+    }
+
 }

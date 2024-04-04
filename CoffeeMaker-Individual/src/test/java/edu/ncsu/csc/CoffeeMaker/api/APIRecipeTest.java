@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -63,6 +64,7 @@ public class APIRecipeTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void ensureRecipe () throws Exception {
         service.deleteAll();
 
@@ -86,6 +88,7 @@ public class APIRecipeTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testGetRecipe () {
         // Create testing recipes
         final Recipe r1 = createRecipe( "Coffee", 50, 123, 1, 1 );
@@ -126,6 +129,7 @@ public class APIRecipeTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testRecipeAPI () throws Exception {
 
         ingrService.save( new Ingredient( "Coffee", 3 ) );
@@ -148,6 +152,7 @@ public class APIRecipeTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testAddRecipe2 () throws Exception {
 
         /* Tests a recipe with a duplicate name to make sure it's rejected */
@@ -167,6 +172,7 @@ public class APIRecipeTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testAddRecipe15 () throws Exception {
 
         /* Tests to make sure that our cap of 3 recipes is enforced */
@@ -193,6 +199,7 @@ public class APIRecipeTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testDeleteRecipe () throws Exception {
         // Start by creating three recipes and ensuring they're all in the
         // database
@@ -245,6 +252,7 @@ public class APIRecipeTest {
     }
 
     @Test
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testRecipeWithIngredients () {
         ingrService.save( new Ingredient( "Coffee", 3 ) );
         ingrService.save( new Ingredient( "Milk", 4 ) );
@@ -269,6 +277,7 @@ public class APIRecipeTest {
     }
 
     @Test
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testEditRecipe () {
         ingrService.save( new Ingredient( "Coffee", 3 ) );
         ingrService.save( new Ingredient( "Milk", 4 ) );

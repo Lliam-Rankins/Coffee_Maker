@@ -17,6 +17,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -53,6 +54,7 @@ public class APIIngredientTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
     public void testGetIngredientNotFound () {
         try {
             final int errNum = mvc.perform( get( "/api/v1/ingredients/MOCHA" ) )
@@ -67,6 +69,7 @@ public class APIIngredientTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
     public void testGetIngredient () {
         final Ingredient ingr1 = new Ingredient( "Coffee", 1 );
         try {
@@ -87,6 +90,7 @@ public class APIIngredientTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
     public void testCreateIngredient () {
         final Ingredient ingr1 = new Ingredient( "Coffee", 1 );
         try {
@@ -119,6 +123,7 @@ public class APIIngredientTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
     public void testCreateIngredientError () {
         final Ingredient ingr1 = new Ingredient( "Coffee", 1 );
         try {
@@ -138,6 +143,7 @@ public class APIIngredientTest {
 
     @Test
     @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
     public void testDeleteIngredient () {
         try {
             mvc.perform( delete( "/api/v1/ingredients/COFFEE" ) ).andExpect( status().is4xxClientError() ).andReturn()

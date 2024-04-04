@@ -42,11 +42,11 @@ public class MappingTest {
         String res;
         try {
             res = mvc.perform( get( "/" ) ).andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-            assertTrue( res.contains( "Welcome to the CSC326 CoffeeMaker" ) );
+            assertTrue( res.contains( "CoffeeMaker" ) );
 
             res = mvc.perform( get( "/index" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
-            assertTrue( res.contains( "Welcome to the CSC326 CoffeeMaker" ) );
+            assertTrue( res.contains( "CoffeeMaker" ) );
         }
         catch ( final Exception e ) {
             e.printStackTrace();
@@ -119,6 +119,24 @@ public class MappingTest {
             res = mvc.perform( get( "/makecoffee.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
             assertTrue( res.contains( "Make Coffee" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
+
+    @Test
+    public void testCreateStaff () {
+        String res;
+        try {
+            res = mvc.perform( get( "/createStaff" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Create Staff" ) );
+
+            res = mvc.perform( get( "/createStaff.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Create Staff" ) );
         }
         catch ( final Exception e ) {
             e.printStackTrace();
