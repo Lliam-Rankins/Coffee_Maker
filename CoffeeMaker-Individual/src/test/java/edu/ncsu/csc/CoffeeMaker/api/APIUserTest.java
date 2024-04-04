@@ -62,25 +62,35 @@ public class APIUserTest {
     @Transactional
     @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testGetUser () {
+
         userService.deleteAll();
+
         final User user1 = new User( "Tom", "123" );
+
         final Role role = new Role();
+
         role.setRoleName( "Customer" );
+
         user1.setRole( role );
 
         final String res;
+
         try {
             int status = mvc
                     .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+
             assertEquals( 200, status );
-            assertEquals( 200, status );
+
             status = mvc.perform( get( "/api/v1/users/Tom" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getStatus();
+
             assertEquals( 200, status );
+
             res = mvc.perform( get( "/api/v1/users" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
+
             assertTrue( res.contains( "Tom" ) );
         }
         catch ( final Exception e ) {
@@ -94,39 +104,40 @@ public class APIUserTest {
     @Transactional
     @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testPutUser () {
+
         userService.deleteAll();
+
         final User user1 = new User( "user", "123" );
+
         final Role role = new Role();
+
         role.setRoleName( "Customer" );
+
         user1.setRole( role );
 
         final User user2 = new User( "NewUsername", "456" );
 
         try {
-            // int status = mvc
-            // .perform( put( "/api/v1/users/user" ).contentType(
-            // MediaType.APPLICATION_JSON )
-            // .content( TestUtils.asJsonString( user1 ) ) )
-            // .andExpect( status().is4xxClientError()
-            // ).andReturn().getResponse().getStatus();
-            // assertEquals( 404, status );
+
             int status = mvc
                     .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+
             assertEquals( 200, status );
 
             status = mvc
                     .perform( put( "/api/v1/users/user" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( user2 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+
             assertEquals( 200, status );
 
-            final User userFromDB = userService.findByName( "user" );
             status = mvc
                     .perform( put( "/api/v1/users/user" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( user2 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+
             assertEquals( 404, status );
 
         }
@@ -140,26 +151,24 @@ public class APIUserTest {
     @Transactional
     @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE" } )
     public void testPutUserNonManager () {
+
         userService.deleteAll();
+
         final User user1 = new User( "user", "123" );
+
         final Role role = new Role();
+
         role.setRoleName( "Customer" );
+
         user1.setRole( role );
 
-        final User user2 = new User( "NewUsername", "456" );
-
         try {
-            // int status = mvc
-            // .perform( put( "/api/v1/users/user" ).contentType(
-            // MediaType.APPLICATION_JSON )
-            // .content( TestUtils.asJsonString( user1 ) ) )
-            // .andExpect( status().is4xxClientError()
-            // ).andReturn().getResponse().getStatus();
-            // assertEquals( 404, status );
+
             final int status = mvc
                     .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+
             assertEquals( 403, status );
 
         }
@@ -173,14 +182,17 @@ public class APIUserTest {
     @Transactional
     @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testPostUser () {
+
         userService.deleteAll();
+
         Assertions.assertEquals( 0, userService.findAll().size(), "There should be no Users in the CoffeeMaker" );
+
         final User user1 = new User();
 
         userService.save( user1 );
 
         final User user2 = new User();
-        final String res;
+
         try {
             mvc.perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON ).content( user2.toJson() ) )
                     .andExpect( status().is4xxClientError() );
@@ -198,10 +210,15 @@ public class APIUserTest {
     @Transactional
     @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testDeleteUser () {
+
         userService.deleteAll();
+
         final User user1 = new User( "Tom", "123" );
+
         userService.save( user1 );
+
         final User user2 = new User( "Ben", "321" );
+
         userService.save( user2 );
 
         Assertions.assertEquals( 2, userService.count() );
@@ -215,6 +232,7 @@ public class APIUserTest {
             e.printStackTrace();
             fail();
         }
+
         Assertions.assertEquals( 1, userService.count() );
 
         try {
@@ -226,6 +244,7 @@ public class APIUserTest {
             e.printStackTrace();
             fail();
         }
+
         Assertions.assertEquals( 0, userService.count() );
 
         try {

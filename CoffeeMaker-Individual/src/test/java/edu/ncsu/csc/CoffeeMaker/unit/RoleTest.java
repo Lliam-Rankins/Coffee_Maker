@@ -40,6 +40,9 @@ public class RoleTest {
         rService.deleteAll();
     }
 
+    /**
+     * Tests the creation of a role as well as the getters and setters
+     */
     @Test
     public void testRole () {
 
@@ -75,6 +78,9 @@ public class RoleTest {
 
     }
 
+    /**
+     * Tests the saving of roles to the role service
+     */
     @Test
     public void testRoleService () {
 
@@ -111,6 +117,9 @@ public class RoleTest {
 
     }
 
+    /**
+     * Tests the equals method for role
+     */
     @Test
     public void testEquals () {
 
@@ -142,6 +151,9 @@ public class RoleTest {
 
     }
 
+    /**
+     * Tests the role id of the role
+     */
     @Test
     public void testRoleID () {
 
