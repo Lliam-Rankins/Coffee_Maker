@@ -176,11 +176,12 @@ public class APIUserController extends APIController {
     @PutMapping ( BASE_PATH + "/users/{name}" )
     public ResponseEntity updateUser ( @PathVariable final String name, @RequestBody final User user,
             final Principal principal ) {
-        final boolean isSameUser = ( (User) ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() )
-                .getUsername().equals( name );
-
-        if ( !isSameUser && !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
-            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
+            final boolean isSameUser = ( (User) ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() )
+                    .getUsername().equals( name );
+            if ( !isSameUser ) {
+                return new ResponseEntity( HttpStatus.FORBIDDEN );
+            }
         }
 
         final User oldUser = userService.findByName( name );
