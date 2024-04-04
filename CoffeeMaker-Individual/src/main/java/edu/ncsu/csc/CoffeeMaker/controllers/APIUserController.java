@@ -121,7 +121,7 @@ public class APIUserController extends APIController {
         // Only managers are allowed to create accounts with roles above
         // customer
         if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) && !user.getRole().getRoleName().equals( "Customer" ) ) {
-            return new ResponseEntity( HttpStatus.FORBIDDEN );
+            return new ResponseEntity( "You do not have permission to create a staff account", HttpStatus.FORBIDDEN );
         }
 
         // Hash the user's password

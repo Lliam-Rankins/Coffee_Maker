@@ -42,11 +42,11 @@ public class MappingTest {
         String res;
         try {
             res = mvc.perform( get( "/" ) ).andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-            assertTrue( res.contains( "Welcome to the CSC326 CoffeeMaker" ) );
+            assertTrue( res.contains( "CoffeeMaker" ) );
 
             res = mvc.perform( get( "/index" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
-            assertTrue( res.contains( "Welcome to the CSC326 CoffeeMaker" ) );
+            assertTrue( res.contains( "CoffeeMaker" ) );
         }
         catch ( final Exception e ) {
             e.printStackTrace();

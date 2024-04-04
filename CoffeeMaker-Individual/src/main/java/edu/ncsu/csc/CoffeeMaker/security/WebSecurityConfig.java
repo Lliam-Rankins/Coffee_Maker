@@ -18,11 +18,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure ( final HttpSecurity http ) throws Exception {
         http.authorizeRequests()
-                // Default to pages being inaccessible to unauthenticated users
-                .antMatchers( "/**" ).authenticated()
-                // Allow access to the user post method from an unauthenticated
-                // users
-                .antMatchers( HttpMethod.POST, API_BASE + "users" ).permitAll()
                 // Restrict the add recipe page
                 .antMatchers( "/addrecipe*" ).hasAuthority( "ADD_INGREDIENTS_TYPE" )
                 // Restrict the delete recipe page
@@ -35,10 +30,15 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers( "/makecoffee*" ).hasAuthority( "MAKE_COFFEE" )
                 // Restrict the add ingredient page
                 .antMatchers( "/addingredient*" ).hasAuthority( "ADD_INGREDIENTS_TYPE" )
+                // Allow access to the user post method from an unauthenticated
+                // users
+                .antMatchers( HttpMethod.POST, API_BASE + "users" ).permitAll()
+                // Default to pages being inaccessible to unauthenticated users
+                .anyRequest().authenticated()
                 // Authenticate using Http basic
                 .and().httpBasic()
                 // Use '/home' as the login page
-                .and().formLogin()/* .loginPage( "/home" ) */.permitAll()
+                .and().formLogin().loginPage( "/home" ).permitAll()
                 // Disable CSRF, this application is not set up for it
                 .and().csrf().disable();
     }

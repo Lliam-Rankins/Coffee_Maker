@@ -62,6 +62,13 @@
         transform: translate(-50%, 0); /* Horizontally centers the element */
 		left: 50%;  /* Defines a starting point at 50% from the left */
 	}
+	
+	#logged-in {
+		font-family: 'Source Code Pro', monospace;
+		position: fixed;
+		bottom: 12px;
+		left: 12px;
+	}
     </style>
 
     <h1> CoffeeMaker </h1>
@@ -131,6 +138,8 @@
 	
 	   
 	</form>
+	
+	<div id="logged-in">Logged in as {{user.username}}</div>
 	
 	
 	
