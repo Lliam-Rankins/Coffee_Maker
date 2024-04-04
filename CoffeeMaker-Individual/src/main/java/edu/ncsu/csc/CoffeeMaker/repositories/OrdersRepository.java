@@ -4,6 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import edu.ncsu.csc.CoffeeMaker.models.Orders;
 
+/**
+ * Repository for Orders
+ */
 public interface OrdersRepository extends JpaRepository<Orders, Long> {
 
     /**

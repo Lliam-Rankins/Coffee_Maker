@@ -44,6 +44,7 @@ public class User extends DomainObject implements UserDetails {
     /** Recipe price */
     private String             password;
 
+    /** Users Role */
     @ManyToOne
     private Role               role;
 
@@ -60,6 +61,11 @@ public class User extends DomainObject implements UserDetails {
 
     /**
      * Creates a default recipe for the coffee maker.
+     *
+     * @param username
+     *            user's username.
+     * @param password
+     *            user's password.
      */
     public User ( final String username, final String password ) {
         this.username = username;
@@ -133,26 +139,55 @@ public class User extends DomainObject implements UserDetails {
         return "" + userId + "," + username + "," + role.getRoleName() + "," + o;
     }
 
+    /**
+     * Gets the list of orders associated with the user.
+     *
+     * @return a list of the user's orders.
+     */
     public List<Orders> getOrders () {
         return o;
     }
 
+    /**
+     * Sets the user's list of orders to the given list.
+     *
+     * @param orders
+     */
     public void setOrders ( final List<Orders> orders ) {
-        // TODO: Probably something wrong here.
+        // Probably something wrong here, this was made really quickly to
+        // fulfill a need
         o.clear();
         for ( int i = 0; i < orders.size(); i++ ) {
             o.add( orders.get( i ) );
         }
     }
 
+    /**
+     * Returns user's role
+     *
+     * @return User's role.
+     */
     public Role getRole () {
         return role;
     }
 
+    /**
+     * Sets user's role
+     *
+     * @param role
+     *            Role to set for user.
+     */
     public void setRole ( final Role role ) {
         this.role = role;
     }
 
+    /**
+     * Orders coffee for the user with the given recipe.
+     *
+     * @param recipe
+     *            Recipe user is ordering
+     * @return Order that the user ordered.
+     */
     public Orders orderCoffee ( final Recipe recipe ) {
         final Orders ret = new Orders( recipe, "Preparing" );
         o.add( ret );

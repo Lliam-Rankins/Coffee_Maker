@@ -10,6 +10,9 @@ import javax.persistence.Id;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
+/**
+ * Model for the Role of a user, used to control permissions.
+ */
 @Entity
 public class Role extends DomainObject {
 
@@ -33,6 +36,9 @@ public class Role extends DomainObject {
     /** If the Role can add staff accounts **/
     private boolean addStaffAccount;
 
+    /**
+     * Constructor for creating a null role.
+     */
     public Role () {
         this.roleName = null;
         this.makeCoffee = false;
@@ -42,6 +48,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Gets role Id.
+     *
      * @return the roleID
      */
     public Long getRoleID () {
@@ -49,6 +57,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Sets RoleID.
+     *
      * @param roleID
      *            the roleID to set
      */
@@ -57,6 +67,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Returns RoleName.
+     *
      * @return the roleName
      */
     public String getRoleName () {
@@ -64,6 +76,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Sets Rolename.
+     *
      * @param roleName
      *            the roleName to set
      */
@@ -72,6 +86,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Returns if they can Make coffee
+     *
      * @return the makeCoffee
      */
     public boolean getMakeCoffee () {
@@ -79,6 +95,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Sets make coffee boolean
+     *
      * @param makeCoffee
      *            the makeCoffee to set
      */
@@ -87,6 +105,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Gets add ingredient bool.
+     *
      * @return the addIngredients
      */
     public boolean getAddIngredients () {
@@ -94,6 +114,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Sets if they can add ingredients.
+     *
      * @param addIngredients
      *            the addIngredients to set
      */
@@ -102,6 +124,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * gets the add ingredient type bool.
+     *
      * @return the addIngredientType
      */
     public boolean getAddIngredientType () {
@@ -109,6 +133,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Sets add ingredient type
+     *
      * @param addIngredientType
      *            the addIngredientType to set
      */
@@ -117,6 +143,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Gets if they can make staff accounts.
+     *
      * @return the addStaffAccount
      */
     public boolean getAddStaffAccount () {
@@ -124,6 +152,8 @@ public class Role extends DomainObject {
     }
 
     /**
+     * Sets addStaffAccount bool.
+     *
      * @param addStaffAccount
      *            the addStaffAccount to set
      */
@@ -131,6 +161,11 @@ public class Role extends DomainObject {
         this.addStaffAccount = addStaffAccount;
     }
 
+    /**
+     * gets the Array list of SimpleGrantedAuthority for associated permissions.
+     *
+     * @return ArrayList of SimpleGrantedAuthority.
+     */
     public ArrayList<SimpleGrantedAuthority> getAuthorities () {
         final ArrayList<SimpleGrantedAuthority> ret = new ArrayList<SimpleGrantedAuthority>();
         if ( getMakeCoffee() ) {
