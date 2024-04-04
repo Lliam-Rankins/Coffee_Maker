@@ -128,6 +128,40 @@ public class APIUserTest {
                             .content( TestUtils.asJsonString( user2 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
             assertEquals( 404, status );
+
+        }
+        catch ( final Exception e ) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE" } )
+    public void testPutUserNonManager () {
+        userService.deleteAll();
+        final User user1 = new User( "user", "123" );
+        final Role role = new Role();
+        role.setRoleName( "Customer" );
+        user1.setRole( role );
+
+        final User user2 = new User( "NewUsername", "456" );
+
+        try {
+            // int status = mvc
+            // .perform( put( "/api/v1/users/user" ).contentType(
+            // MediaType.APPLICATION_JSON )
+            // .content( TestUtils.asJsonString( user1 ) ) )
+            // .andExpect( status().is4xxClientError()
+            // ).andReturn().getResponse().getStatus();
+            // assertEquals( 404, status );
+            final int status = mvc
+                    .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( user1 ) ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 403, status );
+
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
