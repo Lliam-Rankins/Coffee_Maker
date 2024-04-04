@@ -23,6 +23,18 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 // Allow access to the user post method from an unauthenticated
                 // users
                 .antMatchers( HttpMethod.POST, API_BASE + "users" ).permitAll()
+                // Restrict the add recipe page
+                .antMatchers( "/addrecipe*" ).hasAuthority( "ADD_INGREDIENTS_TYPE" )
+                // Restrict the delete recipe page
+                .antMatchers( "/deleterecipe*" ).hasAuthority( "ADD_INGREDIENTS_TYPE" )
+                // Restrict the edit recipe page
+                .antMatchers( "/editrecipe*" ).hasAuthority( "ADD_INGREDIENTS_TYPE" )
+                // Restrict the inventory page
+                .antMatchers( "/inventory*" ).hasAuthority( "ADD_INGREDIENTS" )
+                // Restrict the make coffee page
+                .antMatchers( "/makecoffee*" ).hasAuthority( "MAKE_COFFEE" )
+                // Restrict the add ingredient page
+                .antMatchers( "/addingredient*" ).hasAuthority( "ADD_INGREDIENTS_TYPE" )
                 // Authenticate using Http basic
                 .and().httpBasic()
                 // Use '/home' as the login page

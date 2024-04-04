@@ -1,5 +1,6 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import edu.ncsu.csc.CoffeeMaker.models.Ingredient;
 import edu.ncsu.csc.CoffeeMaker.models.Recipe;
 import edu.ncsu.csc.CoffeeMaker.models.RecipeToIngredient;
+import edu.ncsu.csc.CoffeeMaker.security.SecurityUtil;
 import edu.ncsu.csc.CoffeeMaker.services.IngredientService;
 import edu.ncsu.csc.CoffeeMaker.services.RecipeService;
 
@@ -57,7 +59,12 @@ public class APICoffeeController extends APIController {
      * @return The change the customer is due if successful
      */
     @PostMapping ( BASE_PATH + "/makecoffee/{name}" )
-    public ResponseEntity makeCoffee ( @PathVariable final String name, @RequestBody final int amtPaid ) {
+    public ResponseEntity makeCoffee ( @PathVariable final String name, @RequestBody final int amtPaid,
+            final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( principal, "MAKE_COFFEE" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final Recipe recipe = recipeService.findByName( name );
         if ( recipe == null ) {
             return new ResponseEntity( errorResponse( "No recipe selected" ), HttpStatus.NOT_FOUND );

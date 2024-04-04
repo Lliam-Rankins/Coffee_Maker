@@ -1,5 +1,6 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc.CoffeeMaker.models.Ingredient;
+import edu.ncsu.csc.CoffeeMaker.security.SecurityUtil;
 import edu.ncsu.csc.CoffeeMaker.services.IngredientService;
 
 /**
@@ -59,7 +61,11 @@ public class APIIngredientController extends APIController {
      *         ingredient and a success status code if creation was successful.
      */
     @PostMapping ( BASE_PATH + "/ingredients" )
-    public ResponseEntity createIngredient ( @RequestBody final Ingredient ingredient ) {
+    public ResponseEntity createIngredient ( @RequestBody final Ingredient ingredient, final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         if ( null != ingredientService.findByName( ingredient.getName() ) ) {
             return new ResponseEntity( errorResponse( "Ingredient " + ingredient.getName() + " already exists" ),
                     HttpStatus.CONFLICT );
@@ -86,7 +92,11 @@ public class APIIngredientController extends APIController {
      * @return the response to the request
      */
     @DeleteMapping ( BASE_PATH + "/ingredients/{name}" )
-    public ResponseEntity deleteIngredient ( @PathVariable final String name ) {
+    public ResponseEntity deleteIngredient ( @PathVariable final String name, final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final Ingredient ingredient = ingredientService.findByName( name );
         if ( null == ingredient ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
@@ -118,7 +128,12 @@ public class APIIngredientController extends APIController {
      * @return the response to the request
      */
     @PutMapping ( BASE_PATH + "/ingredients/{name}" )
-    public ResponseEntity updateCount ( @PathVariable final String name, @RequestBody final int count ) {
+    public ResponseEntity updateCount ( @PathVariable final String name, @RequestBody final int count,
+            final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         if ( count < 0 ) {
             return new ResponseEntity( HttpStatus.BAD_REQUEST );
         }
