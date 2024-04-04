@@ -1,5 +1,6 @@
 package edu.ncsu.csc.CoffeeMaker.api;
 
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -60,8 +61,10 @@ public class APIUserTest {
     @Transactional
     public void testGetUser () {
         userService.deleteAll();
-        final User user1 = new User();
-        user1.setUsername( "Tom" );
+        final User user1 = new User( "Tom", "123" );
+        final Role role = new Role();
+        role.setRoleName( "Customer" );
+        user1.setRole( role );
 
         final String res;
         try {
@@ -70,9 +73,13 @@ public class APIUserTest {
                             .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
+            assertEquals( 200, status );
             status = mvc.perform( get( "/api/v1/users/Tom" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getStatus();
             assertEquals( 200, status );
+            res = mvc.perform( get( "/api/v1/users" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "123" ) );
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
