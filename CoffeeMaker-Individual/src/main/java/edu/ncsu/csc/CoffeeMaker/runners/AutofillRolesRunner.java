@@ -73,5 +73,25 @@ public class AutofillRolesRunner implements ApplicationRunner {
             manager.setRole( roleService.findByName( "Manager" ) );
             userService.save( manager );
         }
+
+        // Default customer account
+        if ( userService.findByName( "customer" ) == null ) {
+            final User customer = new User();
+            final BCryptPasswordEncoder pe = new BCryptPasswordEncoder();
+            customer.setUsername( "customer" );
+            customer.setPassword( pe.encode( "coffee" ) );
+            customer.setRole( roleService.findByName( "Customer" ) );
+            userService.save( customer );
+        }
+
+        // Default staff account
+        if ( userService.findByName( "staff" ) == null ) {
+            final User staff = new User();
+            final BCryptPasswordEncoder pe = new BCryptPasswordEncoder();
+            staff.setUsername( "staff" );
+            staff.setPassword( pe.encode( "coffee" ) );
+            staff.setRole( roleService.findByName( "Staff" ) );
+            userService.save( staff );
+        }
     }
 }
