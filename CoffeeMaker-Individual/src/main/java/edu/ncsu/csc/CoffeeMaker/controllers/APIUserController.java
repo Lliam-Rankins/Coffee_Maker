@@ -39,12 +39,16 @@ public class APIUserController extends APIController {
     @Autowired
     private UserService userService;
 
+    /**
+     * Role service to control interactions with roles.
+     */
     @Autowired
     private RoleService roleService;
 
     /**
      * REST API method that allows GET access to all users.
      *
+     * @pararm principal principal for user
      * @return response to the request.
      */
     @GetMapping ( BASE_PATH + "users" )
@@ -59,8 +63,9 @@ public class APIUserController extends APIController {
     /**
      * REST API method that allows GET access to users by user name.
      *
-     * @param userName
+     * @param name
      *            users user name
+     * @pararm principal principal for user
      * @return response to the request.
      */
     @GetMapping ( BASE_PATH + "users/{name}" )
@@ -80,7 +85,7 @@ public class APIUserController extends APIController {
      * Get the currently logged in user. This resource was used during
      * development: https://www.baeldung.com/get-user-in-spring-security
      *
-     * @param principle
+     * @param principal
      *            autofilled by spring
      * @return a response entity with the user or a 404
      */
@@ -99,6 +104,7 @@ public class APIUserController extends APIController {
      *
      * @param user
      *            the user json
+     * @pararm principal autofilled by spring
      * @return the response to the request, containing the newly updated user
      *         and a success status code if creation was successful.
      */
@@ -140,6 +146,7 @@ public class APIUserController extends APIController {
      *
      * @param name
      *            the user name of the user to delete
+     * @pararm principal autofilled by spring
      * @return the response to the request
      */
     @DeleteMapping ( BASE_PATH + "/users/{name}" )
@@ -163,6 +170,7 @@ public class APIUserController extends APIController {
      *            the name of the user to update
      * @param user
      *            the JSON of the new user information
+     * @pararm principal autofilled by spring
      * @return the response to the request
      */
     @PutMapping ( BASE_PATH + "/users/{name}" )
