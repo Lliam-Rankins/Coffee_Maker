@@ -61,7 +61,7 @@ public class APICoffeeController extends APIController {
     @PostMapping ( BASE_PATH + "/makecoffee/{name}" )
     public ResponseEntity makeCoffee ( @PathVariable final String name, @RequestBody final int amtPaid,
             final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "MAKE_COFFEE" ) ) {
+        if ( !SecurityUtil.hasAuthority( "MAKE_COFFEE" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 

@@ -62,7 +62,7 @@ public class APIIngredientController extends APIController {
      */
     @PostMapping ( BASE_PATH + "/ingredients" )
     public ResponseEntity createIngredient ( @RequestBody final Ingredient ingredient, final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -93,7 +93,7 @@ public class APIIngredientController extends APIController {
      */
     @DeleteMapping ( BASE_PATH + "/ingredients/{name}" )
     public ResponseEntity deleteIngredient ( @PathVariable final String name, final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -130,7 +130,7 @@ public class APIIngredientController extends APIController {
     @PutMapping ( BASE_PATH + "/ingredients/{name}" )
     public ResponseEntity updateCount ( @PathVariable final String name, @RequestBody final int count,
             final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 

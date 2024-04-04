@@ -49,7 +49,7 @@ public class APIUserController extends APIController {
      */
     @GetMapping ( BASE_PATH + "users" )
     public List<User> getUsers ( final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_STAFF_ACCOUNT" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
             return null;
         }
 
@@ -65,7 +65,7 @@ public class APIUserController extends APIController {
      */
     @GetMapping ( BASE_PATH + "users/{name}" )
     public ResponseEntity getUser ( @PathVariable final String name, final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_STAFF_ACCOUNT" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -120,8 +120,7 @@ public class APIUserController extends APIController {
         }
         // Only managers are allowed to create accounts with roles above
         // customer
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_STAFF_ACCOUNT" )
-                && !user.getRole().getRoleName().equals( "Customer" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) && !user.getRole().getRoleName().equals( "Customer" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -145,7 +144,7 @@ public class APIUserController extends APIController {
      */
     @DeleteMapping ( BASE_PATH + "/users/{name}" )
     public ResponseEntity deleteUser ( @PathVariable final String name, final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_STAFF_ACCOUNT" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -172,7 +171,7 @@ public class APIUserController extends APIController {
         final boolean isSameUser = ( (User) ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() )
                 .getUsername().equals( name );
 
-        if ( !isSameUser && !SecurityUtil.hasAuthority( principal, "ADD_STAFF_ACCOUNT" ) ) {
+        if ( !isSameUser && !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 

@@ -87,7 +87,7 @@ public class APIRecipeController extends APIController {
      */
     @PostMapping ( BASE_PATH + "/recipes" )
     public ResponseEntity createRecipe ( @RequestBody final Recipe recipe, final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -128,7 +128,7 @@ public class APIRecipeController extends APIController {
      */
     @DeleteMapping ( BASE_PATH + "/recipes/{name}" )
     public ResponseEntity deleteRecipe ( @PathVariable final String name, final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
@@ -153,7 +153,7 @@ public class APIRecipeController extends APIController {
     @PatchMapping ( BASE_PATH + "/recipes/{name}" )
     public ResponseEntity editRecipe ( @PathVariable final String name, @RequestBody final Recipe recipe,
             final Principal principal ) {
-        if ( !SecurityUtil.hasAuthority( principal, "ADD_INGREDIENTS_TYPE" ) ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_INGREDIENTS_TYPE" ) ) {
             return new ResponseEntity( HttpStatus.FORBIDDEN );
         }
 
