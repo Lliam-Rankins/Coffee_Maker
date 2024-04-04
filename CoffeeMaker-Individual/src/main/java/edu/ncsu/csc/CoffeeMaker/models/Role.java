@@ -163,20 +163,28 @@ public class Role extends DomainObject {
 
     /**
      * gets the Array list of SimpleGrantedAuthority for associated permissions.
+     * Used by Spring Security
      *
      * @return ArrayList of SimpleGrantedAuthority.
      */
     public ArrayList<SimpleGrantedAuthority> getAuthorities () {
         final ArrayList<SimpleGrantedAuthority> ret = new ArrayList<SimpleGrantedAuthority>();
+        /** Gives make_coffee authority if the role has it **/
         if ( getMakeCoffee() ) {
             ret.add( new SimpleGrantedAuthority( "MAKE_COFFEE" ) );
         }
+
+        /** Gives add_ingredients authority if the role has it **/
         if ( getAddIngredients() ) {
             ret.add( new SimpleGrantedAuthority( "ADD_INGREDIENTS" ) );
         }
+
+        /** Gives add_ingredient_type authority if the role has it **/
         if ( getAddIngredientType() ) {
             ret.add( new SimpleGrantedAuthority( "ADD_INGREDIENTS_TYPE" ) );
         }
+
+        /** Gives add_staff_account authority if the role has it **/
         if ( getAddStaffAccount() ) {
             ret.add( new SimpleGrantedAuthority( "ADD_STAFF_ACCOUNT" ) );
         }
