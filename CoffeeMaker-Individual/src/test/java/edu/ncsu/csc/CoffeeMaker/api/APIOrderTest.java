@@ -23,7 +23,6 @@ import org.springframework.web.context.WebApplicationContext;
 
 import edu.ncsu.csc.CoffeeMaker.common.TestUtils;
 import edu.ncsu.csc.CoffeeMaker.models.Orders;
-import edu.ncsu.csc.CoffeeMaker.models.Recipe;
 import edu.ncsu.csc.CoffeeMaker.services.OrdersService;
 
 @SpringBootTest
@@ -54,14 +53,10 @@ public class APIOrderTest {
     @Test
     @Transactional
     public void testGetOrderNotFound () {
-        final Recipe recipe1 = new Recipe();
-        final Orders order1 = new Orders( recipe1, "preparing" );
-        final Long id = order1.getId();
-
         try {
-            final int errNum = mvc.perform( get( "/api/v1/orders/" + ( id - 1 ) ) )
-                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
-            assertEquals( 404, errNum );
+            final int errNum = mvc.perform( get( "/api/v1/orders/0" ) ).andExpect( status().is4xxClientError() )
+                    .andReturn().getResponse().getStatus();
+            assertEquals( errNum, 404 );
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
@@ -72,9 +67,7 @@ public class APIOrderTest {
     @Test
     @Transactional
     public void testGetOrder () {
-        final Recipe recipe1 = new Recipe();
-        final Orders order1 = new Orders( recipe1, "preparing" );
-        final Long id = order1.getId();
+        final Orders order1 = new Orders( null, "preparing" );
 
         try {
             int status = mvc
@@ -82,6 +75,7 @@ public class APIOrderTest {
                             .content( TestUtils.asJsonString( order1 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
+            final Long id = orderService.findAll().get( 0 ).getId();
             status = mvc.perform( get( "/api/v1/orders/" + id ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getStatus();
             assertEquals( 200, status );
@@ -95,14 +89,13 @@ public class APIOrderTest {
     @Test
     @Transactional
     public void testCreateOrder () {
-        final Recipe recipe1 = new Recipe();
-        final Orders order1 = new Orders( recipe1, "preparing" );
-        final Long id = order1.getId();
+        final Orders order1 = new Orders( null, "preparing" );
+        final Orders order2 = new Orders( null, "finished" );
 
         try {
             int status = mvc
-                    .perform( put( "/api/v1/orders/" + ( id - 1 ) ).contentType( MediaType.APPLICATION_JSON )
-                            .content( TestUtils.asJsonString( 60 ) ) )
+                    .perform( put( "/api/v1/orders/0" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( order2 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
             assertEquals( 404, status );
             status = mvc
@@ -111,13 +104,15 @@ public class APIOrderTest {
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
             status = mvc
-                    .perform( put( "/api/v1/orders/dne" ).contentType( MediaType.APPLICATION_JSON )
-                            .content( TestUtils.asJsonString( -60 ) ) )
+                    .perform( put( "/api/v1/orders/0" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( null ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
             assertEquals( 400, status );
+
+            final Long id = orderService.findAll().get( 0 ).getId();
             status = mvc
-                    .perform( put( "/api/v1/orders/" + id ).contentType( MediaType.APPLICATION_JSON )
-                            .content( TestUtils.asJsonString( 60 ) ) )
+                    .perform( put( "/api/v1/orders/" + id.toString() ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( order2 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
         }
@@ -130,16 +125,17 @@ public class APIOrderTest {
     @Test
     @Transactional
     public void testDeleteOrder () {
-        final Recipe recipe1 = new Recipe();
-        final Orders order1 = new Orders( recipe1, "preparing" );
-        final Long id = order1.getId();
+        final Orders order1 = new Orders( null, "preparing" );
 
         try {
-            final int status = mvc.perform( delete( "/api/v1/orders/" + id ) ).andExpect( status().is4xxClientError() )
+
+            final int status = mvc.perform( delete( "/api/v1/orders/0" ) ).andExpect( status().is4xxClientError() )
                     .andReturn().getResponse().getStatus();
+            assertEquals( 404, status );
 
             orderService.save( order1 );
-            mvc.perform( delete( "/api/v1/ingredients/" + id ) ).andExpect( status().isOk() ).andReturn().getResponse()
+            final Long id = orderService.findAll().get( 0 ).getId();
+            mvc.perform( delete( "/api/v1/orders/" + id ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
 
         }

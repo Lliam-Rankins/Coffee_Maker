@@ -7,9 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -114,16 +114,16 @@ public class APIOrderController extends APIController {
      *            the user who made the order
      * @return a response entity
      */
-    @PatchMapping ( BASE_PATH + "/order/{id}" )
+    @PutMapping ( BASE_PATH + "/orders/{id}" )
     public ResponseEntity editOrder ( @PathVariable final Long id, @RequestBody final Orders newOrder ) {
         if ( newOrder == null ) {
-            return new ResponseEntity( errorResponse( "No order given" ), HttpStatus.NOT_FOUND );
+            return new ResponseEntity( errorResponse( "No order given" ), HttpStatus.BAD_REQUEST );
         }
 
         final Orders oldOrder = service.findById( id );
 
         if ( oldOrder == null ) {
-            return new ResponseEntity( errorResponse( "No order with given Id." ), HttpStatus.BAD_REQUEST );
+            return new ResponseEntity( errorResponse( "No order with given Id." ), HttpStatus.NOT_FOUND );
         }
 
         oldOrder.setStatus( newOrder.getStatus() );
