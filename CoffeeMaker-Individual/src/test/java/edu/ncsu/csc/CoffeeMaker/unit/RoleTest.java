@@ -58,6 +58,8 @@ public class RoleTest {
         assertTrue( r1.getMakeCoffee() );
         assertEquals( "Manager", r1.getRoleName() );
 
+        assertEquals( r1.getAuthorities().get( 0 ).getAuthority(), "MAKE_COFFEE" );
+
         r1.setAddIngredients( false );
         r1.setAddIngredientType( false );
         r1.setAddStaffAccount( false );

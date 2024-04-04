@@ -4,6 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import edu.ncsu.csc.CoffeeMaker.models.User;
 
+/**
+ * Repository for Users
+ */
 public interface UserRepository extends JpaRepository<User, Long> {
 
     /**

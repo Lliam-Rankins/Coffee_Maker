@@ -10,6 +10,8 @@ import javax.persistence.ManyToOne;
 import com.google.gson.Gson;
 
 /**
+ * Model for a User's order.
+ *
  * @author cpcours2
  */
 
@@ -30,13 +32,23 @@ public class Orders extends DomainObject {
 
     /** User that placed this order */
     @ManyToOne
-
     private User   user;
 
+    /**
+     * Orders constructor, empty.
+     */
     public Orders () {
         super();
     }
 
+    /**
+     * Orders constructor with recipe and status fields.
+     *
+     * @param r
+     *            recipe for the order.
+     * @param status
+     *            Status of the order.
+     */
     public Orders ( final Recipe r, final String status ) {
         super();
         this.recipe = r;
@@ -67,7 +79,7 @@ public class Orders extends DomainObject {
     /**
      * retrieve the current recipe in the order
      *
-     * @return recipe
+     * @return recipe Order's recipe
      */
     public Recipe getRecipe () {
         return recipe;
@@ -77,6 +89,7 @@ public class Orders extends DomainObject {
      * Update the recipe in the order
      *
      * @param recipe
+     *            New recipe for the order.
      */
     public void setRecipe ( final Recipe recipe ) {
         this.recipe = recipe;
@@ -85,7 +98,7 @@ public class Orders extends DomainObject {
     /**
      * retrieve the status of an order
      *
-     * @return status
+     * @return status Status of the order.
      */
     public String getStatus () {
         return status;
@@ -95,6 +108,7 @@ public class Orders extends DomainObject {
      * Set the status of an order
      *
      * @param status
+     *            New status for the order.
      */
     public void setStatus ( final String status ) {
         this.status = status;

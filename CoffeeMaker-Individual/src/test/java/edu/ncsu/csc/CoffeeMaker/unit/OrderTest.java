@@ -64,6 +64,9 @@ class OrdersTest {
         final Orders o = new Orders( coffee, "Preparing your order" );
         assertEquals( coffee, o.getRecipe() );
         assertEquals( "Preparing your order", o.getStatus() );
+
+        assertEquals( o.toString(), o.toString() );
+
     }
 
     @Test

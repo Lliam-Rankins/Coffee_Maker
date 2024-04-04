@@ -4,6 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import edu.ncsu.csc.CoffeeMaker.models.Role;
 
+/**
+ * Repository for role
+ */
 public interface RoleRepository extends JpaRepository<Role, Long> {
 
     /**

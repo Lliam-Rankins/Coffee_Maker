@@ -58,8 +58,8 @@ public class APIOrderController extends APIController {
      * REST API method to provide GET access to a specific order, as indicated
      * by the path variable provided (the id of the Order desired)
      *
-     * @param name
-     *            recipe name
+     * @param id
+     *            order id
      * @return response to the request
      */
     @GetMapping ( BASE_PATH + "/orders/{id}" )
@@ -91,8 +91,8 @@ public class APIOrderController extends APIController {
      * repository, by making a DELETE request to the API endpoint and indicating
      * the order to delete (as a path variable)
      *
-     * @param name
-     *            The name of the Order to delete
+     * @param id
+     *            The id of the Order to delete
      * @return Success if the order could be deleted; an error if the order does
      *         not exist
      */
@@ -110,8 +110,11 @@ public class APIOrderController extends APIController {
     /**
      * Edit a order
      *
-     * @param user
-     *            the user who made the order
+     * @param id
+     *            the id of the order
+     * @param newOrder
+     *            Order with the new fields that need updating
+     *
      * @return a response entity
      */
     @PutMapping ( BASE_PATH + "/orders/{id}" )

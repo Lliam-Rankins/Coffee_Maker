@@ -82,6 +82,8 @@ public class APIRecipeController extends APIController {
      *
      * @param recipe
      *            The valid Recipe to be saved.
+     * @param principal
+     *            principal for recipe
      * @return ResponseEntity indicating success if the Recipe could be saved to
      *         the inventory, or an error if it could not be
      */
@@ -123,6 +125,8 @@ public class APIRecipeController extends APIController {
      *
      * @param name
      *            The name of the Recipe to delete
+     * @param principal
+     *            principal for recipe
      * @return Success if the recipe could be deleted; an error if the recipe
      *         does not exist
      */
@@ -148,6 +152,8 @@ public class APIRecipeController extends APIController {
      *            the name of the recipe to edit
      * @param recipe
      *            the new recipe
+     * @param principal
+     *            pricipal for recipe
      * @return a response entity
      */
     @PatchMapping ( BASE_PATH + "/recipes/{name}" )

@@ -57,6 +57,8 @@ public class APIIngredientController extends APIController {
      *
      * @param ingredient
      *            the Ingredient json
+     * @param principal
+     *            Principle for ingredient
      * @return the response to the request, containing the newly updated
      *         ingredient and a success status code if creation was successful.
      */
@@ -89,6 +91,8 @@ public class APIIngredientController extends APIController {
      *
      * @param name
      *            the name of the ingredient to delete
+     * @param principal
+     *            principal for ingredient.
      * @return the response to the request
      */
     @DeleteMapping ( BASE_PATH + "/ingredients/{name}" )
@@ -125,6 +129,8 @@ public class APIIngredientController extends APIController {
      *            the name of the ingredient to update
      * @param count
      *            the integer to set the count to
+     * @param principal
+     *            principal for ingredient.
      * @return the response to the request
      */
     @PutMapping ( BASE_PATH + "/ingredients/{name}" )
