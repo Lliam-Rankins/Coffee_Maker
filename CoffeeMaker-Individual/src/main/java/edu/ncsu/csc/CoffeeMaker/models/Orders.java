@@ -32,10 +32,6 @@ public class Orders extends DomainObject {
 
     /** User that placed this order */
     @ManyToOne
-
-    /**
-     * The users order.
-     */
     private User   user;
 
     /**

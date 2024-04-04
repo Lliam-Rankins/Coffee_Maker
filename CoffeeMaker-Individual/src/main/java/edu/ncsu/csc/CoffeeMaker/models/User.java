@@ -152,6 +152,7 @@ public class User extends DomainObject implements UserDetails {
      * Sets the user's list of orders to the given list.
      *
      * @param orders
+     *            List of orders to set to
      */
     public void setOrders ( final List<Orders> orders ) {
         // Probably something wrong here, this was made really quickly to
