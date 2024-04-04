@@ -93,7 +93,7 @@
 		$scope.newUser = {
 			username: '',
 			password: '',
-			role: ''
+			role: {'roleName': 'Staff'}
 		};
 		
 			
@@ -101,7 +101,7 @@
 			$scope.newUser = {
 				username : '',
 				password : '',
-				role: ''
+				role: {'roleName': 'Staff'}
 			};
 		}
 
@@ -115,7 +115,7 @@
 			$scope.success = false;
 			$scope.failure = false;
 
-			$scope.newUser.role = 'Staff'
+			$scope.newUser.role = {'roleName': 'Staff'}
 
 			$http.post("/api/v1/users", $scope.newUser)
 			.then(function(response) {
@@ -148,7 +148,7 @@
 				<!-- Hard coded id for the role -->
 				<option value="Staff" ng-model="newUser.role">Staff</option>
 			</select>
-			<button ng-click="createStaff()">Create Account</button>
+			<div ng-click="createStaff()">Create Account</button>
 		</form>	
 		<p>{{ message }}</p>
 		<script>

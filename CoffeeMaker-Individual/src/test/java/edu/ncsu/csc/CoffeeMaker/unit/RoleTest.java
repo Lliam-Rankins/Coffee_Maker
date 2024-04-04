@@ -16,6 +16,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import edu.ncsu.csc.CoffeeMaker.TestConfig;
 import edu.ncsu.csc.CoffeeMaker.models.Role;
 import edu.ncsu.csc.CoffeeMaker.services.RoleService;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
  * Tests the RoleTest object
@@ -30,8 +31,12 @@ public class RoleTest {
     @Autowired
     private RoleService rService;
 
+    @Autowired
+    private UserService uService;
+
     @BeforeEach
     public void setup () {
+        uService.deleteAll();
         rService.deleteAll();
     }
 

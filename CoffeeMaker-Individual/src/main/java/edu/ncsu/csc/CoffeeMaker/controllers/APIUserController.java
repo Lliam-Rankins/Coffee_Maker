@@ -1,10 +1,13 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc.CoffeeMaker.models.Role;
 import edu.ncsu.csc.CoffeeMaker.models.User;
+import edu.ncsu.csc.CoffeeMaker.security.SecurityUtil;
 import edu.ncsu.csc.CoffeeMaker.services.RoleService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
@@ -44,7 +48,11 @@ public class APIUserController extends APIController {
      * @return response to the request.
      */
     @GetMapping ( BASE_PATH + "users" )
-    public List<User> getUsers () {
+    public List<User> getUsers ( final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
+            return null;
+        }
+
         return userService.findAll();
     }
 
@@ -56,12 +64,33 @@ public class APIUserController extends APIController {
      * @return response to the request.
      */
     @GetMapping ( BASE_PATH + "users/{name}" )
-    public ResponseEntity getUser ( @PathVariable final String name ) {
+    public ResponseEntity getUser ( @PathVariable final String name, final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final User us = userService.findByName( name );
         if ( null == us ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
         }
         return new ResponseEntity( us.toJson(), HttpStatus.OK );
+    }
+
+    /**
+     * Get the currently logged in user. This resource was used during
+     * development: https://www.baeldung.com/get-user-in-spring-security
+     *
+     * @param principle
+     *            autofilled by spring
+     * @return a response entity with the user or a 404
+     */
+    @GetMapping ( BASE_PATH + "users/self" )
+    public ResponseEntity getSelf ( final Principal principal ) {
+        final var u = (User) ( ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() );
+        if ( u == null ) {
+            return new ResponseEntity( HttpStatus.NOT_FOUND );
+        }
+        return new ResponseEntity( u.toJson(), HttpStatus.OK );
     }
 
     /**
@@ -74,7 +103,8 @@ public class APIUserController extends APIController {
      *         and a success status code if creation was successful.
      */
     @PostMapping ( BASE_PATH + "/users" )
-    public ResponseEntity createUser ( @RequestBody final User user ) {
+    public ResponseEntity createUser ( @RequestBody final User user, final Principal principal ) {
+
         if ( null != userService.findByName( user.getUsername() ) ) {
             return new ResponseEntity( errorResponse( "User " + user.getUsername() + " already exists" ),
                     HttpStatus.CONFLICT );
@@ -88,6 +118,16 @@ public class APIUserController extends APIController {
         if ( user.getRole() == null || !setUserRole( user ) ) {
             return new ResponseEntity( errorResponse( "User must have valid a role" ), HttpStatus.BAD_REQUEST );
         }
+        // Only managers are allowed to create accounts with roles above
+        // customer
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) && !user.getRole().getRoleName().equals( "Customer" ) ) {
+            return new ResponseEntity( "You do not have permission to create a staff account", HttpStatus.FORBIDDEN );
+        }
+
+        // Hash the user's password
+        final String plaintext = user.getPassword();
+        final BCryptPasswordEncoder pe = new BCryptPasswordEncoder();
+        user.setPassword( pe.encode( plaintext ) );
 
         userService.save( user );
         return new ResponseEntity( user, HttpStatus.OK );
@@ -103,7 +143,11 @@ public class APIUserController extends APIController {
      * @return the response to the request
      */
     @DeleteMapping ( BASE_PATH + "/users/{name}" )
-    public ResponseEntity deleteUser ( @PathVariable final String name ) {
+    public ResponseEntity deleteUser ( @PathVariable final String name, final Principal principal ) {
+        if ( !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final User user = userService.findByName( name );
         if ( null == user ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
@@ -122,7 +166,15 @@ public class APIUserController extends APIController {
      * @return the response to the request
      */
     @PutMapping ( BASE_PATH + "/users/{name}" )
-    public ResponseEntity updateUser ( @PathVariable final String name, @RequestBody final User user ) {
+    public ResponseEntity updateUser ( @PathVariable final String name, @RequestBody final User user,
+            final Principal principal ) {
+        final boolean isSameUser = ( (User) ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() )
+                .getUsername().equals( name );
+
+        if ( !isSameUser && !SecurityUtil.hasAuthority( "ADD_STAFF_ACCOUNT" ) ) {
+            return new ResponseEntity( HttpStatus.FORBIDDEN );
+        }
+
         final User oldUser = userService.findByName( name );
         if ( null == oldUser ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
@@ -143,7 +195,7 @@ public class APIUserController extends APIController {
      *            the user to edit
      * @return true if a matching role from the database was found
      */
-    private boolean setUserRole ( User user ) {
+    private boolean setUserRole ( final User user ) {
         final Role role = roleService.findByName( user.getRole().getRoleName() );
         if ( role == null ) {
             return false;

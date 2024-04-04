@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" ng-app="myApp">
+<html lang="en">
 <head>
 	
     <meta charset="UTF-8">
@@ -59,7 +59,7 @@
 
 }
     
-    button{
+    button, input[type=submit]{
     	background-color: #572e16;
     	color: white;
 		border-radius: 8px;
@@ -98,28 +98,57 @@
 
 </head>
 
-<body>
-	<form>
+<body ng-app="home" ng-controller="populateCtrl">
+	<form action="/home" method="post">
 		<div class="username">
-	    	<input type="text" size="50" placeholder="Username">
+	    	<input name="username" ng-model="username" type="text" size="50" placeholder="Username">
 	    </div>
 	    <div class="password">
-	    	<input type="text" size="50" placeholder="Password">
+	    	<input name="password" ng-model="password" type="text" size="50" placeholder="Password">
 	    </div>
 	    <div class = "loginButton">
-	    	<button>Login</button>
+	    	<input type="submit" value="Login">
 	    </div>
+	    </form>
 	    <div class = "SignupButton">
-	    	<button>Signup</button>
+	    	<button type="button" ng-click="signup()">Signup</button>
 	    </div>
+	    <div>{{message}}</div>
+	    <!-- 
 		<div class = "or">- or -</div>
 		<div class="guest">
 		<button>Continue as Guest</button></div>
+		 -->
 	    
-	   
-	</form>
+	
     <script>
     	/*<![CDATA[*/
+   		var app = angular.module('home', []);
+		app.controller('populateCtrl', function($scope, $http, $q) {
+			console.log('running');
+			$scope.username = '';
+			$scope.password = '';
+			if (document.location.href.includes("error"))
+				$scope.message = "Incorrect login information";
+			else
+				$scope.message = "";
+			
+			$scope.signup = () => {
+				let newUser = {
+						'username' : $scope.username,
+						'password' : $scope.password,
+						'role' : {'roleName': 'Customer'}
+				};
+				
+				$http.post("/api/v1/users", newUser)
+				.then(function(response) {
+					document.getElementsByTagName('form')[0].submit();
+				})
+				.catch(function(error) {
+					$scope.message = error.data.message;
+				});
+			}
+		});
         /*]]>*/
     </script>
 </body>
