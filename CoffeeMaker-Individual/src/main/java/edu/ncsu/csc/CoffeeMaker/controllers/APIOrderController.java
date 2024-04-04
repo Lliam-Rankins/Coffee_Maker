@@ -1,13 +1,15 @@
 package edu.ncsu.csc.CoffeeMaker.controllers;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -40,7 +42,7 @@ public class APIOrderController extends APIController {
      * UserService object used for verifying permissions
      */
     @Autowired
-    private UserService  userService;
+    private UserService   userService;
 
     /**
      * REST API method to provide GET access to all orders in the system
@@ -48,8 +50,8 @@ public class APIOrderController extends APIController {
      * @return JSON representation of all recipes in the system
      */
     @GetMapping ( BASE_PATH + "/orders" )
-    public ResponseEntity getOrders () {
-        return new ResponseEntity( "Implement getOrders, needs json?", HttpStatus.OK );
+    public List<Orders> getOrders () {
+        return service.findAll();
     }
 
     /**
@@ -65,8 +67,7 @@ public class APIOrderController extends APIController {
         final Orders order = service.findById( id );
         return null == order
                 ? new ResponseEntity( errorResponse( "No order found with id " + id ), HttpStatus.NOT_FOUND )
-                : new ResponseEntity( "TODO", HttpStatus.OK );
-        // TODO: order.toJson()
+                : new ResponseEntity( order.toJson(), HttpStatus.OK );
     }
 
     /**
@@ -96,7 +97,7 @@ public class APIOrderController extends APIController {
      *         not exist
      */
     @DeleteMapping ( BASE_PATH + "/orders/{id}" )
-    public ResponseEntity deleteRecipe ( @PathVariable final Long id ) {
+    public ResponseEntity deleteOrder ( @PathVariable final Long id ) {
         final Orders order = service.findById( id );
         if ( null == order ) {
             return new ResponseEntity( errorResponse( "No order found for id " + id ), HttpStatus.NOT_FOUND );
@@ -113,16 +114,16 @@ public class APIOrderController extends APIController {
      *            the user who made the order
      * @return a response entity
      */
-    @PatchMapping ( BASE_PATH + "/order/{id}" )
+    @PutMapping ( BASE_PATH + "/orders/{id}" )
     public ResponseEntity editOrder ( @PathVariable final Long id, @RequestBody final Orders newOrder ) {
         if ( newOrder == null ) {
-            return new ResponseEntity( errorResponse( "No order given" ), HttpStatus.NOT_FOUND );
+            return new ResponseEntity( errorResponse( "No order given" ), HttpStatus.BAD_REQUEST );
         }
 
         final Orders oldOrder = service.findById( id );
 
         if ( oldOrder == null ) {
-            return new ResponseEntity( errorResponse( "No order with given Id." ), HttpStatus.BAD_REQUEST );
+            return new ResponseEntity( errorResponse( "No order with given Id." ), HttpStatus.NOT_FOUND );
         }
 
         oldOrder.setStatus( newOrder.getStatus() );
