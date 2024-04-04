@@ -107,4 +107,16 @@ public class MappingController {
         return "addingredient";
     }
 
+    /**
+     * Login page
+     *
+     * @param model
+     *            springboot required parameter
+     * @return mapping string
+     */
+    @GetMapping ( { "/home", "/home.html" } )
+    public String home ( final Model model ) {
+        return "home";
+    }
+
 }

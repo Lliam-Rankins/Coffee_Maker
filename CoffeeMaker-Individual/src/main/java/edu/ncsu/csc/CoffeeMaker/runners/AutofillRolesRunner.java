@@ -3,10 +3,13 @@ package edu.ncsu.csc.CoffeeMaker.runners;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import edu.ncsu.csc.CoffeeMaker.models.Role;
+import edu.ncsu.csc.CoffeeMaker.models.User;
 import edu.ncsu.csc.CoffeeMaker.services.RoleService;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
  * Ensure the data this application needs to run is present in the database
@@ -20,11 +23,14 @@ public class AutofillRolesRunner implements ApplicationRunner {
     @Autowired
     private RoleService roleService;
 
+    @Autowired
+    private UserService userService;
+
     /**
      * Autofill the role table with the default user roles
      */
     @Override
-    public void run ( ApplicationArguments args ) throws Exception {
+    public void run ( final ApplicationArguments args ) throws Exception {
         // Customer role
         if ( roleService.findByName( "Customer" ) == null ) {
             final Role customerRole = new Role();
@@ -56,6 +62,16 @@ public class AutofillRolesRunner implements ApplicationRunner {
             managerRole.setAddStaffAccount( true );
             managerRole.setMakeCoffee( true );
             roleService.save( managerRole );
+        }
+
+        // Default manager account
+        if ( userService.findByName( "manager" ) == null ) {
+            final User manager = new User();
+            final BCryptPasswordEncoder pe = new BCryptPasswordEncoder();
+            manager.setUsername( "manager" );
+            manager.setPassword( pe.encode( "coffee" ) );
+            manager.setRole( roleService.findByName( "Manager" ) );
+            userService.save( manager );
         }
     }
 }

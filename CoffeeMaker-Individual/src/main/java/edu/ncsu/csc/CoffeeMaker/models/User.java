@@ -1,6 +1,7 @@
 package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -11,7 +12,9 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.validation.constraints.Min;
+
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import com.google.gson.Gson;
 
@@ -23,7 +26,12 @@ import com.google.gson.Gson;
  * @author Kai Presler-Marshall
  */
 @Entity
-public class User extends DomainObject {
+public class User extends DomainObject implements UserDetails {
+
+    /**
+     * Required because UserDetails provides serialization
+     */
+    private static final long  serialVersionUID = 1L;
 
     /** user id */
     @Id
@@ -34,7 +42,6 @@ public class User extends DomainObject {
     private String             username;
 
     /** Recipe price */
-    @Min ( 0 )
     private String             password;
 
     @ManyToOne
@@ -96,6 +103,7 @@ public class User extends DomainObject {
      *
      * @return String, user's Username
      */
+    @Override
     public String getUsername () {
         return this.username;
     }
@@ -115,6 +123,7 @@ public class User extends DomainObject {
      *
      * @return String, user's password
      */
+    @Override
     public String getPassword () {
         return this.password;
     }
@@ -180,6 +189,31 @@ public class User extends DomainObject {
     public String toJson () {
         final Gson gson = new Gson();
         return gson.toJson( this );
+    }
+
+    @Override
+    public Collection<SimpleGrantedAuthority> getAuthorities () {
+        return getRole().getAuthorities();
+    }
+
+    @Override
+    public boolean isAccountNonExpired () {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked () {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired () {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled () {
+        return true;
     }
 
 }

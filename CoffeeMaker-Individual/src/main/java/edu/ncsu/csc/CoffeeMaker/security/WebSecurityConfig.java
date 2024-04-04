@@ -1,0 +1,44 @@
+package edu.ncsu.csc.CoffeeMaker.security;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+@EnableWebSecurity
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    private static final String API_BASE = "/api/v1/";
+
+    @Override
+    protected void configure ( final HttpSecurity http ) throws Exception {
+        http.authorizeRequests()
+                // Default to pages being inaccessible to unauthenticated users
+                .antMatchers( "/**" ).authenticated()
+                // Allow access to the user post method from an unauthenticated
+                // users
+                .antMatchers( HttpMethod.POST, API_BASE + "users" ).permitAll()
+                // Authenticate using Http basic
+                .and().httpBasic()
+                // Use '/home' as the login page
+                .and().formLogin()/* .loginPage( "/home" ) */.permitAll()
+                // Disable CSRF, this application is not set up for it
+                .and().csrf().disable();
+    }
+
+    @Override
+    @Bean
+    public UserDetailsService userDetailsService () {
+        return new TableUserDetailsService();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder () {
+        return new BCryptPasswordEncoder();
+    }
+}

@@ -1,11 +1,14 @@
 package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Objects;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 @Entity
 public class Role extends DomainObject {
@@ -126,6 +129,24 @@ public class Role extends DomainObject {
      */
     public void setAddStaffAccount ( final boolean addStaffAccount ) {
         this.addStaffAccount = addStaffAccount;
+    }
+
+    public ArrayList<SimpleGrantedAuthority> getAuthorities () {
+        final ArrayList<SimpleGrantedAuthority> ret = new ArrayList<SimpleGrantedAuthority>();
+        if ( getMakeCoffee() ) {
+            ret.add( new SimpleGrantedAuthority( "MAKE_COFFEE" ) );
+        }
+        if ( getAddIngredients() ) {
+            ret.add( new SimpleGrantedAuthority( "ADD_INGREDIENTS" ) );
+        }
+        if ( getAddIngredientType() ) {
+            ret.add( new SimpleGrantedAuthority( "ADD_INGREDIENTS_TYPE" ) );
+        }
+        if ( getAddStaffAccount() ) {
+            ret.add( new SimpleGrantedAuthority( "ADD_STAFF_ACCOUNT" ) );
+        }
+
+        return ret;
     }
 
     @Override
