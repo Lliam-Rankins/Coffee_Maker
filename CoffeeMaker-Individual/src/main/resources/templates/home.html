@@ -7,7 +7,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
     
     <style>
-	input[type=text] {
+	input[type=text], input[type=password]{
   		width: 100%;
   		padding: 12px 20px;
   		margin: 8px 0;
@@ -39,17 +39,15 @@
 		position: fixed;
 		top: 310px;
 		transform: translate(-41%, 0); /* Horizontally centers the element */
-		left: 41%;  /* Defines a starting point at 50% from the left */
-    	
-    	
+		left: 39%;  /* Defines a starting point at 50% from the left */
     }
     
     .SignupButton{
 		position: fixed;
 		top: 310px;
 		transform: translate(-59%, 0); /* Horizontally centers the element */
-		left: 59%;  /* Defines a starting point at 50% from the left */
-
+		left: 61%;  /* Defines a starting point at 50% from the left */
+		
     }
 	.guest {
 		position: fixed;
@@ -67,7 +65,6 @@
 		height: 40px;
 		width: 250px;
 		font-weight: bold;
-
 
     }
     
@@ -104,12 +101,12 @@
 	    	<input name="username" ng-model="username" type="text" size="50" placeholder="Username">
 	    </div>
 	    <div class="password">
-	    	<input name="password" ng-model="password" type="text" size="50" placeholder="Password">
+	    	<input name="password" ng-model="password" type="password" size="50" placeholder="Password">
 	    </div>
 	    <div class = "loginButton">
 	    	<input type="submit" value="Login">
 	    </div>
-	    </form>
+	    
 	    <div class = "SignupButton">
 	    	<button type="button" ng-click="signup()">Signup</button>
 	    </div>
@@ -119,7 +116,7 @@
 		<div class="guest">
 		<button>Continue as Guest</button></div>
 		 -->
-	    
+	    </form>
 	
     <script>
     	/*<![CDATA[*/
