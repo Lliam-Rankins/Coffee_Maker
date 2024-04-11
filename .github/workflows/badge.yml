@@ -11,6 +11,5 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Generate coverage badges
-            id: badges2
-            run: > 
-                python3 .github/new_badges.py
+        run: > 
+            python3 .github/new_badges.py
