@@ -35,12 +35,6 @@
 		gap: 40px 40px;
 	}
 	
-	.guest {
-		position: fixed;
-		top: 420px;
-		transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
-}
     
     button, input[type=submit]{
     	background-color: #572e16;
@@ -53,14 +47,6 @@
 
     }
     
-    .or {
-    	font-size: 20px;
-		position: fixed;
-		top: 370px;
-        transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
- 
-    }
     
 	
 	h1 {
@@ -70,9 +56,48 @@
         text-align: center;
 	}
 	
-	div.hidden {
-		display: none;
-	}
+	
+	#error-container {
+       display: none;
+       border: solid;
+       position: fixed;
+       width: 40%;
+       height: 20%;
+       background-color: white;
+       border-radius: 10px;
+	   font-size: 20px;
+	   align-content: center;
+    }
+    
+    #error-container button {
+    	width: 100%;
+    	border-radius: 5px;
+    	background-color: white;
+    	color: black;
+    	font-weight: normal;
+    	position: absolute;
+    	bottom: 0;
+    	right: 0;
+    	font-family: 'Source Code Pro', monospace;
+    }
+    
+    .message1 {
+    	font-family: 'Source Code Pro', monospace;
+    	font-size: 32px;
+    	font-weight: bold;
+    	position: relative;
+    	top: -20px;
+    }
+    .message2 {
+    	font-weight: normal;
+    	position: relative;
+    	font-size: 25px;
+    	top: -10px;
+    }
+    
+    
+    
+    
     </style>
    <h1> CoffeeMaker </h1>
     
@@ -88,17 +113,16 @@
 	    <input id = "password" name="password" ng-model="password" type="text" size="50" placeholder="Password">
 	    
 	    <div class="buttons">
-	    	<input id = "loginButton" type="submit" value="Login">
-	   
+	    	<input id = "loginButton" type="submit" value="Login">	    
 	    	<button id = "SignupButton" type="button" ng-click="signup()">Signup</button>
 	    </div>
-	     </form>
-	     
-	    <div id = "error">
-    		<div>{{message}}</div>
-    	</div>
-	    
-	  </div>
+	    </form>
+	    <div id = "error-container">
+	    	<div class="message1">Login Failed<br></div>
+	    	<div class="message2">Invalid credentials</div>
+	    	<button class="yes" ng-click="reset()">okay</button>
+	  	</div>
+	 </div>
 	    <!-- 
 		<div class = "or">- or -</div>
 		<div class="guest">
@@ -110,16 +134,24 @@
     	/*<![CDATA[*/
    		var app = angular.module('home', []);
 		app.controller('populateCtrl', function($scope, $http, $q) {
-		    document.getElementById("error").style.display = "none";
 			console.log('running');
 			$scope.username = '';
 			$scope.password = '';
-			if (document.location.href.includes("error")){
-				$scope.message="Incorrect login information";
-				document.getElementById("error").style.display = "block";
-			} else
+			
+			
+			$scope.showMessage = function() {
+				document.getElementById("error-container").style.display = "block";
+			}
+			
+			if (document.location.href.includes("error"))
+				$scope.showMessage();
+			else
 				$scope.message = "";
 			
+			$scope.reset = () => {
+				document.getElementById("error-container").style.display = "none";
+				
+			}
 			$scope.signup = () => {
 				let newUser = {
 						'username' : $scope.username,
@@ -135,7 +167,6 @@
 					$scope.message = error.data.message;
 				});
 			}
-			
 		});
         /*]]>*/
     </script>
