@@ -7,7 +7,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
     
     <style>
-	input[type=text] {
+	input[type=text], input[type=password]{
   		width: 100%;
   		padding: 12px 20px;
   		margin: 8px 0;
@@ -19,7 +19,7 @@
     body {
   	background-color: #f8d8af;
 	}
-	
+
 	.flex-container{
 	 	display: flex;
     	flex-direction: column;
@@ -34,8 +34,7 @@
 		justify-content: center;
 		gap: 40px 40px;
 	}
-	
-    
+
     button, input[type=submit]{
     	background-color: #572e16;
     	color: white;
@@ -109,6 +108,7 @@
 	<div class="flex-container">
 	
 	<form action="/home" method="post">
+
 	    <input id = "username" name="username" ng-model="username" type="text" size="50" placeholder="Username">
 	    <input id = "password" name="password" ng-model="password" type="text" size="50" placeholder="Password">
 	    
@@ -123,12 +123,7 @@
 	    	<button class="yes" ng-click="reset()">okay</button>
 	  	</div>
 	 </div>
-	    <!-- 
-		<div class = "or">- or -</div>
-		<div class="guest">
-		<button>Continue as Guest</button></div>
-		 -->
-	    
+
 	
     <script>
     	/*<![CDATA[*/
