@@ -7,10 +7,10 @@ on:
     branches:
       - '**'
 jobs:
-  Build-CoffeeMaker:
+  Generate-badges:
     runs-on: self-hosted
-  steps:
-    - name: Generate coverage badges
-          id: badges2
-          run: > 
-              python3 .github/new_badges.py
+    steps:
+      - name: Generate coverage badges
+            id: badges2
+            run: > 
+                python3 .github/new_badges.py
