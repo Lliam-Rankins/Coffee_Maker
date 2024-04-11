@@ -5,7 +5,7 @@ on:
       - '**'
   push:
     branches:
-      - '**'
+      - main
 jobs:
   Generate-badges:
     runs-on: self-hosted
