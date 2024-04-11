@@ -7,7 +7,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
     
     <style>
-	input[type=text] {
+	input[type=text], input[type=password]{
   		width: 100%;
   		padding: 12px 20px;
   		margin: 8px 0;
@@ -19,7 +19,7 @@
     body {
   	background-color: #f8d8af;
 	}
-	
+
 	.flex-container{
 	 	display: flex;
     	flex-direction: column;
@@ -34,7 +34,7 @@
 		justify-content: center;
 		gap: 40px 40px;
 	}
-	
+
 	.guest {
 		position: fixed;
 		top: 420px;
@@ -84,6 +84,7 @@
 	<div class="flex-container">
 	
 	<form action="/home" method="post">
+
 	    <input id = "username" name="username" ng-model="username" type="text" size="50" placeholder="Username">
 	    <input id = "password" name="password" ng-model="password" type="text" size="50" placeholder="Password">
 	    
@@ -91,6 +92,20 @@
 	    	<input id = "loginButton" type="submit" value="Login">
 	   
 	    	<button id = "SignupButton" type="button" ng-click="signup()">Signup</button>
+
+		<div class="username">
+	    	<input name="username" ng-model="username" type="text" size="50" placeholder="Username">
+	    </div>
+	    <div class="password">
+	    	<input name="password" ng-model="password" type="password" size="50" placeholder="Password">
+	    </div>
+	    <div class = "loginButton">
+	    	<input type="submit" value="Login">
+	    </div>
+	    
+	    <div class = "SignupButton">
+	    	<button type="button" ng-click="signup()">Signup</button>
+
 	    </div>
 	     </form>
 	     
@@ -104,7 +119,7 @@
 		<div class="guest">
 		<button>Continue as Guest</button></div>
 		 -->
-	    
+	    </form>
 	
     <script>
     	/*<![CDATA[*/
