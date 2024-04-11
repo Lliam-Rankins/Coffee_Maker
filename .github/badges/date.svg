@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 576 128" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+<svg width="100%" height="100%" viewBox="0 0 144 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
     <g transform="matrix(1,0,0,1,0,-146.603)">
-        <g id="date" transform="matrix(1.5,0,0,1,0,146.603)">
+        <g id="date" transform="matrix(0.375,0,0,0.25,0,146.603)">
             <rect x="0" y="0" width="384" height="128" style="fill:none;"/>
             <clipPath id="_clip1">
                 <rect x="0" y="0" width="384" height="128"/>
@@ -21,10 +21,10 @@
                             <rect x="54.74" y="16.204" width="329.26" height="111.796" style="fill:rgb(87,46,22);"/>
                         </g>
                         <g transform="matrix(0.764613,0,0,0.790038,15.0648,-104.512)">
-                            <circle cx="64" cy="210.603" r="47.966" style="fill:none;stroke:white;stroke-width:4.32px;"/>
+                            <circle cx="64" cy="210.603" r="47.966" style="fill:none;stroke:white;stroke-width:17.26px;"/>
                         </g>
                         <g transform="matrix(0.764613,0,0,0.790038,15.0648,-104.512)">
-                            <path d="M64,191.13L64,210.603L92.218,232.141" style="fill:none;stroke:white;stroke-width:4.32px;"/>
+                            <path d="M64,191.13L64,210.603L92.218,232.141" style="fill:none;stroke:white;stroke-width:17.26px;"/>
                         </g>
                         <g transform="matrix(1,0,0,1.03325,-3.94069,60.0148)">
                             <text x="142.499px" y="43.432px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:38.495px;fill:rgb(98,71,56);">Last Push</text>
