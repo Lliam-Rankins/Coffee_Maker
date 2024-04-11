@@ -3,107 +3,121 @@
 <html lang="en">
 
 <style>
-    :root {
-        --container: #DAE8E8;
-        --surface: #FFF;
-        --outline: #AAA;
-        --accent: #64A39B;
-        --primary: #000;
-    }
+  	body {
+  		background-color: #f8d8af;
+	}
+	h1 {
+ 		font-family: 'Source Code Pro', monospace;
+ 		font-size: 55px;
+        margin-top: 0;
+	}
+	.flex-container {
+		display: flex;
+    	flex-direction: column;
+    	align-items: center;
+    	justify-content: center;
+    	text-align: center;
+    	min-height: 100vh; /* Make sure it takes at least full viewport height */
+	}
+	
+	#recipe-selector {
+		width: 50%;
+		height: 30px;
+		font-size: 20px;
+	}
+	
+	#price {
+		position: relative;
+		left: -255px;
+		top: 25px;
+	
+	}
+	#price h2 {
+    	display: inline;
+    	margin-right: 10px;
+    	font-family: 'Source Code Pro', monospace;
+    	
+	}
 
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-    }
+	#price input {
+    	display: inline;
+    	font-size: 20px;
+    	width: 50%;
+	}
+	
+	.ingredient-container {
+		border: solid;
+		position: relative;
+		top: 50px;
+		width: 50%;
+		min-height: 300px; /* Starts at 300px but can grow */
+    	max-height: 600px; /* Maximum height before scrolling */
+    	overflow-y: auto; /* Adds a scrollbar if content exceeds max-height */
+		height: 300px;
+		box-sizing: border-box;
+		background-color: #EADDCA;
+	
+	}
 
-    h1,
-    h2 {
-        margin: 0;
-        font-weight: normal;
-    }
-
-    #background {
-        margin: 1rem;
-        background-color: var(--container);
-        padding: 1em;
-        width: fit-content;
-        border-radius: 12pt;
-    }
-
-    .title {
-        margin-bottom: 12pt;
-    }
-
-    #recipe-selector {
-        margin-bottom: 12pt;
-        width: 80%;
-        background-color: white;
-        border: 1px solid var(--outline);
-        border-radius: 6pt;
-        padding: 6pt
-    }
-
-    .section {
-        margin-bottom: 12pt;
-    }
-
-    .section h2 {
-        font-size: medium;
-        margin-bottom: 6pt;
-    }
-
-    input[type="number"] {
-        padding: 6pt;
-        border-radius: 6pt;
-        border: 1px solid var(--outline)
-    }
-
-    #ingredients-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 6pt;
-    }
-
-    .ingredient {
-        background-color: var(--surface);
-        padding: 6pt;
-        border-radius: 6pt;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6pt;
-        box-shadow: 0px 0px 6px 1px #0000002c;
-    }
-
-    .bottom-row {
-        display: flex;
-        justify-content: space-between;
-    }
-
-    #reset-btn {
-        background-color: transparent;
-        border: none;
-        color: var(--primary);
-        text-decoration: underline;
-        cursor: pointer;
-    }
-
-    #home-btn {
-        background-color: var(--surface);
-        padding: 6pt;
-        border: none;
-        border-radius: 6pt;
-        box-shadow: 0px 0px 6px 1px var(--outline);
-        margin-right: 6pt;
-    }
-
-    #save-btn {
-        background-color: var(--accent);
-        color: white;
-        padding: 6pt;
-        border: none;
-        border-radius: 6pt;
-        box-shadow: 0px 0px 6px 1px var(--outline);
-    }
+	#ingredients h2{
+		display: inline;
+    	margin-right: 10px;
+    	position: relative;
+    	font-family: 'Source Code Pro', monospace;
+    	left: 3px;
+    	top: 2px;
+    	
+	}
+	
+	.bottom-row {
+		position: relative;
+		top: 100px;
+	}
+	
+	#ingredients-grid {
+		display: grid;
+		position: relative;
+		align-content: start;
+		gap: 10px 10px;
+		justify-content: start;
+	}
+	
+	.ingredient {
+		position: relative;
+		top: 18px;
+	}
+	
+	#ingredient-amount{
+		width: 15%;
+	}
+	
+	#save-btn {
+		background-color: #572e16;
+    	color: white;
+		border-radius: 6px;
+		font-size: 18px;
+		height: 30px;
+		width: 175px;
+		font-weight: bold;
+		position: relative;
+		top: -50px;
+		left: -30px;
+	}
+	
+	
+	#reset-btn {
+		position: relative;
+		top: -45px;
+		left: 330px;
+	}
+	
+	#home-btn {
+		position: relative;
+		top: -600px;
+		left: 500px;
+	}
+	
+	
 </style>
 
 <head>
@@ -202,7 +216,7 @@
 
         /*]]>*/
     </script>
-    <div id="background" ng-app="myApp" ng-controller="controller">
+    <div class="flex-container" id="background" ng-app="myApp" ng-controller="controller">
         <h1 class="title">Edit Recipe</h1>
 
         <select name="Recipe" id="recipe-selector" ng-model="currentRecipe"
@@ -210,17 +224,21 @@
             <option value="">Select a recipe</option>
         </select>
         <div class="section" id="price">
-            <h2>Price</h2>
+            <h2 style="display: inline;">Price</h2>
             <input type="number" min="0" ng-model="currentRecipe.price">
         </div>
-        <div class="section" id="ingredients">
-            <h2>Ingredients</h2>
-            <div id="ingredients-grid">
-                <div class="ingredient" ng-repeat="ingredient in ingredients">
-                    <div>{{ingredient.name}}</div>
-                    <input type="number" min="0" ng-model="ingredient.amount">
-                </div>
-            </div>
+        <div class="ingredient-container">
+        	<div class="section" id="ingredients">
+        		<span>------------------------------------------------</span>
+            	<h2>Ingredients</h2>
+            	<span>------------------------------------------------</span>
+            	<div id="ingredients-grid">
+                	<div class="ingredient" ng-repeat="ingredient in ingredients">
+                    	<div style="display: inline;">{{ingredient.name}}</div>
+                    	<input id="ingredient-amount" type="number" min="0" ng-model="ingredient.amount">
+                	</div>
+           	 	</div>
+        	</div>
         </div>
         <div class="bottom-row">
             <button id="reset-btn" ng-click="reset()">Reset Form</button>

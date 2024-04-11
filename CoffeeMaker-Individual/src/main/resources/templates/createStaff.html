@@ -6,48 +6,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
     
-    <!-- <style>
-	input[type=text] {
+    <style>
+    body {
+  		background-color: #f8d8af;
+	}
+	h1 {
+ 		font-family: 'Source Code Pro', monospace;
+ 		font-size: 70px;
+        margin-top: 5px;
+        text-align: center;
+	}
+	.flex-container{
+	 	display: flex;
+    	flex-direction: column;
+    	align-items: center;
+    	text-align: center;
+    	min-height: 100vh; /* Make sure it takes at least full viewport height */
+	}
+	
+	.flex2{
+		display: flex;
+		position: relative;
+		top: -80px;
+		align-items: flex-end;
+		align-content: flex-end;
+		justify-content: flex-end;
+		right: -150px;
+	
+	}
+	.subheading{
+		font-family: 'Source Code Pro', monospace;
+		font-weight: bold;
+		font-size: 35px;		
+	}
+	
+	input[type=text], input[type=password] {
   		width: 100%;
   		padding: 12px 20px;
   		margin: 8px 0;
   		box-sizing: border-box;
   		border-radius: 4px;
 		font-size: 20px;
-	}
-	
-    body {
-  	background-color: #f8d8af;
-	}
-    .username {
-    	position: fixed;
-        transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
-        position: fixed;
-        top: 260px;
-    }
-	.subheading{
-		font-family: 'Source Code Pro', monospace;
-		font-weight: bold;
-		font-size: 35px;
-		position: fixed;
-		top: 190px;
-		transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
 		
-	
-	
 	}
-	    
-	.password {
-    	position: fixed;
-        transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
-        position: fixed;
-        top: 325px;
+	
+	#dropdown {
+		width: 20%;
+		height: 30px;
+		text-align: center;
 	}
-    
-    button{
+	
+	button{
     	background-color: #572e16;
     	color: white;
 		border-radius: 8px;
@@ -55,25 +64,14 @@
 		height: 40px;
 		width: 250px;
 		font-weight: bold;
-		transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
-		position: fixed;
-		top: 410px;
-
 
     }
+	
     
+    </style>
 
-	h1 {
- 		text-align: center;
- 		font-family: 'Source Code Pro', monospace;
- 		font-size: 70px;
-        position: fixed;
-        top: 30px;
-        transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
-	}
-    </style> -->
+
+
     <h1> CoffeeMaker </h1>
     
 
@@ -133,6 +131,7 @@
 
     /*]]>*/
   </script>
+  <div class="flex-container">
 	<div class ="subheading">
 		Create Staff Account
 	</div>
@@ -144,18 +143,15 @@
 			<div class="password">
 				<input type="password" ng-model="newUser.password" size="50" placeholder="Password">
 			</div>
+			<div class="flex2">
 			<select id="dropdown">
 				<!-- Hard coded id for the role -->
 				<option value="Staff" ng-model="newUser.role">Staff</option>
-			</select>
-			<div ng-click="createStaff()">Create Account</button>
+			</select></div>
+			<button><div ng-click="createStaff()">Create Account</button>
 		</form>	
 		<p>{{ message }}</p>
-		<script>
-			/*<![CDATA[*/
-			/*]]>*/
-		</script>
-	</div>
-		
+		</div>
+	</div>		
 </body>
 </html>

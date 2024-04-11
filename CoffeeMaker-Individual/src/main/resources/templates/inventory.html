@@ -3,100 +3,101 @@
 <html lang="en">
 
 <style>
-    :root {
-        --container: #DAE8E8;
-        --surface: #FFF;
-        --outline: #AAA;
-        --accent: #64A39B;
-        --primary: #000;
-    }
+	body {
+  	background-color: #f8d8af;
+	}
+	h1 {
+ 		font-family: 'Source Code Pro', monospace;
+ 		font-size: 55px;
+        margin-top: 2;
+        text-align: center;
+	}
+	
+	.flex-container{
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+	
+	.label{
+		font-size: 25px;
+		font-weight: bold;
+		position: relative;
+		left: 300px;
+	}
+	
+	.inventory {		
+		display: flex;
+		flex-direction: row wrap;
+		position: relative;
+		left: 300px;
+		top: 10px;
+		font-size: 18px;
+	}
+	
+	
+	
+	#ingredients-grid {
+		display: grid;
+		position: relative;
+		left: 300px;
+		align-content: start;
+		gap: 10px 10px;
+		justify-content: start;
+	}
+	
+	
+	.ingredient{
+		border: 2px solid #6F4E37;
+		border-radius: 5px;
+		width: 60%;
+		height: 40px;
+		background-color: #D2B48C;
+		display: flex;
+		justify-content: start;
+		text-align: center;
+		align-items: center;
+		box-shadow: 3px 3px;
+	}
+	
+	
+	
+	input[type=number] {
+		position: relative;
+		left: 5px;
+		width: 15%;
+	}
+	
+	#save-btn {
+		background-color: #572e16;
+    	color: white;
+		border-radius: 6px;
+		font-size: 18px;
+		height: 30px;
+		width: 175px;
+		font-weight: bold;
+		position: relative;
+		left: 215px;
+	}
+	#reset-btn {
+		position: relative;
+		top: -290px;
+		left: 1000px;
+	}
+	#home-btn {
+		position: relative;
+		top: -300px;
+		left: 1000px;
+	}
+	
+	.message {
+		position: relative;
+		left: 300px;
+		top: 100px;
+	
+	}
+	
 
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-    }
-
-    h1,
-    h2 {
-        margin: 0;
-        font-weight: normal;
-    }
-
-    #background {
-        margin: 1rem;
-        background-color: var(--container);
-        padding: 1em;
-        width: fit-content;
-        border-radius: 12pt;
-    }
-
-    .title {
-        margin-bottom: 12pt;
-    }
-
-    .section {
-        margin-bottom: 12pt;
-    }
-
-    .section h2 {
-        font-size: medium;
-        margin-bottom: 6pt;
-    }
-
-    input[type="number"] {
-        padding: 6pt;
-        border-radius: 6pt;
-        border: 1px solid var(--outline)
-    }
-
-    #ingredients-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 6pt;
-        width: 100%;
-    }
-
-    .ingredient {
-        background-color: var(--surface);
-        padding: 6pt;
-        border-radius: 6pt;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6pt;
-        box-shadow: 0px 0px 6px 1px #0000002c;
-        /* width: 100%; */
-    }
-
-    .bottom-row {
-        display: flex;
-        justify-content: space-between;
-    }
-
-    #reset-btn {
-        background-color: transparent;
-        border: none;
-        color: var(--primary);
-        text-decoration: underline;
-        cursor: pointer;
-    }
-
-    #home-btn {
-        background-color: var(--surface);
-        padding: 6pt;
-        border: none;
-        border-radius: 6pt;
-        box-shadow: 0px 0px 6px 1px var(--outline);
-        margin-right: 6pt;
-    }
-
-    #save-btn {
-        background-color: var(--accent);
-        color: white;
-        padding: 6pt;
-        border: none;
-        border-radius: 6pt;
-        box-shadow: 0px 0px 6px 1px var(--outline);
-    }
 </style>
 
 <head>
@@ -162,18 +163,15 @@
 
         /*]]>*/
     </script>
-    <div id="background" ng-app="myApp" ng-controller="controller">
-        <h1 class="title">Add Inventory</h1>
-        <div class="panel panel-default">
-			<div class="panel-heading">
-				<span class="lead" ><strong>View Inventory</strong></span>
-			</div>
-			<div ng-repeat="ingredient in ingredients">
+    <div class="flex-container" ng-app="myApp" ng-controller="controller">
+        <h1>Add Inventory</h1>
+        	<div class = "label">View Inventory</div>
+        	<div class="inventory" ng-repeat="ingredient in ingredients">
         		{{ ingredient.name }}: {{ ingredient.oldAmount }}<br />
-    		</div>
-    		<br />
+        	</div>
+        	<br /><br>
         <div class="section" id="ingredients">
-            <h2>Ingredients</h2>
+            <div class="label">Ingredients</div><br>
             <div id="ingredients-grid">
                 <div class="ingredient" ng-repeat="ingredient in ingredients">
                     <div>{{ingredient.name}}</div>
@@ -183,13 +181,14 @@
         </div>
         <div class="bottom-row">
             <button id="reset-btn" ng-click="reset()">Reset Form</button>
-            <div>{{message}}</div>
+            <div class = "message">{{message}}</div>
             <div>
                 <button id="home-btn" ng-click="home()">Go Home</button>
                 <button id="save-btn" ng-click="submit()">Add Inventory</button>
             </div>
         </div>
     </div>
+     
 </body>
 
 </html>

@@ -8,6 +8,115 @@
 </head>
 <body>
   <script	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
+  <style>
+  	body {
+  		background-color: #f8d8af;
+	}
+	.flex-container{
+	 	display: flex;
+    	flex-direction: column;
+    	align-items: center;
+    	justify-content: center;
+    	text-align: center;
+    	min-height: 100vh; /* Make sure it takes at least full viewport height */
+	}
+	h1 {
+ 		font-family: 'Source Code Pro', monospace;
+ 		font-size: 55px;
+        margin-top: 0;
+	}
+	
+	.recipeform {
+		display: flex;
+		flex-direction: row;
+		font-size: 25px;
+	}
+	.input-group {
+		display: flex;
+		flex-direction: column;
+		position: relative;
+	}
+	
+	
+	input[type=text] {
+		position: relative;
+		left: -50px;
+		width: 280px;
+		font-size: 16px;
+	}
+	
+	.name {
+		position: relative;
+		left: -155px;
+	}
+	
+	
+	#price {
+		left: 60px;
+		position: relative;
+		width: 280px;
+		font-size: 16px;
+		
+	}
+	.price {
+		position: relative;
+		left:-48px;
+	}
+	
+	h2 {
+		position: relative;
+		left: -280px;
+	}
+	
+	.grid-container {
+		display: grid;
+		position: relative;
+		left:-160px;
+		align-content: start;
+		gap: 10px 10px;
+		justify-content: start;
+	}
+	.grid-item{
+		border: 2px solid #6F4E37;
+		border-radius: 5px;
+		width: 65%;
+		height: 40px;
+		background-color: #D2B48C;
+		display: flex;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+		box-shadow: 3px 3px;
+	}
+	#itemCount {
+		width: 15%;
+	}
+	
+	#submit {
+		background-color: #572e16;
+    	color: white;
+		border-radius: 6px;
+		font-size: 18px;
+		height: 30px;
+		width: 175px;
+		font-weight: bold;
+		left: 280px;
+	}
+	#reset {
+		position: relative;
+		top: -300px;
+		left: 400px;
+	}
+	#home {
+		position: relative;
+		top: -300px;
+		left: 500px;
+	}
+
+
+	
+	
+  </style>
   <script>
     /*<![CDATA[*/
     var app = angular.module('addRecipe', []);
@@ -69,27 +178,27 @@
     });
   </script>
   <div ng-app="addRecipe" ng-controller="populateCtrl">
-    <div id="content-container">
-      <h1>Add Recipe</h1>
-      <form id="name-price-form">
+    <div class="flex-container" id="content-container">
+      <h1>Add a Recipe</h1>
+      <form class="recipeform" id="name-price-form">
         <div class="input-group" id="name-group">
-          <label for="rname">Name</label><br>
+          <div class="name"><label for="rname">Name</label></div>
           <input type="text" id="rname" ng-model="recipe.name" placeholder='Try "Latte" or "Mocha"'><br>
         </div>
         <div class="input-group" id="price-group">
-          <label for="price">Price</label><br>
+          <div class="price"><label for="price">Price</label></div>
           <input type="number" ng-model="recipe.price" id="price" placeholder="Enter 1 or More">  
         </div>
       </form>
       <h2 id="ingredient-header">Ingredients</h2>
-      <div class="grid-container">
-        <div class="grid-row" ng-repeat="row in grid">
-          <div class="grid-item" ng-repeat="item in row">
-            {{item.ingredient.name}}
-            <input type="number" ng-model="item.count"/>
-          </div>
-        </div>
-      </div>
+      	<div class="grid-container">
+        	<div class="grid-row" ng-repeat="row in grid">
+          	<div class="grid-item" ng-repeat="item in row">
+            	{{item.ingredient.name}}
+            	<input id = "itemCount" type="number" ng-model="item.count"/>
+          	</div>
+        	</div>
+      	</div>
       <div id="button-container">
         <button id="reset" ng-click="reset()">Reset Form</button>
         <div id="button-group">

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+	
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
+    
+    <style>
+      	body {
+  		background-color: #f8d8af;
+		}
+		
+	.flex-container{
+	 	display: flex;
+    	flex-direction: column;
+    	align-items: center;
+    	justify-content: center;
+    	text-align: center;
+    	min-height: 100vh; /* Make sure it takes at least full viewport height */
+	}
+	h1 {
+ 		font-family: 'Source Code Pro', monospace;
+ 		font-size: 55px;
+ 		margin-top: 0;
+       
+	}
+	
+	.items {
+		display: flex;
+		flex-direction: column;
+		border: 2px solid #6F4E37;
+		border-radius: 5px;
+		width: 30%;
+		height: 150px;
+		background-color: #fff5e7;
+		display: flex;
+		box-shadow: 3px 3px;
+		text-align: flex-start;
+	}
+	
+	.recipeOrdered {
+		font-size: 20px;
+		font-weight: bold;
+		text-align: start;
+		position: relative;
+		left: 20px;
+		top: 12px;
+		font-family: 'Source Code Pro', monospace;
+	}
+	
+	.info, .money {
+		font-family: 'Source Code Pro', monospace;
+		font-size: 16px;
+		position: relative;
+		top: 20px;
+		text-align: left;
+		left: 20px;
+	}
+	
+	
+	#submit {
+		background-color: #572e16;
+    	color: white;
+		border-radius: 10px;
+		font-size: 20px;
+		height: 45px;
+		width: 50%;
+		font-weight: bold;
+		position: relative;
+		top: 35px;
+		left: 110px;
+   }
+	
+	
+	
+	
+	
+	
+	</style>
+</head>
+<body>
+	<div class="flex-container">
+	<h1>Fulfill Orders</h1>
+	<div class="items">
+		<div class = "recipeOrdered">Sample: Latte</div>
+		<div class = "info"> For User01 </div>
+		<div class = "money">Amount Paid: $XX.XX * Change Due: $XX.XX</div>
+		<button id = "submit"> Mark as Ready</button></div>
+	</div>
+	</div>
+	
+
+</body>
+</html>
