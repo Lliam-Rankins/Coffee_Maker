@@ -3,9 +3,13 @@
 <html lang="en">
 
 <style>
+	
+	/* styles background of page*/
 	body {
-  	background-color: #f8d8af;
+  		background-color: #f8d8af;
 	}
+	
+	/*styles the header*/
 	h1 {
  		font-family: 'Source Code Pro', monospace;
  		font-size: 55px;
@@ -13,44 +17,77 @@
         text-align: center;
 	}
 	
+	/*provides a flex box for all content to be placed in */
 	.flex-container{
 		display: flex;
 		flex-direction: column;
 		min-height: 100vh;
+		width: 80%;
+		position: relative;
+		transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+		top: -40px;
 	}
+	
+	/*title "ingredients" */
+	#ingredient {
+		width: 30%;
+		display: flex;
+		position: relative;
+		transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+		background-color: #f8d8af;
+		z-index: 1; 
+    	box-sizing: border-box;
+    	
+	}	
 	
 	.label{
 		font-size: 25px;
 		font-weight: bold;
 		position: relative;
-		left: 300px;
+		padding: 20px;
+		font-family: 'Source Code Pro', monospace;
+		font-size: 35px;
 	}
 	
+	/* intems already in inventory*/
 	.inventory {		
 		display: flex;
 		flex-direction: row wrap;
 		position: relative;
-		left: 300px;
-		top: 10px;
-		font-size: 18px;
+		left: 30px;
+		font-size: 24px;
+		padding: 5px;		
 	}
 	
-	
+	/*ingredients in the inventory so a person can edit*/
+	.section {
+		display: flex;
+		border: 2px solid;
+		min-height: 50vh;
+		flex-direction: row;
+		overflow-y: scroll;
+		padding: 45px 30px;
+	}
 	
 	#ingredients-grid {
 		display: grid;
 		position: relative;
-		left: 300px;
 		align-content: start;
-		gap: 10px 10px;
+		gap: 15px 10px;
 		justify-content: start;
 	}
 	
+	#ingredients{
+		position: relative;
+		top: -60px;
+	}
 	
 	.ingredient{
 		border: 2px solid #6F4E37;
 		border-radius: 5px;
-		width: 60%;
+		width: 55%;
 		height: 40px;
 		background-color: #D2B48C;
 		display: flex;
@@ -61,33 +98,36 @@
 	}
 	
 	
-	
 	input[type=number] {
 		position: relative;
 		left: 5px;
-		width: 15%;
+		width: 45%;
 	}
 	
 	#save-btn {
 		background-color: #572e16;
     	color: white;
 		border-radius: 6px;
-		font-size: 18px;
-		height: 30px;
-		width: 175px;
+		font-size: 24px;
+		height: 40px;
+		width: 200px;
 		font-weight: bold;
 		position: relative;
-		left: 215px;
+		transform: translate(-50%, 0); /* Horizontally centers the element */
+		left: 50%;  /* Defines a starting point at 50% from the left */
+		top: -50px;
+		
 	}
 	#reset-btn {
 		position: relative;
-		top: -290px;
-		left: 1000px;
+		width: 20%;
+		left: 650px;
+		top: -30px;
+		
 	}
 	#home-btn {
-		position: relative;
-		top: -300px;
-		left: 1000px;
+		position: fixed;
+		top: -90px;
 	}
 	
 	.message {
@@ -163,32 +203,33 @@
 
         /*]]>*/
     </script>
-    <div class="flex-container" ng-app="myApp" ng-controller="controller">
+    <div ng-app="myApp" ng-controller="controller">
         <h1>Add Inventory</h1>
-        	<div class = "label">View Inventory</div>
+        <div class="flex-container">
+        	<div id = "view" class = "label">View Inventory</div>
         	<div class="inventory" ng-repeat="ingredient in ingredients">
         		{{ ingredient.name }}: {{ ingredient.oldAmount }}<br />
         	</div>
         	<br /><br>
-        <div class="section" id="ingredients">
-            <div class="label">Ingredients</div><br>
-            <div id="ingredients-grid">
-                <div class="ingredient" ng-repeat="ingredient in ingredients">
-                    <div>{{ingredient.name}}</div>
-                    <input type="number" min="0" ng-model="ingredient.amount">
-                </div>
+        	<div id="ingredient" class="label">Ingredients</div>
+        	<button id="reset-btn" ng-click="reset()">Reset Form</button>
+        	<div class="section" id="ingredients">
+            	<div id="ingredients-grid">
+                	<div class="ingredient" ng-repeat="ingredient in ingredients">
+                    	<div>{{ingredient.name}}</div>
+                    	<input type="number" min="0" ng-model="ingredient.amount">
+                	</div>
+           	 	</div>           	 	
+        	</div>
+        	
+        	<div class="bottom-row">
+            	<div class = "message">{{message}}</div>
+            	<button id="save-btn" ng-click="submit()">Add Inventory</button>
             </div>
+            <button id="home-btn" ng-click="home()">Go Home</button>
         </div>
-        <div class="bottom-row">
-            <button id="reset-btn" ng-click="reset()">Reset Form</button>
-            <div class = "message">{{message}}</div>
-            <div>
-                <button id="home-btn" ng-click="home()">Go Home</button>
-                <button id="save-btn" ng-click="submit()">Add Inventory</button>
-            </div>
-        </div>
+        
     </div>
-     
 </body>
 
 </html>

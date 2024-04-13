@@ -12,13 +12,14 @@
   	body {
   		background-color: #f8d8af;
 	}
-	.flex-container{
+	.flex-container {
 	 	display: flex;
     	flex-direction: column;
     	align-items: center;
     	justify-content: center;
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
+    	border: solid;
 	}
 	h1 {
  		font-family: 'Source Code Pro', monospace;
@@ -112,8 +113,9 @@
     /*]]>*/
   </script>
   <div ng-app="addIngredient" ng-controller="populateCtrl">
-    <div class= "flex-container" id="content-container">
+    
       <h1>Add Ingredient</h1>
+      <div class= "flex-container" id="content-container">
       <form id="name-amount-form">
         <div class="input-group" id="name-group"> 
           <div class = "name"><label for="rname">Name</label><br></div>

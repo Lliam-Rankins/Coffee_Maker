@@ -8,7 +8,7 @@
     
     <style>
 	input[type=text], input[type=password]{
-  		width: 100%;
+  		width: 80%;
   		padding: 12px 20px;
   		margin: 8px 0;
   		box-sizing: border-box;
@@ -52,6 +52,8 @@
  		font-family: 'Source Code Pro', monospace;
  		font-size: 70px;
         margin-top: 5px;
+        position: relative;
+        top: 15px;
         text-align: center;
 	}
 	
@@ -108,7 +110,6 @@
 	<div class="flex-container">
 	
 	<form action="/home" method="post">
-
 	    <input id = "username" name="username" ng-model="username" type="text" size="50" placeholder="Username">
 	    <input id = "password" name="password" ng-model="password" type="text" size="50" placeholder="Password">
 	    
