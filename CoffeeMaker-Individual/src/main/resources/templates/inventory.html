@@ -130,13 +130,43 @@
 		top: -90px;
 	}
 	
-	.message {
-		position: relative;
-		left: 300px;
-		top: 100px;
-	
-	}
-	
+	#message-container {
+       display: none;
+       border: solid;
+       position: fixed;
+       top: 50px;
+       width: 40%;
+       height: 20%;
+       background-color: white;
+       border-radius: 10px;
+	   font-size: 20px;
+	   font-weight: normal;
+	   align-content: center;
+	   text-align: center;
+	   transform: translate(-50%, 0); 
+	   left: 50%;  
+    }
+    
+    #message-container button {
+    	width: 100%;
+    	border-radius: 5px;
+    	background-color: white;
+    	color: black;
+    	font-weight: normal;
+    	position: absolute;
+    	bottom: 0;
+    	right: 0;
+    	font-family: 'Source Code Pro', monospace;
+    	font-size: 16px;
+    }
+    
+    .message {
+    	font-family: 'Source Code Pro', monospace;
+    	font-size: 32px;
+    	font-weight: bold;
+    	position: relative;
+    	top: -20px;
+    }
 
 </style>
 
@@ -171,13 +201,19 @@
             }
 
             // Make the home button work
-            $scope.home = () => document.location.href = "/";
+            $scope.home = () => document.location.href = "/"
+            
+            $scope.reset = () => {
+    			document.getElementById("message-container").style.display = "none";
+    				
+    		}
 
             // Add items to the inventory
             $scope.submit = () => {
                 for (let ing of $scope.ingredients) {
                     if (ing.amount == undefined || ing.amount == NaN || ing.amount < 0) {
                         $scope.message = "All ingredient amounts must be at least 0";
+                        document.getElementById("message-container").style.display = "block";
                         return;
                     }
                 }
@@ -187,6 +223,7 @@
                     $http.put(`/api/v1/ingredients/${ing.name}`, ing.amount + ing.oldAmount)
                         .then(res => {
                             $scope.message = "Ingredients added";
+                            document.getElementById("message-container").style.display = "block";
                             ing.oldAmount += ing.amount;
                             ing.amount = 0;
                         }, 
@@ -222,12 +259,17 @@
            	 	</div>           	 	
         	</div>
         	
-        	<div class="bottom-row">
-            	<div class = "message">{{message}}</div>
+        	<div class="bottom-row">        		
+                
             	<button id="save-btn" ng-click="submit()">Add Inventory</button>
             </div>
             <button id="home-btn" ng-click="home()">Go Home</button>
+            
         </div>
+        <div id = "message-container">
+	    		<div class = "message">{{message}}</div>
+	    		<button class="yes" ng-click="reset()">okay</button>
+	  	</div>
         
     </div>
 </body>
