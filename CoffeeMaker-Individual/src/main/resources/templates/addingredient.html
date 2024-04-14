@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
   <title>Add Ingredient</title>
 </head>
 <body>
@@ -15,22 +15,24 @@
 	 	display: flex;
     	flex-direction: column;
     	align-items: center;
-    	justify-content: center;
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
-    	border: solid;
+
 	}
 	h1 {
  		font-family: 'Source Code Pro', monospace;
- 		font-size: 70px;
+ 		font-size: 55px;
         margin-top: 0;
+        text-align: center;
 	}
 	.input-group {
 		display: flex;
 		flex-direction: row;
 		font-size: 30px;
 		position: relative;
-		left: -80px;
+		text-align: center;
+		font-family: 'Source Code Pro', monospace;
+		left: -40px;
 	}
 	input[type=number] {
 		position: relative;
@@ -39,13 +41,14 @@
 	}
 	.name{
 		position: relative;
-		left: 103px;
+
+		font-family: 'Source Code Pro', monospace;
 	}
 	
 	#rname {
 		position: relative;
-		left: 133.8px;
 		width: 280px;
+		left: 30px;
 
 	}
 	
@@ -58,19 +61,13 @@
 		width: 175px;
 		font-weight: bold;
 		position: relative;
-		top: -53px;
-		left: 280px;
+		left: 40px;
+		top: 3px;
 	}
 	
 	#reset {
 		position: relative;
-		top: -280px;
-		left: 400px;
-	}
-	#home {
-		position: relative;
-		top: -280px;
-		left: 500px;
+		top: 30px;
 	}
 	
 	
@@ -112,13 +109,14 @@
     /*]]>*/
   </script>
   <div ng-app="addIngredient" ng-controller="populateCtrl">
-    
+     <a href="/index"><button id="home">Home</button></a>
       <h1>Add Ingredient</h1>
       <div class= "flex-container" id="content-container">
       <form id="name-amount-form">
         <div class="input-group" id="name-group"> 
           <div class = "name"><label for="rname">Name</label><br></div>
           <input type="text" id="rname" ng-model="ingredient.name" required="true" placeholder='Try "Coffee" or "Tea"'><br>
+        	<button id="submit" ng-click=addIngredient()>Add Ingredient</button>      
         </div>
         <br><br><br>
         <div class="input-group" id="amount-group">
@@ -127,11 +125,10 @@
         </div>
       </form>
       <div id="button-container">
-        <!-- Reset Button, clears fields -->
-        <button id="reset" ng-click="reset()">Reset Form</button>
         <div id="button-group">
-          <a href="/index"><button id="home">Home</button></a>
-          <button id="submit" ng-click=addIngredient()>Add Ingredient</button>      
+          
+          <!-- Reset Button, clears fields -->
+        <button id="reset" ng-click="reset()">Reset Form</button>
         </div>
       </div>
       <p>{{message}}</p>

@@ -17,6 +17,7 @@
     	justify-content: center;
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
+    	font-size: 20px;
 	}
 	
 	h1 {
@@ -24,6 +25,16 @@
  		font-size: 55px;
         margin-top: 0;
 	}
+	ul {
+        list-style-type: none; /* No bullets */
+        padding: 0; /* Remove padding */
+        margin: 0; /* Remove margin */
+    }
+    button, input[type=submit] {
+    	position: relative;
+    	top: 30px;
+    	font-size: 16px;
+    }
 
 </style>
 
@@ -82,9 +93,10 @@
 	/*]]>*/
 	</script>
 
-	<div id="flex-container" layout:fragment="content" class="generic-container ng-cloak"
-		ng-app="myApp" ng-controller="recipesCtrl as ctrl">
-
+	<div layout:fragment="content" class="generic-container ng-cloak" ng-app="myApp" ng-controller="recipesCtrl as ctrl">
+		<a href="/index"><button id="home">Home</button></a>
+		
+		<div id="flex-container">
 		<h1>Coffee Recipes</h1>
 
 		<div>
@@ -111,7 +123,8 @@
 
 
 		</div>
-		<a href="/index">Home</a>
+		
+	</div>
 	</div>
 
 

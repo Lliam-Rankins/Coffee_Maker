@@ -24,7 +24,11 @@
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
 	}
-	
+	ul {
+        list-style-type: none; /* No bullets */
+        padding: 0; /* Remove padding */
+        margin: 0; /* Remove margin */
+    }
 	.recipe-container{
 		display: flex;
 		flex-direction: row;
@@ -60,6 +64,7 @@
 			$http.get("/api/v1/recipes").then(function(response) {
 				$scope.recipes = response.data;
 			});
+			 $scope.home = () => document.location.href = "/"
 
 			$scope.make = function() {
 				var amtPaid = $scope.amtPaid;
@@ -81,9 +86,11 @@
 
 		/*]]>*/
 	</script>
-	<div class="flex-container">
+	
 	<div layout:fragment="content" class="generic-container ng-cloak"
 		ng-app="myApp" ng-controller="recipesCtrl">
+		<button id="home-btn" ng-click="home()">Go Home</button>
+		<div class="flex-container">
 		<h1>Coffee Recipes</h1>
 		<div>
 			<ul>
@@ -103,7 +110,7 @@
 
 			<div ng-show="submissionFailure">An error occurred: {{error}}</div>
 
-			<br /> <a href="/index">Home</a>
+			
 		</div>
 
 	</div>

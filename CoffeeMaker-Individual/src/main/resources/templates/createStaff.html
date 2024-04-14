@@ -133,14 +133,15 @@
 
     /*]]>*/
   </script>
-  <button id="home-btn" ng-click="home()">Go Home</button>
+
+	<div ng-app="createStaff" ng-controller="populateCtrl">
+	  <button id="home-btn" ng-click="home()">Go Home</button>
    <h1> CoffeeMaker </h1>
   <div class="flex-container">
 	<div class ="subheading">
 		Create Staff Account
 		
 	</div>
-	<div ng-app="createStaff" ng-controller="populateCtrl">
 		<form>
 			<div class="username">
 				<input type="text" ng-model="newUser.username" size="50" placeholder="Username">

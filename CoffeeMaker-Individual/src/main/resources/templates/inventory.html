@@ -18,7 +18,7 @@
 	}
 	
 	/*provides a flex box for all content to be placed in */
-	.flex-container{
+	.flex-container {
 		display: flex;
 		flex-direction: column;
 		min-height: 100vh;
@@ -30,28 +30,35 @@
 	}
 	
 	/*title "ingredients" */
-	#ingredient {
-		width: 30%;
-		display: flex;
+	#ingredient-title {
+		display: inline-flex;  
 		position: relative;
-		transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
 		background-color: #f8d8af;
 		z-index: 1; 
     	box-sizing: border-box;
-    	
+    	font-size: 25px;
+		font-weight: bold;
+		padding: 10px;
+		font-family: 'Source Code Pro', monospace;
+		font-size: 35px;
+		justify-content: center;
+		text-align: center;
+    	top: -20px;
+    	border: solid;
 	}	
 	
-	.label{
+	/* title "view inventory" */
+	#view {
 		font-size: 25px;
 		font-weight: bold;
 		position: relative;
 		padding: 20px;
 		font-family: 'Source Code Pro', monospace;
 		font-size: 35px;
+		left: -10px;
 	}
 	
-	/* intems already in inventory*/
+	/* items already in inventory*/
 	.inventory {		
 		display: flex;
 		flex-direction: row wrap;
@@ -68,7 +75,8 @@
 		min-height: 50vh;
 		flex-direction: row;
 		overflow-y: scroll;
-		padding: 45px 30px;
+		padding: 60px 30px;
+		
 	}
 	
 	#ingredients-grid {
@@ -77,6 +85,8 @@
 		align-content: start;
 		gap: 15px 10px;
 		justify-content: start;
+		grid-template-columns: auto auto auto;
+		
 	}
 	
 	#ingredients{
@@ -104,6 +114,15 @@
 		width: 45%;
 	}
 	
+	.bottom-row {
+		position: relative;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+		top: -50px;
+	}
+	
+	
 	#save-btn {
 		background-color: #572e16;
     	color: white;
@@ -113,18 +132,10 @@
 		width: 200px;
 		font-weight: bold;
 		position: relative;
-		transform: translate(-50%, 0); /* Horizontally centers the element */
-		left: 50%;  /* Defines a starting point at 50% from the left */
-		top: -50px;
 		
 	}
-	#reset-btn {
-		position: relative;
-		width: 20%;
-		left: 650px;
-		top: -30px;
-		
-	}
+	
+	
 	#home-btn {
 		position: fixed;
 		top: -90px;
@@ -248,8 +259,7 @@
         		{{ ingredient.name }}: {{ ingredient.oldAmount }}<br />
         	</div>
         	<br /><br>
-        	<div id="ingredient" class="label">Ingredients</div>
-        	<button id="reset-btn" ng-click="reset()">Reset Form</button>
+        	<div id="ingredient-title" class="label">Ingredients</div>
         	<div class="section" id="ingredients">
             	<div id="ingredients-grid">
                 	<div class="ingredient" ng-repeat="ingredient in ingredients">
@@ -259,9 +269,9 @@
            	 	</div>           	 	
         	</div>
         	
-        	<div class="bottom-row">        		
-                
-            	<button id="save-btn" ng-click="submit()">Add Inventory</button>
+        	<div class="bottom-row">    
+            	<button id="save-btn" ng-click="submit()">Add Inventory</button><br><br>
+            	<button id="reset-btn" ng-click="reset()">Reset Form</button>
             </div>
             <button id="home-btn" ng-click="home()">Go Home</button>
             

@@ -9,13 +9,15 @@
 	h1 {
  		font-family: 'Source Code Pro', monospace;
  		font-size: 55px;
-        margin-top: 0;
+        position: relative;
+        text-align: center;
+        
 	}
 	.flex-container {
 		display: flex;
+		position: relative;
     	flex-direction: column;
     	align-items: center;
-    	justify-content: center;
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
 	}
@@ -28,7 +30,6 @@
 	
 	#price {
 		position: relative;
-		left: -150px;
 		top: 25px;
 	
 	}
@@ -56,22 +57,32 @@
 		height: 300px;
 		box-sizing: border-box;
 		background-color: #EADDCA;
+		
 	
 	}
+			
 
+	#logout-btn {
+		position: relative;
+		left: 900px;
+		border: none;
+		background-color: #f8d8af;
+	}
+	
+	
 	#ingredients h2{
 		display: inline;
     	margin-right: 10px;
     	position: relative;
     	font-family: 'Source Code Pro', monospace;
     	left: 3px;
-    	top: 2px;
-    	
+    	top: 2px;    	
 	}
 	
 	.bottom-row {
 		position: relative;
-		top: 100px;
+		top: 80px;
+		
 	}
 	
 	#ingredients-grid {
@@ -79,7 +90,8 @@
 		position: relative;
 		align-content: start;
 		gap: 10px 10px;
-		justify-content: start;
+		justify-content: start;	
+		grid-template-columns: auto auto auto;
 	}
 	
 	.ingredient {
@@ -99,21 +111,11 @@
 		height: 30px;
 		width: 175px;
 		font-weight: bold;
-		position: relative;
-		top: -50px;
-		left: -30px;
 	}
+
+
 	
 	
-	#reset-btn {
-		position: relative;
-		top: -45px;
-		left: 330px;
-	}
-	#home-btn {
-		position: relative;
-		left: -400px;
-	}
 	
 	
 </style>
@@ -168,7 +170,8 @@
 
             // Make the home button work
             $scope.home = () => document.location.href = "/";
-
+            
+            
             // Submit a recipe by creating new recipe objects
             $scope.submit = () => {
                 if ($scope.currentRecipe == undefined) {
@@ -214,10 +217,12 @@
 
         /*]]>*/
     </script>
-    <div class="flex-container" id="background" ng-app="myApp" ng-controller="controller">
-        <button id="home-btn" ng-click="home()">Go Home</button>
-        <h1 class="title">Edit Recipe</h1>
 
+    <div id="background" ng-app="myApp" ng-controller="controller">
+    	<button id="logout-btn" ng-click="logout()">Logout</button>
+        <button id="home-btn" ng-click="home()">Go Home</button>
+    	<h1 class="title">Edit Recipe</h1>
+    	<div class = "flex-container">        
         <select name="Recipe" id="recipe-selector" ng-model="currentRecipe"
             ng-options="recipe as recipe.name for recipe in recipes">
             <option value="">Select a recipe</option>
@@ -228,9 +233,9 @@
         </div>
         <div class="ingredient-container">
         	<div class="section" id="ingredients">
-        		<span>-----------------------------------</span>
-            	<h2>Ingredients</h2>
-            	<span>-----------------------------------</span>
+
+            	<h2 id="ingredient-title">Ingredients</h2>
+
             	<div id="ingredients-grid">
                 	<div class="ingredient" ng-repeat="ingredient in ingredients">
                     	<div style="display: inline;">{{ingredient.name}}</div>
@@ -239,15 +244,15 @@
            	 	</div>
         	</div>
         </div>
+        <div>{{message}}</div>
         <div class="bottom-row">
-            <button id="reset-btn" ng-click="reset()">Reset Form</button>
-            <div>{{message}}</div>
-            <div>
-                
-                <button id="save-btn" ng-click="submit()">Save Recipe</button>
+
+                <button id="save-btn" ng-click="submit()">Save Recipe</button><br><br>
+                <button id="reset-btn" ng-click="reset()">Reset Form</button>
             </div>
         </div>
     </div>
+ 
 </body>
 
 </html>
