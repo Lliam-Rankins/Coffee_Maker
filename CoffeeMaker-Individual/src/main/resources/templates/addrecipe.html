@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add Recipe</title>
-  <link rel="stylesheet" href="css/recipe-style.css">
 </head>
 <body>
   <script	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.js"></script>
@@ -16,21 +15,61 @@
 	 	display: flex;
     	flex-direction: column;
     	align-items: center;
-    	justify-content: center;
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
 	}
 	h1 {
  		font-family: 'Source Code Pro', monospace;
  		font-size: 55px;
-        margin-top: 0;
+ 		position: relative;
+        text-align: center;
 	}
+	
+	#message-container {
+       display: none;
+       border: solid;
+       position: fixed;
+       top: 50px;
+       width: 40%;
+       height: 20%;
+       background-color: white;
+       border-radius: 10px;
+	   font-size: 20px;
+	   font-weight: normal;
+	   align-content: center;
+	   text-align: center;
+	   transform: translate(-50%, 0); 
+	   left: 50%;  
+    }
+    
+    #message-container button {
+    	width: 100%;
+    	border-radius: 5px;
+    	background-color: white;
+    	color: black;
+    	font-weight: normal;
+    	position: absolute;
+    	bottom: 0;
+    	right: 0;
+    	font-family: 'Source Code Pro', monospace;
+    	font-size: 16px;
+    }
+    
+    .message {
+    	font-family: 'Source Code Pro', monospace;
+    	font-size: 32px;
+    	font-weight: bold;
+    	position: relative;
+    	top: -20px;
+    }
 	
 	.recipeform {
 		display: flex;
 		flex-direction: row;
 		font-size: 25px;
+		font-family: 'Source Code Pro', monospace;
 	}
+	
 	.input-group {
 		display: flex;
 		flex-direction: column;
@@ -43,10 +82,12 @@
 		left: -50px;
 		width: 280px;
 		font-size: 16px;
+		font-family: 'Source Code Pro', monospace;
 	}
 	
 	.name {
 		position: relative;
+		font-family: 'Source Code Pro', monospace;
 		left: -155px;
 	}
 	
@@ -56,6 +97,7 @@
 		position: relative;
 		width: 280px;
 		font-size: 16px;
+		font-family: 'Source Code Pro', monospace;
 		
 	}
 	.price {
@@ -66,16 +108,21 @@
 	h2 {
 		position: relative;
 		left: -280px;
+		font-family: 'Source Code Pro', monospace;
+		text-decoration-line: underline;
+
 	}
 	
 	.grid-container {
 		display: grid;
 		position: relative;
-		left:-160px;
+		left:-230px;
 		align-content: start;
 		gap: 10px 10px;
 		justify-content: start;
 	}
+	
+	
 	.grid-item{
 		border: 2px solid #6F4E37;
 		border-radius: 5px;
@@ -88,8 +135,9 @@
 		align-items: center;
 		box-shadow: 3px 3px;
 	}
+	
 	#itemCount {
-		width: 15%;
+		width: 30%;
 	}
 	
 	#submit {
@@ -102,15 +150,9 @@
 		font-weight: bold;
 		left: 280px;
 	}
-	#reset {
-		position: relative;
-		top: -300px;
-		left: 400px;
-	}
 	#home {
-		position: relative;
-		top: -300px;
-		left: 500px;
+		position: fixed;
+		
 	}
 
 
@@ -130,6 +172,12 @@
         price: '',
         ingredients: []
       }
+      
+      
+      $scope.reset2 = () => {
+			document.getElementById("message-container").style.display = "none";
+				
+		}
 
       $http.get("/api/v1/ingredients").then(function(response) {
         response.data.forEach(function(item, index) {
@@ -178,8 +226,10 @@
     });
   </script>
   <div ng-app="addRecipe" ng-controller="populateCtrl">
+   <a href="/index"><button id="home">Home</button></a>
+   <h1>Add a Recipe</h1>
+  
     <div class="flex-container" id="content-container">
-      <h1>Add a Recipe</h1>
       <form class="recipeform" id="name-price-form">
         <div class="input-group" id="name-group">
           <div class="name"><label for="rname">Name</label></div>
@@ -191,6 +241,7 @@
         </div>
       </form>
       <h2 id="ingredient-header">Ingredients</h2>
+    
       	<div class="grid-container">
         	<div class="grid-row" ng-repeat="row in grid">
           	<div class="grid-item" ng-repeat="item in row">
@@ -200,14 +251,18 @@
         	</div>
       	</div>
       <div id="button-container">
-        <button id="reset" ng-click="reset()">Reset Form</button>
-        <div id="button-group">
-          <a href="/index"><button id="home">Home</button></a>
-          <button id="submit" ng-click="addRecipe()">Submit</button>      
-        </div>
+        
+          <button id="submit" ng-click="addRecipe()">Submit</button> <br> <br>
+          <button id="reset" ng-click="reset()">Reset Form</button>    
       </div>
-      <p>{{message}}</p>
+      <div id = "message-container">
+	    <div class = "message">{{message}}</div>
+	    <button class="yes" ng-click="reset2()">okay</button>
+	  	</div>
+      
     </div>  
+    
   </div>
+  
 </body>
 </html>
