@@ -110,11 +110,9 @@
 		top: -45px;
 		left: 330px;
 	}
-	
 	#home-btn {
 		position: relative;
-		top: -600px;
-		left: 500px;
+		left: -400px;
 	}
 	
 	
@@ -217,6 +215,7 @@
         /*]]>*/
     </script>
     <div class="flex-container" id="background" ng-app="myApp" ng-controller="controller">
+        <button id="home-btn" ng-click="home()">Go Home</button>
         <h1 class="title">Edit Recipe</h1>
 
         <select name="Recipe" id="recipe-selector" ng-model="currentRecipe"
@@ -244,7 +243,7 @@
             <button id="reset-btn" ng-click="reset()">Reset Form</button>
             <div>{{message}}</div>
             <div>
-                <button id="home-btn" ng-click="home()">Go Home</button>
+                
                 <button id="save-btn" ng-click="submit()">Save Recipe</button>
             </div>
         </div>
