@@ -132,6 +132,32 @@
         /*<![CDATA[*/
         let app = angular.module('myApp', []);
         app.controller('controller', ($scope, $http, $q) => {
+        	var csrfToken = ''; // Initialize CSRF token variable
+        	var cookies = document.cookie.split(';');
+        	for (var i = 0; i < cookies.length; i++) {
+        	    var cookie = cookies[i].split('=');
+        	    if (cookie[0].trim() === 'XSRF-TOKEN') {
+        	        csrfToken = decodeURIComponent(cookie[1]);
+        	    }
+        	}
+        	$scope.logout = () => {
+        		$http({
+        			method: 'POST', 
+        			url: '/logout',
+        			headers: {
+        				'X-XSRF-TOKEN': csrfToken
+        			}
+        			
+        		}).then(function(response) {
+        			alert('successfully logged out');
+        			window.location.href = '/login';
+        			
+        		}).catch(function(error) {
+        			console.error('Logout failed: ', error);
+        			alert('Logout failed');
+        			});
+        		};
+        	
             // Get the current list of recipes and ingredients
             $http.get("/api/v1/recipes")
                 .then(res => $scope.recipes = res.data);
@@ -171,7 +197,7 @@
             // Make the home button work
             $scope.home = () => document.location.href = "/";
             
-            
+
             // Submit a recipe by creating new recipe objects
             $scope.submit = () => {
                 if ($scope.currentRecipe == undefined) {
@@ -213,13 +239,18 @@
                     .then(() => $http.get("/api/v1/recipes"))
                     .then(res => $scope.recipes = res.data);
             }
+            
+            
         });
 
         /*]]>*/
     </script>
 
     <div id="background" ng-app="myApp" ng-controller="controller">
-    	<button id="logout-btn" ng-click="logout()">Logout</button>
+		<button id="logout-btn" ng-click="logout()">Logout</button>
+
+		
+    	
         <button id="home-btn" ng-click="home()">Go Home</button>
     	<h1 class="title">Edit Recipe</h1>
     	<div class = "flex-container">        
