@@ -41,7 +41,12 @@
 
     }
 
-	
+		#logout-btn {
+		position: relative;
+		left: 900px;
+		border: none;
+		background-color: #f8d8af;
+	}
 	h1 {
  		text-align: center;
  		font-family: 'Source Code Pro', monospace;
@@ -60,7 +65,7 @@
 </head>
 
 <body>
-<a href="/index">Logout</a>
+<button id="logout-btn" ng-click="logout()">Logout</button>
 
 	<form>
 	<div class="options">
@@ -80,6 +85,34 @@
 	</form>
     <script>
     	/*<![CDATA[*/
+    		        let app = angular.module('myApp', []);
+
+    	app.controller('controller', ($scope, $http, $q) => {
+        	var csrfToken = ''; // Initialize CSRF token variable
+        	var cookies = document.cookie.split(';');
+        	for (var i = 0; i < cookies.length; i++) {
+        	    var cookie = cookies[i].split('=');
+        	    if (cookie[0].trim() === 'XSRF-TOKEN') {
+        	        csrfToken = decodeURIComponent(cookie[1]);
+        	    }
+        	}
+        	$scope.logout = () => {
+        		$http({
+        			method: 'POST', 
+        			url: '/logout',
+        			headers: {
+        				'X-XSRF-TOKEN': csrfToken
+        			}
+        			
+        		}).then(function(response) {
+        			alert('successfully logged out');
+        			window.location.href = '/home';
+        			
+        		}).catch(function(error) {
+        			console.error('Logout failed: ', error);
+        			alert('Logout failed');
+        			});
+        		};
         /*]]>*/
     </script>
 </body>

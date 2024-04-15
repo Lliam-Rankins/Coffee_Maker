@@ -16,7 +16,12 @@
         margin-top: 2;
         text-align: center;
 	}
-	
+		#logout-btn {
+		position: relative;
+		left: 900px;
+		border: none;
+		background-color: #f8d8af;
+	}
 	/*provides a flex box for all content to be placed in */
 	.flex-container {
 		display: flex;
@@ -194,6 +199,31 @@
         let app = angular.module('myApp', []);
 
     	app.controller('controller', ($scope, $http, $q) => {
+        	var csrfToken = ''; // Initialize CSRF token variable
+        	var cookies = document.cookie.split(';');
+        	for (var i = 0; i < cookies.length; i++) {
+        	    var cookie = cookies[i].split('=');
+        	    if (cookie[0].trim() === 'XSRF-TOKEN') {
+        	        csrfToken = decodeURIComponent(cookie[1]);
+        	    }
+        	}
+        	$scope.logout = () => {
+        		$http({
+        			method: 'POST', 
+        			url: '/logout',
+        			headers: {
+        				'X-XSRF-TOKEN': csrfToken
+        			}
+        			
+        		}).then(function(response) {
+        			alert('successfully logged out');
+        			window.location.href = '/home';
+        			
+        		}).catch(function(error) {
+        			console.error('Logout failed: ', error);
+        			alert('Logout failed');
+        			});
+        		};
             // Get the current list of ingredients
     		$http.get("/api/v1/ingredients")
                 .then(res => {
@@ -252,6 +282,7 @@
         /*]]>*/
     </script>
     <div ng-app="myApp" ng-controller="controller">
+    <button id="logout-btn" ng-click="logout()">Logout</button>
         <h1>Add Inventory</h1>
         <div class="flex-container">
         	<div id = "view" class = "label">View Inventory</div>
