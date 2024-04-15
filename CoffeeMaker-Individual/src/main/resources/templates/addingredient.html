@@ -77,7 +77,6 @@
 		background-color: #f8d8af;
 	}
 		#message-container {
-       display: none;
        border: solid;
        position: fixed;
        top: 50px;
@@ -121,6 +120,7 @@
 
     var app = angular.module('addIngredient', []);
     app.controller('populateCtrl', function($scope, $http, $q) {
+    	$scope.isVisible = false;
     	var csrfToken = ''; // Initialize CSRF token variable
     	var cookies = document.cookie.split(';');
     	for (var i = 0; i < cookies.length; i++) {
@@ -153,7 +153,9 @@
 		  amount : ''
         };
       }
-
+      $scope.reset2 = function() {
+      	$scope.isVisible = false;
+       }
       $scope.addIngredient = function() {    	  
       	$scope.success = false;
 		$scope.failure = false;
@@ -165,7 +167,7 @@
         .catch(function(error) {
         	$scope.message = error.data.message;
         });
-		
+    	$scope.isVisible = true;
 		$scope.reset();
       };
 
@@ -198,7 +200,7 @@
         <button id="reset" ng-click="reset()">Reset Form</button>
         </div>
       </div>
-        <div id = "message-container">
+        <div id = "message-container" ng-show="isVisible">
 	    		<div class = "message">{{message}}</div>
 	    		<button class="yes" ng-click="reset2()">okay</button>
 	  	</div>
