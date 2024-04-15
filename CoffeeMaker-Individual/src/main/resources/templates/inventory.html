@@ -284,19 +284,23 @@
     <button id="logout-btn" ng-click="logout()">Logout</button>
         <h1>Add Inventory</h1>
         <div class="flex-container">
-        	<div id = "view" class = "label">View Inventory</div>
-        	<div class="inventory" ng-repeat="ingredient in ingredients">
-        		{{ ingredient.name }}: {{ ingredient.oldAmount }}<br />
+        	<div class = "container">
+        		<div id = "view" class = "label">View Inventory</div>
+        		<div class="inventory" ng-repeat="ingredient in ingredients">
+        			{{ ingredient.name }}: {{ ingredient.oldAmount }}<br />
+        		</div>
         	</div>
-        	<br /><br><br><br>
-        	<div id="ingredient-title" class="label">Ingredients</div>
-        	<div class="section" id="ingredients">
-            	<div id="ingredients-grid">
-                	<div class="ingredient" ng-repeat="ingredient in ingredients">
-                    	<div>{{ingredient.name}}</div>
-                    	<input type="number" min="0" ng-model="ingredient.amount">
-                	</div>
-           	 	</div>           	 	
+        	<br /><br>
+        	<div class = "container2">
+        		<div id="ingredient-title" class="label">Ingredients</div>
+        		<div class="section" id="ingredients">
+            		<div id="ingredients-grid">
+                		<div class="ingredient" ng-repeat="ingredient in ingredients">
+                    		<div>{{ingredient.name}}</div>
+                    		<input type="number" min="0" ng-model="ingredient.amount">
+                		</div>
+           	 		</div>   
+           	 	</div>        	 	
         	</div>
         	
         	<div class="bottom-row">    
