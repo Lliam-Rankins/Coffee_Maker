@@ -3,8 +3,6 @@
 <head>
 <title>Delete Recipes</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<link rel="stylesheet" href="css/bootstrap.css" />
-<link rel="stylesheet" href="css/app.css" />
 </head>
 <script
 	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.min.js"></script>
@@ -19,12 +17,29 @@
     	justify-content: center;
     	text-align: center;
     	min-height: 100vh; /* Make sure it takes at least full viewport height */
+    	font-size: 20px;
 	}
 	
 	h1 {
  		font-family: 'Source Code Pro', monospace;
  		font-size: 55px;
         margin-top: 0;
+	}
+	ul {
+        list-style-type: none; /* No bullets */
+        padding: 0; /* Remove padding */
+        margin: 0; /* Remove margin */
+    }
+    button, input[type=submit] {
+    	position: relative;
+    	top: 30px;
+    	font-size: 16px;
+    }
+    #logout-btn {
+		position: relative;
+		left: 900px;
+		border: none;
+		background-color: #f8d8af;
 	}
 
 </style>
@@ -35,7 +50,31 @@
     /*<![CDATA[*/
 		var app = angular.module('myApp', []);
 		app.controller('recipesCtrl', function($scope, $http) {
-			
+        	var csrfToken = ''; // Initialize CSRF token variable
+        	var cookies = document.cookie.split(';');
+        	for (var i = 0; i < cookies.length; i++) {
+        	    var cookie = cookies[i].split('=');
+        	    if (cookie[0].trim() === 'XSRF-TOKEN') {
+        	        csrfToken = decodeURIComponent(cookie[1]);
+        	    }
+        	}
+        	$scope.logout = () => {
+        		$http({
+        			method: 'POST', 
+        			url: '/logout',
+        			headers: {
+        				'X-XSRF-TOKEN': csrfToken
+        			}
+        			
+        		}).then(function(response) {
+        			alert('successfully logged out');
+        			window.location.href = '/home';
+        			
+        		}).catch(function(error) {
+        			console.error('Logout failed: ', error);
+        			alert('Logout failed');
+        			});
+        		};
 			function updateRecipes() {
 				$http.get("/api/v1/recipes").then(function (response) {
 	  				$scope.recipes = response.data;
@@ -84,9 +123,10 @@
 	/*]]>*/
 	</script>
 
-	<div id="flex-container" layout:fragment="content" class="generic-container ng-cloak"
-		ng-app="myApp" ng-controller="recipesCtrl as ctrl">
-
+	<div layout:fragment="content" class="generic-container ng-cloak" ng-app="myApp" ng-controller="recipesCtrl as ctrl">
+		<a href="/index"><button id="home">Home</button></a>
+		 <button id="logout-btn" ng-click="logout()">Logout</button>
+		<div id="flex-container">
 		<h1>Coffee Recipes</h1>
 
 		<div>
@@ -113,7 +153,8 @@
 
 
 		</div>
-		<a href="/index">Home</a>
+		
+	</div>
 	</div>
 
 
