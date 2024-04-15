@@ -31,42 +31,7 @@
 		background-color: #f8d8af;
 	}
 	
-	#message-container {
-       display: none;
-       border: solid;
-       position: fixed;
-       top: 50px;
-       width: 40%;
-       height: 20%;
-       background-color: white;
-	   font-size: 20px;
-	   font-weight: normal;
-	   align-content: center;
-	   text-align: center;
-	   transform: translate(-50%, 0); 
-	   left: 50%;  
-	   z-index: 1; 
-    }
 
-    #message-container button {
-    	width: 100%;
-    	background-color: white;
-    	color: black;
-    	font-weight: normal;
-    	position: absolute;
-    	bottom: 0;
-    	right: 0;
-    	font-family: 'Source Code Pro', monospace;
-    	font-size: 16px;
-    }
-    
-    .message {
-    	font-family: 'Source Code Pro', monospace;
-    	font-size: 32px;
-    	font-weight: bold;
-    	position: relative;
-    	top: -20px;
-    }
 	
 	.recipeform {
 		display: flex;
@@ -248,10 +213,6 @@
           item.count = '';
         });
       }
-      $scope.reset2 = () => {
-			document.getElementById("message-container").style.display = "none";
-				
-		}
       
       $scope.addRecipe = function() {
         $scope.recipe.ingredients = $scope.ingredients;
@@ -316,10 +277,7 @@
           <button id="submit" ng-click="addRecipe()">Submit</button> <br> <br>
           <button id="reset" ng-click="reset()">Reset Form</button>    
       </div>
-      <div id = "message-container">
-	    <div class = "message">{{message}}</div>
-	    <button class="yes" ng-click="reset2()">okay</button>
-	  	</div>
+	    alert({{message}})
       
     </div>  
     
