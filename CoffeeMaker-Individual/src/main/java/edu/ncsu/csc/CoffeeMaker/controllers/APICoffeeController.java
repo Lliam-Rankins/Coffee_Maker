@@ -11,10 +11,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc.CoffeeMaker.models.Ingredient;
+import edu.ncsu.csc.CoffeeMaker.models.Orders;
 import edu.ncsu.csc.CoffeeMaker.models.Recipe;
 import edu.ncsu.csc.CoffeeMaker.models.RecipeToIngredient;
+import edu.ncsu.csc.CoffeeMaker.security.SecurityUtil;
 import edu.ncsu.csc.CoffeeMaker.services.IngredientService;
+import edu.ncsu.csc.CoffeeMaker.services.OrdersService;
 import edu.ncsu.csc.CoffeeMaker.services.RecipeService;
+import edu.ncsu.csc.CoffeeMaker.services.UserService;
 
 /**
  *
@@ -38,12 +42,22 @@ public class APICoffeeController extends APIController {
     @Autowired
     private IngredientService ingrService;
 
+    @Autowired
+    private UserService       userService;
+
     /**
      * RecipeService object, to be autowired in by Spring to allow for
      * manipulating the Recipe model
      */
     @Autowired
     private RecipeService     recipeService;
+
+    /**
+     * OrdersService object, to be autowired in by Spring to allow for
+     * manipulating the Orders model
+     */
+    @Autowired
+    private OrdersService     ordersService;
 
     /**
      * REST API method to make coffee by completing a POST request with the ID
@@ -59,6 +73,7 @@ public class APICoffeeController extends APIController {
     @PostMapping ( BASE_PATH + "/makecoffee/{name}" )
     public ResponseEntity makeCoffee ( @PathVariable final String name, @RequestBody final int amtPaid ) {
         final Recipe recipe = recipeService.findByName( name );
+        final var user = SecurityUtil.getCurrentUser( userService );
         if ( recipe == null ) {
             return new ResponseEntity( errorResponse( "No recipe selected" ), HttpStatus.NOT_FOUND );
         }
@@ -69,6 +84,12 @@ public class APICoffeeController extends APIController {
             return new ResponseEntity( errorResponse( "Not enough ingredients in inventory" ), HttpStatus.BAD_REQUEST );
         }
         final int change = makeCoffee( recipe, amtPaid );
+
+        final Orders order = user.orderCoffee( recipe );
+        order.setAmountPaid( amtPaid );
+        order.setAmountChange( change );
+        ordersService.save( order );
+
         return new ResponseEntity<String>( successResponse( String.valueOf( change ) ), HttpStatus.OK );
 
     }

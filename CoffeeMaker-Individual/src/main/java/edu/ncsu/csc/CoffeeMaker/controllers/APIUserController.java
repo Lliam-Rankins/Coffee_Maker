@@ -93,7 +93,7 @@ public class APIUserController extends APIController {
      */
     @GetMapping ( BASE_PATH + "users/self" )
     public ResponseEntity getSelf ( final Principal principal ) {
-        final var u = (User) ( ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() );
+        final var u = SecurityUtil.getCurrentUser( userService );
         if ( u == null ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
         }
