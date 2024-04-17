@@ -141,13 +141,17 @@
 
 		/*]]>*/
 	</script>
-	<div class="flex-container" ng-controller="populateCtrl">
+	<div ng-controller="populateCtrl">
+		<a href="/index"><button id="home">Home</button></a>
+		 <button id="logout-btn" ng-click="logout()">Logout</button>
+		 <div class="flex-container" >
 		<h1>Your Orders</h1>
 		<div class="items" ng-repeat="order in user.userOrders | orderBy: '-id'">
 			<div class="recipeOrdered">{{order.recipe.name}}</div>
 			<div class="status"> {{order.status}}
 				<button id="submit" ng-show="order.status == 'Ready!'" ng-click="pickUpOrder(order)"> Pick Up</button>
 			</div>
+		</div>
 		</div>
 	</div>
 
