@@ -68,6 +68,7 @@ public class APIOrderTest {
     @Transactional
     public void testGetOrder () {
         final Orders order1 = new Orders( null, "preparing" );
+        final Orders order2 = new Orders( null, "finished" );
 
         try {
             int status = mvc
@@ -77,6 +78,16 @@ public class APIOrderTest {
             assertEquals( 200, status );
             final Long id = orderService.findAll().get( 0 ).getId();
             status = mvc.perform( get( "/api/v1/orders/" + id ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getStatus();
+            assertEquals( 200, status );
+
+            status = mvc
+                    .perform( post( "/api/v1/orders" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( TestUtils.asJsonString( order2 ) ) )
+                    .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
+            assertEquals( 200, status );
+
+            status = mvc.perform( get( "/api/v1/orders" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getStatus();
             assertEquals( 200, status );
         }
