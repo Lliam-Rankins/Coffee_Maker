@@ -50,8 +50,8 @@ public class APIOrderController extends APIController {
      * @return JSON representation of all recipes in the system
      */
     @GetMapping ( BASE_PATH + "/orders" )
-    public List<Orders> getOrders () {
-        return service.findAll();
+    public ResponseEntity getOrders () {
+        return new ResponseEntity( ordersToJson( service.findAll() ), HttpStatus.OK );
     }
 
     /**
@@ -134,5 +134,24 @@ public class APIOrderController extends APIController {
         service.save( oldOrder );
 
         return new ResponseEntity( successResponse( id + " was updated successfully" ), HttpStatus.OK );
+    }
+
+    /**
+     * Create a JSON string from a list of orders using the Orders.toJson to
+     * method
+     *
+     * @param orders
+     *            the orders to convert
+     * @return a json string
+     */
+    private String ordersToJson ( final List<Orders> orders ) {
+        final StringBuilder sb = new StringBuilder( "[ " );
+        for ( final Orders o : orders ) {
+            sb.append( o.toJson() );
+            sb.append( ", " );
+        }
+        sb.delete( sb.length() - 2, sb.length() );
+        sb.append( " ]" );
+        return sb.toString();
     }
 }

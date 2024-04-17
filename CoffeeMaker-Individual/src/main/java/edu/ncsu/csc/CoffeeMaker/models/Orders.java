@@ -2,12 +2,16 @@ package edu.ncsu.csc.CoffeeMaker.models;
 
 import java.util.Objects;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 /**
  * Model for a User's order.
@@ -31,8 +35,14 @@ public class Orders extends DomainObject {
     private Recipe recipe;
 
     /** User that placed this order */
-    @ManyToOne
+    @ManyToOne ( cascade = CascadeType.REFRESH )
     private User   user;
+
+    /** Amount the user paid */
+    private float  amountPaid;
+
+    /** Amount of amountChange the user recieved */
+    private float  amountChange;
 
     /**
      * Orders constructor, empty.
@@ -93,6 +103,7 @@ public class Orders extends DomainObject {
      */
     public void setRecipe ( final Recipe recipe ) {
         this.recipe = recipe;
+        updateUser();
     }
 
     /**
@@ -112,6 +123,52 @@ public class Orders extends DomainObject {
      */
     public void setStatus ( final String status ) {
         this.status = status;
+        updateUser();
+    }
+
+    /**
+     * Get this order's user
+     *
+     * @return the order's user
+     */
+    public User getUser () {
+        return user;
+    }
+
+    /**
+     * Set this order's user
+     * @param user the user to set
+     */
+    public void setUser ( final User user ) {
+        this.user = user;
+        updateUser();
+    }
+
+    public float getAmountPaid () {
+        return amountPaid;
+    }
+
+    public void setAmountPaid ( final float amountPaid ) {
+        this.amountPaid = amountPaid;
+        updateUser();
+    }
+
+    public float getAmountChange () {
+        return amountChange;
+    }
+
+    public void setAmountChange ( final float amountChange ) {
+        this.amountChange = amountChange;
+        updateUser();
+    }
+
+    /**
+     * Attempt to update order list of the user that owns this order
+     */
+    private void updateUser () {
+        if ( user != null ) {
+            user.updateOrder( this );
+        }
     }
 
     @Override
@@ -148,7 +205,22 @@ public class Orders extends DomainObject {
      * @return the json string of the ingredient
      */
     public String toJson () {
-        final Gson gson = new Gson();
+        final Gson gson = new GsonBuilder().setExclusionStrategies( new ExclusionStrategy() {
+
+            @Override
+            public boolean shouldSkipField ( final FieldAttributes f ) {
+                // Source:
+                // https://stackoverflow.com/questions/3340485/how-to-solve-circular-reference-in-json-serializer-caused-by-hibernate-bidirecti
+                return ( f.getName().equals( "userOrders" ) && f.getDeclaringClass() == User.class )
+                        || ( f.getName().equals( "ingredients" ) && f.getDeclaringClass() == Recipe.class );
+            }
+
+            @Override
+            public boolean shouldSkipClass ( final Class< ? > clazz ) {
+                return false;
+            }
+
+        } ).create();
         return gson.toJson( this );
     }
 

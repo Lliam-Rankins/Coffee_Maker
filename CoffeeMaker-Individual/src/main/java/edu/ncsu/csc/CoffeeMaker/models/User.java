@@ -16,7 +16,10 @@ import javax.persistence.OneToMany;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 /**
  * Recipe for the coffee maker. Recipe is tied to the database using Hibernate
@@ -31,32 +34,32 @@ public class User extends DomainObject implements UserDetails {
     /**
      * Required because UserDetails provides serialization
      */
-    private static final long  serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /** user id */
     @Id
     @GeneratedValue
-    private Long               userId;
+    private Long              userId;
 
     /** User username */
-    private String             username;
+    private String            username;
 
     /** Recipe price */
-    private String             password;
+    private String            password;
 
     /** Users Role */
     @ManyToOne
-    private Role               role;
+    private Role              role;
 
     /** List of ingredients in the recipe. **/
     @OneToMany ( cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true, mappedBy = "user" )
-    private final List<Orders> o;
+    private List<Orders>      userOrders;
 
     /**
      * Creates a default recipe for the coffee maker.
      */
     public User () {
-        this.o = new ArrayList<Orders>();
+        this.userOrders = new ArrayList<Orders>();
     }
 
     /**
@@ -70,7 +73,7 @@ public class User extends DomainObject implements UserDetails {
     public User ( final String username, final String password ) {
         this.username = username;
         this.password = password;
-        this.o = new ArrayList<Orders>();
+        this.userOrders = new ArrayList<Orders>();
     }
 
     /**
@@ -136,7 +139,7 @@ public class User extends DomainObject implements UserDetails {
 
     @Override
     public String toString () {
-        return "" + userId + "," + username + "," + role.getRoleName() + "," + o;
+        return "" + userId + "," + username + "," + role.getRoleName() + "," + userOrders;
     }
 
     /**
@@ -145,7 +148,7 @@ public class User extends DomainObject implements UserDetails {
      * @return a list of the user's orders.
      */
     public List<Orders> getOrders () {
-        return o;
+        return userOrders;
     }
 
     /**
@@ -155,12 +158,7 @@ public class User extends DomainObject implements UserDetails {
      *            List of orders to set to
      */
     public void setOrders ( final List<Orders> orders ) {
-        // Probably something wrong here, this was made really quickly to
-        // fulfill a need
-        o.clear();
-        for ( int i = 0; i < orders.size(); i++ ) {
-            o.add( orders.get( i ) );
-        }
+        userOrders = orders;
     }
 
     /**
@@ -191,13 +189,25 @@ public class User extends DomainObject implements UserDetails {
      */
     public Orders orderCoffee ( final Recipe recipe ) {
         final Orders ret = new Orders( recipe, "Preparing" );
-        o.add( ret );
+        userOrders.add( ret );
+        ret.setUser( this );
         return ret;
+    }
+
+    /**
+     * Force update this user's order list with new order details
+     *
+     * @param order
+     *            the order to update
+     */
+    public void updateOrder ( final Orders order ) {
+        userOrders.removeIf( o -> o.getId() == order.getId() );
+        userOrders.add( order );
     }
 
     @Override
     public int hashCode () {
-        return Objects.hash( username, o, password, role, userId );
+        return Objects.hash( username, userOrders, password, role, userId );
     }
 
     @Override
@@ -212,7 +222,7 @@ public class User extends DomainObject implements UserDetails {
             return false;
         }
         final User other = (User) obj;
-        return Objects.equals( username, other.username ) && Objects.equals( o, other.o )
+        return Objects.equals( username, other.username ) && Objects.equals( userOrders, other.userOrders )
                 && Objects.equals( password, other.password ) && Objects.equals( role, other.role )
                 && Objects.equals( userId, other.userId );
     }
@@ -223,7 +233,22 @@ public class User extends DomainObject implements UserDetails {
      * @return the json string of the user
      */
     public String toJson () {
-        final Gson gson = new Gson();
+        final Gson gson = new GsonBuilder().setExclusionStrategies( new ExclusionStrategy() {
+
+            @Override
+            public boolean shouldSkipField ( final FieldAttributes f ) {
+                // Source:
+                // https://stackoverflow.com/questions/3340485/how-to-solve-circular-reference-in-json-serializer-caused-by-hibernate-bidirecti
+                return ( f.getName().equals( "user" ) && f.getDeclaringClass() == Orders.class )
+                        || ( f.getName().equals( "ingredients" ) && f.getDeclaringClass() == Recipe.class );
+            }
+
+            @Override
+            public boolean shouldSkipClass ( final Class< ? > clazz ) {
+                return false;
+            }
+
+        } ).create();
         return gson.toJson( this );
     }
 
