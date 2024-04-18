@@ -1,5 +1,6 @@
 package edu.ncsu.csc.CoffeeMaker.api;
 
+import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -54,7 +55,7 @@ public class APIIngredientTest {
 
     @Test
     @Transactional
-    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE", "ADD_STAFF_ACCOUNT" } )
     public void testGetIngredientNotFound () {
         try {
             final int errNum = mvc.perform( get( "/api/v1/ingredients/MOCHA" ) )
@@ -64,12 +65,13 @@ public class APIIngredientTest {
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            fail();
         }
     }
 
     @Test
     @Transactional
-    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE", "ADD_STAFF_ACCOUNT" } )
     public void testGetIngredient () {
         final Ingredient ingr1 = new Ingredient( "Coffee", 1 );
         try {
@@ -85,12 +87,13 @@ public class APIIngredientTest {
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            fail();
         }
     }
 
     @Test
     @Transactional
-    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE", "ADD_STAFF_ACCOUNT" } )
     public void testCreateIngredient () {
         final Ingredient ingr1 = new Ingredient( "Coffee", 1 );
         try {
@@ -118,12 +121,13 @@ public class APIIngredientTest {
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            fail();
         }
     }
 
     @Test
     @Transactional
-    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE", "ADD_STAFF_ACCOUNT" } )
     public void testCreateIngredientError () {
         final Ingredient ingr1 = new Ingredient( "Coffee", 1 );
         try {
@@ -138,12 +142,13 @@ public class APIIngredientTest {
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            fail();
         }
     }
 
     @Test
     @Transactional
-    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE" } )
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "MAKE_COFFEE", "ADD_STAFF_ACCOUNT" } )
     public void testDeleteIngredient () {
         try {
             mvc.perform( delete( "/api/v1/ingredients/COFFEE" ) ).andExpect( status().is4xxClientError() ).andReturn()
@@ -157,6 +162,7 @@ public class APIIngredientTest {
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            fail();
         }
     }
 }

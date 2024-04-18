@@ -93,7 +93,7 @@ public class APIUserController extends APIController {
      */
     @GetMapping ( BASE_PATH + "users/self" )
     public ResponseEntity getSelf ( final Principal principal ) {
-        final var u = (User) ( ( (UsernamePasswordAuthenticationToken) principal ).getPrincipal() );
+        final var u = SecurityUtil.getCurrentUser( userService );
         if ( u == null ) {
             return new ResponseEntity( HttpStatus.NOT_FOUND );
         }
@@ -121,6 +121,12 @@ public class APIUserController extends APIController {
         if ( user.getUsername().length() == 0 ) {
             return new ResponseEntity( errorResponse( "User cannot have an empty username" ), HttpStatus.BAD_REQUEST );
         }
+
+        // Needed to prevent a mismapping of endpoints for Spring Security
+        if ( user.getUsername().equals( "self" ) ) {
+            return new ResponseEntity( errorResponse( "User cannot have username of 'self'" ), HttpStatus.BAD_REQUEST );
+        }
+
         if ( user.getPassword().length() == 0 ) {
             return new ResponseEntity( errorResponse( "User cannot have an empty password" ), HttpStatus.BAD_REQUEST );
         }

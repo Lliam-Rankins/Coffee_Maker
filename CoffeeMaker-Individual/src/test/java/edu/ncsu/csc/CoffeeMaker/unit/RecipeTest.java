@@ -7,7 +7,8 @@ import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.BeforeEach;
+import javax.transaction.Transactional;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,8 +39,9 @@ public class RecipeTest {
     @Autowired
     private RecipeToIngredientService rtiService;
 
-    @BeforeEach
-    public void setup () {
+    @Test
+    @Transactional
+    public void testAddRecipe () {
         rService.deleteAll();
         iService.deleteAll();
         rtiService.deleteAll();
@@ -53,10 +55,7 @@ public class RecipeTest {
         iService.save( i3 );
         iService.save( i4 );
         iService.save( i5 );
-    }
 
-    @Test
-    public void testAddRecipe () {
         final Ingredient chocolate = iService.findByName( "Chocolate" );
         final Ingredient milk = iService.findByName( "Milk" );
         final Ingredient sugar = iService.findByName( "Sugar" );
@@ -115,6 +114,7 @@ public class RecipeTest {
     }
 
     @Test
+    @Transactional
     public void testRecipeToIngredientMappings () {
         final Recipe r1 = new Recipe();
         r1.setName( "Recipe" );

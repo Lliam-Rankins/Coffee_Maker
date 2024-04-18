@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.transaction.Transactional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,6 +32,7 @@ public class ServiceTest {
     }
 
     @Test
+    @Transactional
     public void serviceTest () {
         assertEquals( 0, rService.count() );
         assertEquals( 0, rService.findAll().size() );

@@ -5,6 +5,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import javax.transaction.Transactional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,7 +42,11 @@ public class RoleTest {
         rService.deleteAll();
     }
 
+    /**
+     * Tests the creation of a role as well as the getters and setters
+     */
     @Test
+    @Transactional
     public void testRole () {
 
         final Role r1 = new Role();
@@ -75,7 +81,11 @@ public class RoleTest {
 
     }
 
+    /**
+     * Tests the saving of roles to the role service
+     */
     @Test
+    @Transactional
     public void testRoleService () {
 
         assertEquals( 0, rService.count() );
@@ -111,7 +121,11 @@ public class RoleTest {
 
     }
 
+    /**
+     * Tests the equals method for role
+     */
     @Test
+    @Transactional
     public void testEquals () {
 
         final Role r1 = new Role();
@@ -142,7 +156,11 @@ public class RoleTest {
 
     }
 
+    /**
+     * Tests the role id of the role
+     */
     @Test
+    @Transactional
     public void testRoleID () {
 
         final Role r1 = new Role();

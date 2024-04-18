@@ -31,6 +31,12 @@
 		color: #7b7b7d;
 	
 	}
+		#logout-btn {
+		position: relative;
+		left: 900px;
+		border: none;
+		background-color: #f8d8af;
+	}
 	
 
 	.options {
@@ -83,6 +89,31 @@
 
     var app = angular.module('addIngredient', []);
     app.controller('populateCtrl', function($scope, $http, $q) {
+    	var csrfToken = ''; // Initialize CSRF token variable
+    	var cookies = document.cookie.split(';');
+    	for (var i = 0; i < cookies.length; i++) {
+    	    var cookie = cookies[i].split('=');
+    	    if (cookie[0].trim() === 'XSRF-TOKEN') {
+    	        csrfToken = decodeURIComponent(cookie[1]);
+    	    }
+    	}
+    	$scope.logout = () => {
+    		$http({
+    			method: 'POST', 
+    			url: '/logout',
+    			headers: {
+    				'X-XSRF-TOKEN': csrfToken
+    			}
+    			
+    		}).then(function(response) {
+    			alert('successfully logged out');
+    			window.location.href = '/home';
+    			
+    		}).catch(function(error) {
+    			console.error('Logout failed: ', error);
+    			alert('Logout failed');
+    			});
+    		};
     	
       console.log("Testing")
       
@@ -103,6 +134,7 @@
     /*]]>*/
   </script>
 	<div ng-app="addIngredient" ng-controller="populateCtrl">
+	<button id="logout-btn" ng-click="logout()">Logout</button>
 	
 	<form>
 	
@@ -120,8 +152,14 @@
 		<li ng-show="addIngredients">
 			<a class = "options" href="deleterecipe.html">Delete Recipe</a>
 		</li>
+		<li ng-show="addIngredients">	
+			<a class = "options" href="fulfillOrders.html">Fulfill Orders</a>
+		</li>
 		<li ng-show="makeCoffee">
 			<a class = "options" href="makecoffee.html">Make Coffee</a>
+		</li>
+		<li ng-show="makeCoffee">
+			<a class = "options" href="viewOrders.html">Your Orders</a>
 		</li>
 		<li ng-show="addIngredients">
 			<a class = "options" href="addingredient.html">Add Ingredient</a>
@@ -130,6 +168,8 @@
 		<li ng-show="addStaffAccount">
 			<a class = "options" href="createStaff.html">Add Staff</a>	
 		</li>
+		
+		
 
 	</ul>
 	

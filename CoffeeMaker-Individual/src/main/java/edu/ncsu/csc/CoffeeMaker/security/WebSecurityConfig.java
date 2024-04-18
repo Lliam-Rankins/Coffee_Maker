@@ -9,6 +9,8 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 /**
  * WebSecurityConfig java class, used for implementing web security.
@@ -47,6 +49,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .and().formLogin().loginPage( "/home" ).permitAll()
                 // Disable CSRF, this application is not set up for it
                 .and().csrf().disable();
+        http.logout( ( logout ) -> logout.logoutSuccessHandler( new HttpStatusReturningLogoutSuccessHandler() )
+                .logoutRequestMatcher( new AntPathRequestMatcher( "/logout" ) ) );
     }
 
     @Override
@@ -64,4 +68,5 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     public PasswordEncoder passwordEncoder () {
         return new BCryptPasswordEncoder();
     }
+
 }
