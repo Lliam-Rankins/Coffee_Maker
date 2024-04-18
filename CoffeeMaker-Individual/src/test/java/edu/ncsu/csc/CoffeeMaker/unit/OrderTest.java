@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import javax.transaction.Transactional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -59,6 +61,7 @@ class OrdersTest {
     }
 
     @Test
+    @Transactional
     void testOrders () {
         final Recipe coffee = rService.findByName( "Coffee" );
         final Orders o = new Orders( coffee, "Preparing your order" );
@@ -70,6 +73,7 @@ class OrdersTest {
     }
 
     @Test
+    @Transactional
     void testUpdateOrders () {
         final Orders o = new Orders();
         assertNull( o.getRecipe() );

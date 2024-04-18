@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import javax.transaction.Transactional;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -24,6 +26,7 @@ import edu.ncsu.csc.CoffeeMaker.models.User;
 class UserTest {
 
     @Test
+    @Transactional
     void testCreateUser () {
         final Role userRole = new Role();
         userRole.setRoleName( "Customer" );
@@ -52,6 +55,7 @@ class UserTest {
     }
 
     @Test
+    @Transactional
     void testOrderCoffee () {
         final Role userRole = new Role();
         userRole.setRoleName( "Customer" );

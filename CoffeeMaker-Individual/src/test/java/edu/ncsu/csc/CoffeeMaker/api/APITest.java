@@ -107,8 +107,8 @@ public class APITest {
             // Make sure the inventory contains the added values
             // Citation: These tests were written using information from
             // https://www.baeldung.com/java-junit-hamcrest-guide
-            System.out.println(
-                    mvc.perform( get( "/api/v1/ingredients/Coffee" ) ).andReturn().getResponse().getContentAsString() );
+            // System.out.println(mvc.perform( get( "/api/v1/ingredients/Coffee"
+            // ) ).andReturn().getResponse().getContentAsString() );
             mvc.perform( get( "/api/v1/ingredients/Coffee" ) ).andDo( print() ).andExpect( status().isOk() )
                     .andExpect( jsonPath( "$.amount" ).value( greaterThanOrEqualTo( 3 ) ) );
             mvc.perform( get( "/api/v1/ingredients/Milk" ) ).andDo( print() ).andExpect( status().isOk() )
