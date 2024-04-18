@@ -168,13 +168,11 @@ public class APIUserTest {
                     .perform( put( "/api/v1/users/dne" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( user1 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
-
-            assertEquals( 403, status );
+            fail();
 
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
-            e.printStackTrace();
         }
     }
 
@@ -255,6 +253,62 @@ public class APIUserTest {
 
         }
         Assertions.assertEquals( 0, userService.count() );
+
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE" } )
+    public void testGetSelf () {
+
+        // Test getting the user method with no active user.
+        try {
+            mvc.perform( get( "/api/v1/users/self" ) ).andExpect( status().isNotFound() ).andReturn().getResponse()
+                    .getStatus();
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+        }
+
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS" } )
+    public void testInvalidAuthorities () {
+
+        userService.deleteAll();
+
+        final User user1 = new User( "Tom", "123" );
+
+        userService.save( user1 );
+
+        final User user2 = new User( "Ben", "321" );
+
+        userService.save( user2 );
+
+        Assertions.assertEquals( 2, userService.count() );
+
+        String res;
+
+        try {
+            res = mvc.perform( get( "/api/v1/users" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+
+            assertEquals( res, "" );
+
+            mvc.perform( get( "/api/v1/users/Tom" ) ).andExpect( status().isForbidden() );
+
+            mvc.perform( get( "/api/v1/users/Ben" ) ).andExpect( status().isForbidden() );
+
+            mvc.perform( delete( "/api/v1/users/Tom" ) ).andExpect( status().isForbidden() );
+
+            mvc.perform( delete( "/api/v1/users/Ben" ) ).andExpect( status().isForbidden() );
+
+        }
+        catch ( final Exception e ) {
+
+        }
 
     }
 

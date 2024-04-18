@@ -252,6 +252,7 @@ public class APIRecipeTest {
     }
 
     @Test
+    @Transactional
     @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testRecipeWithIngredients () {
         ingrService.save( new Ingredient( "Coffee", 3 ) );
@@ -277,6 +278,7 @@ public class APIRecipeTest {
     }
 
     @Test
+    @Transactional
     @WithMockUser ( authorities = { "ADD_INGREDIENTS_TYPE" } )
     public void testEditRecipe () {
         ingrService.save( new Ingredient( "Coffee", 3 ) );

@@ -4,6 +4,8 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import javax.transaction.Transactional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -44,6 +46,7 @@ public class IngredientTest {
 
     // Single-ingredient test
     @Test
+    @Transactional
     public void testIngredient () {
         assertEquals( 0, iService.count() );
 
@@ -61,6 +64,7 @@ public class IngredientTest {
     }
 
     @Test
+    @Transactional
     public void testMultipleIngredients () {
         for ( Integer i = 1; i <= 100; i++ ) {
             final Ingredient ing = new Ingredient();
@@ -81,6 +85,7 @@ public class IngredientTest {
     }
 
     @Test
+    @Transactional
     public void testUpdateIngredient () {
         final Ingredient i1 = new Ingredient();
         i1.setName( "Test" );
