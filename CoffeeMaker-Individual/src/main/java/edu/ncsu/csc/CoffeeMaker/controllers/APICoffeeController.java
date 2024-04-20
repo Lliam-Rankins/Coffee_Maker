@@ -42,6 +42,7 @@ public class APICoffeeController extends APIController {
     @Autowired
     private IngredientService ingrService;
 
+    /** UserService object, used for interactions with userservice. **/
     @Autowired
     private UserService       userService;
 

@@ -137,26 +137,50 @@ public class Orders extends DomainObject {
 
     /**
      * Set this order's user
-     * @param user the user to set
+     *
+     * @param user
+     *            the user to set
      */
     public void setUser ( final User user ) {
         this.user = user;
         updateUser();
     }
 
+    /**
+     * Gets the amount paid.
+     *
+     * @return amountPaid
+     */
     public float getAmountPaid () {
         return amountPaid;
     }
 
+    /**
+     * Sets amount paid, and updates User
+     *
+     * @param amountPaid
+     *            amountPaid
+     */
     public void setAmountPaid ( final float amountPaid ) {
         this.amountPaid = amountPaid;
         updateUser();
     }
 
+    /**
+     * Gets amount of change
+     *
+     * @return amountChange
+     */
     public float getAmountChange () {
         return amountChange;
     }
 
+    /**
+     * sets the amount of change
+     *
+     * @param amountChange
+     *            to set
+     */
     public void setAmountChange ( final float amountChange ) {
         this.amountChange = amountChange;
         updateUser();
