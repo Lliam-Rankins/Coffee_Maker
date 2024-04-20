@@ -176,8 +176,10 @@ public class Orders extends DomainObject {
     }
 
     /**
+     * sets the amount of change
      *
      * @param amountChange
+     *            to set
      */
     public void setAmountChange ( final float amountChange ) {
         this.amountChange = amountChange;
