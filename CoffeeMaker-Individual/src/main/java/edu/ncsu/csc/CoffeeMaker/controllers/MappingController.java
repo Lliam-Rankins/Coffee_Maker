@@ -132,11 +132,25 @@ public class MappingController {
         return "createStaff";
     }
 
+    /**
+     * Get mapping for orders page
+     *
+     * @param model
+     *            Model for an order
+     * @return String viewOrders
+     */
     @GetMapping ( { "/viewOrders", "/viewOrders.html" } )
     public String viewOrders ( final Model model ) {
         return "viewOrders";
     }
 
+    /**
+     * Get mapping for fulfill Orders
+     *
+     * @param model
+     *            model for fufil orders
+     * @return fulfillorders
+     */
     @GetMapping ( { "/fulfillOrders", "/fulfillOrders.html" } )
     public String fulfillOrders ( final Model model ) {
         return "fulfillOrders";
