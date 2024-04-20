@@ -16,6 +16,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import edu.ncsu.csc.CoffeeMaker.TestConfig;
+import edu.ncsu.csc.CoffeeMaker.models.Recipe;
 import edu.ncsu.csc.CoffeeMaker.models.Role;
 import edu.ncsu.csc.CoffeeMaker.services.RoleService;
 import edu.ncsu.csc.CoffeeMaker.services.UserService;
@@ -124,6 +125,7 @@ public class RoleTest {
     /**
      * Tests the equals method for role
      */
+    @SuppressWarnings ( "unlikely-arg-type" )
     @Test
     @Transactional
     public void testEquals () {
@@ -153,6 +155,27 @@ public class RoleTest {
         r2.setRoleName( "Manager" );
 
         assertFalse( r1.equals( r2 ) );
+
+        final Recipe testRecipe = new Recipe();
+        assertFalse( r1.equals( testRecipe ) );
+
+        final Role r3 = new Role();
+
+        r3.setAddIngredients( true );
+        r3.setAddIngredientType( true );
+        r3.setAddStaffAccount( true );
+        r3.setMakeCoffee( true );
+        r3.setRoleName( "Manager" );
+
+        final Role r4 = new Role();
+
+        r4.setAddIngredients( true );
+        r4.setAddIngredientType( true );
+        r4.setAddStaffAccount( true );
+        r4.setMakeCoffee( true );
+        r4.setRoleName( "Manager" );
+
+        assertTrue( r4.equals( r3 ) );
 
     }
 

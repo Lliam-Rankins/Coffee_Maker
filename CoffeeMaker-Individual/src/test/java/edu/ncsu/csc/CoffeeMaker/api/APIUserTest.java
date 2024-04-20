@@ -61,6 +61,27 @@ public class APIUserTest {
     @Test
     @Transactional
     @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
+    public void testGetUserInvalid () {
+
+        userService.deleteAll();
+
+        try {
+
+            final int status = mvc.perform( get( "/api/v1/users/dne" ) ).andExpect( status().isNotFound() ).andReturn()
+                    .getResponse().getStatus();
+
+            assertEquals( 404, status );
+        }
+        catch ( final Exception e ) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
     public void testGetUser () {
 
         userService.deleteAll();
@@ -174,6 +195,50 @@ public class APIUserTest {
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
         }
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( authorities = { "MAKE_COFFEE", "ADD_INGREDIENTS", "ADD_INGREDIENTS_TYPE", "ADD_STAFF_ACCOUNT" } )
+    public void testPostUserInvalid () {
+
+        final User user2 = new User( "", "456" );
+        final User user1 = new User( "self", "455" );
+        final User user3 = new User( "NewName", "" );
+
+        final User user4 = new User( "newName", "NewPsswd" );
+        user4.setRole( null );
+
+        try {
+            final int status = mvc
+                    .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( user2.toJson() ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 400, status );
+
+            final int error2 = mvc
+                    .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( user1.toJson() ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 400, error2 );
+
+            final int error3 = mvc
+                    .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( user3.toJson() ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 400, error3 );
+
+            final int error4 = mvc
+                    .perform( post( "/api/v1/users" ).contentType( MediaType.APPLICATION_JSON )
+                            .content( user4.toJson() ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 400, error4 );
+
+        }
+        catch ( final Exception e ) {
+
+        }
+
     }
 
     @Test

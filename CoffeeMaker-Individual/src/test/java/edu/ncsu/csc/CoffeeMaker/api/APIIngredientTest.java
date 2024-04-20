@@ -102,6 +102,7 @@ public class APIIngredientTest {
                             .content( TestUtils.asJsonString( 60 ) ) )
                     .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
             assertEquals( 404, status );
+
             status = mvc
                     .perform( post( "/api/v1/ingredients" ).contentType( MediaType.APPLICATION_JSON )
                             .content( TestUtils.asJsonString( ingr1 ) ) )
@@ -117,6 +118,7 @@ public class APIIngredientTest {
                             .content( TestUtils.asJsonString( 60 ) ) )
                     .andExpect( status().isOk() ).andReturn().getResponse().getStatus();
             assertEquals( 200, status );
+
         }
         catch ( final Exception e ) {
             // TODO Auto-generated catch block
@@ -157,6 +159,23 @@ public class APIIngredientTest {
             ingrService.save( ingr1 );
             mvc.perform( delete( "/api/v1/ingredients/COFFEE" ) ).andExpect( status().isOk() ).andReturn().getResponse()
                     .getContentAsString();
+
+        }
+        catch ( final Exception e ) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            fail();
+        }
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( authorities = { "ADD_INGREDIENTS", "MAKE_COFFEE", "ADD_STAFF_ACCOUNT" } )
+    public void testDeleteIngredientNoAuth () {
+        try {
+            final int status = mvc.perform( delete( "/api/v1/ingredients/COFFEE" ) )
+                    .andExpect( status().is4xxClientError() ).andReturn().getResponse().getStatus();
+            assertEquals( 403, status );
 
         }
         catch ( final Exception e ) {
