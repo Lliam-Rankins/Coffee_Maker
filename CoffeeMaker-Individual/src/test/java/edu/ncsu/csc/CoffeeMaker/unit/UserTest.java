@@ -49,9 +49,17 @@ class UserTest {
 
         diffUser.setRole( userRole );
         assertTrue( testUser.equals( diffUser ) );
+        assertEquals( testUser.hashCode(), diffUser.hashCode() );
+
+        diffUser.setOrders( null );
+        assertNull( diffUser.getOrders() );
+
+        final Recipe testRecipe = new Recipe();
+        assertFalse( diffUser.equals( testRecipe ) );
 
         testUser.setUsername( "Test" );
         assertEquals( "null,Test,Customer,[]", testUser.toString() );
+
     }
 
     @Test

@@ -140,4 +140,15 @@ public class RecipeTest {
         assertFalse( rtipk.equals( null ) );
         assertEquals( rtipk.hashCode(), r1.getRecipeToIngredients().get( 0 ).getId().hashCode() );
     }
+
+    @Test
+    @Transactional
+    public void testEquals () {
+        final Recipe r1 = new Recipe();
+        final Ingredient i1 = new Ingredient( "Ingredient", 100 );
+        assertFalse( r1.equals( i1 ) );
+
+        final Recipe r2 = new Recipe();
+        assertTrue( r1.equals( r2 ) );
+    }
 }
