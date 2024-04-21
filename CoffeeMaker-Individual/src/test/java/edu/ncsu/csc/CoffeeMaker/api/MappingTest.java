@@ -143,4 +143,99 @@ public class MappingTest {
             fail( "Failed to make request" );
         }
     }
+
+    @Test
+    public void testViewOrders () {
+        String res;
+        try {
+            res = mvc.perform( get( "/viewOrders" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+
+            assertTrue( res.contains( "Your Orders" ) );
+
+            res = mvc.perform( get( "/viewOrders.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Your Orders" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
+
+    @Test
+    public void testFulfillOrders () {
+        String res;
+        try {
+            res = mvc.perform( get( "/fulfillOrders" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+
+            assertTrue( res.contains( "Fulfill Orders" ) );
+
+            res = mvc.perform( get( "/fulfillOrders.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Fulfill Orders" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
+
+    @Test
+    public void testHome () {
+        String res;
+        try {
+            res = mvc.perform( get( "/home" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+
+            assertTrue( res.contains( "Signup" ) );
+
+            res = mvc.perform( get( "/home.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Signup" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
+
+    @Test
+    public void testAddIngredient () {
+        String res;
+        try {
+            res = mvc.perform( get( "/addingredient" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+
+            assertTrue( res.contains( "Add Ingredient" ) );
+
+            res = mvc.perform( get( "/addingredient.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Add Ingredient" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
+
+    @Test
+    public void testEditRecipe () {
+        String res;
+        try {
+            res = mvc.perform( get( "/editrecipe" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+
+            assertTrue( res.contains( "Edit Recipe" ) );
+
+            res = mvc.perform( get( "/editrecipe.html" ) ).andExpect( status().isOk() ).andReturn().getResponse()
+                    .getContentAsString();
+            assertTrue( res.contains( "Edit Recipe" ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            fail( "Failed to make request" );
+        }
+    }
 }
